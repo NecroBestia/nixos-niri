@@ -17,6 +17,20 @@ let
 
   # Scripts personalizados (spotify, symlinks).
   myScripts = import ../modules/scripts.nix { inherit pkgs; };
+
+  # opensnitch-ui 1.8.0: move_popup() asume que QScreen.virtualSiblingAt()
+  # siempre devuelve una pantalla. En Wayland QCursor.pos() no existe (Qt
+  # devuelve (0,0)) y si ninguna salida cubre ese punto, virtualSiblingAt()
+  # devuelve None -> AttributeError en showEvent -> la GUI aborta al primer
+  # popup. Fix tomado de upstream (commit 662a8e0f, "fix(ui): null-check
+  # screen in PromptDialog"), que aún no está en ninguna release.
+  opensnitch-ui = pkgs-unstable.opensnitch-ui.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace opensnitch/dialogs/prompt/__init__.py --replace-fail \
+        'point = self.screen().virtualSiblingAt(QtGui.QCursor.pos()).availableGeometry()' \
+        'point = (self.screen().virtualSiblingAt(QtGui.QCursor.pos()) or self.screen()).availableGeometry()'
+    '';
+  });
 in {
   nixpkgs.config.allowUnfree = true;
 
@@ -94,10 +108,9 @@ in {
       # Inestables (Última versión desde nixpkgs-unstable)
       pkgs-unstable.krita      # Ilustración digital.
       pkgs-unstable.obsidian   # Notas Markdown con graph view.
-      pkgs-unstable.vesktop   # Discord client con Vencord integrado.
       pkgs-unstable.vscodium   # VS Code sin telemetría.
       pkgs-unstable.xournalpp  # Anotaciones en PDF.
-      pkgs-unstable.opensnitch-ui # Firewall interactivo (GUI)
+      opensnitch-ui # Firewall interactivo (GUI, parcheado: ver let)
       pkgs-unstable.osu-lazer  # osu lazer para nixos
       pkgs-unstable.librewolf   # fork de firefox 
       #pkgs-unstable.spotify

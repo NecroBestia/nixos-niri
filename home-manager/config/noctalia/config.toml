@@ -131,17 +131,16 @@ reserve_space = true
 capsule = false
 
 start = ["workspaces", "spacer_2", "tray"]
-end = ["media", "spacer_2", "group:g1", "spacer_2", "control-center", "session"]
+end = ["bar", "media", "spacer_2", "group:g1", "spacer_2", "control-center", "session"]
 enabled = true
 
 [[bar.main.capsule_group]]
 enabled = true
-fill = "surface_variant"
-id = "g1"
+    fill = "surface_container"
+    id = "g1"
 members = ["notifications", "clipboard", "volume"]
-opacity = 1.0
-padding = 6.0
-
+    opacity = 1.0
+    padding = 6.0
 [notification]
 enable_daemon = true
 show_app_name = true
@@ -195,7 +194,7 @@ visible = true
     type = "login_box"
 
 [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 0.0
 center_password_text = false
@@ -209,12 +208,13 @@ show_media = true
 show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
+show_password_reveal = true
 
 [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
     box_height = 196.0
     box_width = 720.0
-    cx = 758.999939
-    cy = 734.000061
+    cx = 759.0
+    cy = 734.0
     output = "HDMI-A-1"
     placement_height = 768.0
     placement_width = 1366.0
@@ -222,7 +222,7 @@ show_weather = true
     type = "login_box"
 
 [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
 center_password_text = false
@@ -236,6 +236,7 @@ show_media = true
 show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
+show_password_reveal = true
 
 [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 480.0
@@ -295,11 +296,15 @@ format = "{:%I:%M %p}"
 [widget.spacer_2]
 type = "spacer"
 
+[widget.bar]
+enable_scroll = false
+show_resolution = false
+type = "raycursive/niri-displays:bar"
 [control_center]
 hidden_tabs = ["power"]
 
 [control_center.calendar]
-show_events_card = false
+show_events_card = true
 show_week_numbers = true
 
 [[control_center.shortcuts]]
@@ -378,7 +383,7 @@ launcher_position = "end"
 # fuente "local" de Noctalia (mayor precedencia sobre official/community).
 # OJO: si la GUI escribe [plugins] en ~/.local/state/noctalia/settings.toml,
 # ese overlay ANULA esta lista (deepMerge reemplaza arrays completos).
-enabled = ["nightwatch75/file-search"]
+enabled = ["nightwatch75/file-search", "raycursive/niri-displays"]
 auto_update = "official"
 
 [plugin_settings."nightwatch75/file-search"]

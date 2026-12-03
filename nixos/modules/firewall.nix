@@ -57,7 +57,7 @@
     enable = lib.mkDefault true;
     package = pkgs-unstable.opensnitch;
     settings = {
-      DefaultAction = "deny";
+      DefaultAction = "allow";
       LogLevel = 2;
     };
   };

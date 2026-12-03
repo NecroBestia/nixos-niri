@@ -40,6 +40,14 @@
     };
 
     flatpak.enable = true;
+
+    # Tailscale — VPN mesh (acceso LAN/externo al homelab bvmm.space).
+    # Client-only: se unen al tailnet para llegar a vault/tareas.bvmm.space.
+    # --accept-dns=false: no sobrescribe el DNS del sistema (Quad9).
+    tailscale = {
+      enable = true;
+      extraUpFlags = [ "--accept-dns=false" ];
+    };
   };
 
   # Portales XDG para Wayland + Flatpak.

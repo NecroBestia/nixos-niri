@@ -85,6 +85,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-dsh": {
+      "locked": {
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "type": "github"
+      }
+    },
     "nixpkgs-kernel": {
       "locked": {
         "lastModified": 1772099816,
@@ -204,6 +220,7 @@
         "home-manager": "home-manager",
         "nixos-skill": "nixos-skill",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-dsh": "nixpkgs-dsh",
         "nixpkgs-kernel": "nixpkgs-kernel",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",

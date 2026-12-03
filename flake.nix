@@ -31,6 +31,11 @@
     # (niri, neovim, krita, obsidian, vscodium, opencode, etc.).
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Pin SOLO para deepseek-harness (dsh 0.2.2-rc.3, con "Always allow"
+    # nativo). Va aparte de nixpkgs-unstable para no arrastrar el resto de
+    # los paquetes unstable a un rebuild masivo al actualizar por dsh.
+    nixpkgs-dsh.url = "github:NixOS/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
+
     # Home Manager sincronizado con la rama estable de nixpkgs.
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";

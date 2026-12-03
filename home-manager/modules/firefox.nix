@@ -159,7 +159,7 @@ in {
         };
         Notifications = {
           BlockNewRequests = true;
-          Locked = true;
+          Locked = false;
         };
       };
 

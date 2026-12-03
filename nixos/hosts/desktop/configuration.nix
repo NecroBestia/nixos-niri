@@ -45,6 +45,7 @@ in
   #-----------------------------------------------------------------
   environment.systemPackages = with pkgs; [
     ddcutil # Brillo monitores vía DDC/CI (Noctalia).
+    hdparm # Verificar/cambiar APM del Seagate (regla udev más abajo).
   ];
 
   #-----------------------------------------------------------------
@@ -71,9 +72,14 @@ in
     device = "/dev/disk/by-uuid/18324F22324F046A";
     fsType = "ntfs3";
     options = [
-      "rw" "uid=1000" "gid=100" "umask=0022"
-      "nofail" "force"
-      "x-gvfs-name=not_to_lose" "x-gvfs-show"
+      "rw"
+      "uid=1000"
+      "gid=100"
+      "umask=0022"
+      "nofail"
+      "force"
+      "x-gvfs-name=not_to_lose"
+      "x-gvfs-show"
       "x-systemd.automount"
     ];
   };
@@ -82,9 +88,14 @@ in
     device = "/dev/disk/by-uuid/3EFA7B8AFA7B3D69";
     fsType = "ntfs3";
     options = [
-      "rw" "uid=1000" "gid=100" "umask=0022"
-      "nofail" "force"
-      "x-gvfs-name=neverToLose" "x-gvfs-show"
+      "rw"
+      "uid=1000"
+      "gid=100"
+      "umask=0022"
+      "nofail"
+      "force"
+      "x-gvfs-name=neverToLose"
+      "x-gvfs-show"
       "x-systemd.automount"
     ];
   };
@@ -93,12 +104,48 @@ in
     device = "/dev/disk/by-uuid/9E207F36207F150D";
     fsType = "ntfs3";
     options = [
-      "rw" "uid=1000" "gid=100" "umask=0022"
-      "nofail" "force"
-      "x-gvfs-name=juegos" "x-gvfs-show"
+      "rw"
+      "uid=1000"
+      "gid=100"
+      "umask=0022"
+      "nofail"
+      "force"
+      "x-gvfs-name=juegos"
+      "x-gvfs-show"
       "x-systemd.automount"
     ];
   };
+
+  fileSystems."/mnt/windows" = {
+    device = "/dev/disk/by-uuid/E45A7C435A7C1510";
+    fsType = "ntfs3";
+    options = [
+      "rw"
+      "uid=1000"
+      "gid=100"
+      "umask=0022"
+      "nofail"
+      "force"
+      "x-gvfs-name=windows"
+      "x-gvfs-show"
+      "x-systemd.automount"
+    ];
+  };
+
+  #-----------------------------------------------------------------
+  # APM — Evitar el aparcado de cabezas del Seagate ST2000DM008
+  #-----------------------------------------------------------------
+  # El firmware del BarraCuda aparca las cabezas tras pocos minutos de
+  # inactividad (≈3 veces/hora medido), consumiendo Load_Cycle_Count
+  # (rating 300.000-600.000 ciclos; ya va en ~168.000).
+  # hdparm -B 254 desactiva el APM: el disco no entra en standby por
+  # inactividad. Se identifica por ID_SERIAL (estable entre arranques)
+  # y no por el nombre sdb. La regla vive en 99-local.rules, después de
+  # 60-persistent-storage (que es quien define ID_SERIAL).
+  #-----------------------------------------------------------------
+  services.udev.extraRules = ''
+    ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_SERIAL}=="ST2000DM008-2FR102_ZFL4EB0L", RUN+="${pkgs.hdparm}/bin/hdparm -B 254 /dev/%k"
+  '';
 
   #-----------------------------------------------------------------
   # SYNCTHING — Sincronización de Archivos

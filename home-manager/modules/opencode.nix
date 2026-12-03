@@ -108,6 +108,8 @@ in
         "@tarquinen/opencode-dcp@3.2.0"
         "@mohak34/opencode-notifier@latest"
         "oh-my-opencode-slim@3.0.6"
+        # OAuth contra Antigravity (IDE de Google): modelos antigravity-* con cuenta Google
+        "opencode-antigravity-auth@2.1.2"
         (toString (builtins.path {
           path = ../opencode-plugins/command-inject-v2;
           name = "necro-command-inject-v2";
