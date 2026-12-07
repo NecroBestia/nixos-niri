@@ -36,6 +36,11 @@
     # los paquetes unstable a un rebuild masivo al actualizar por dsh.
     nixpkgs-dsh.url = "github:NixOS/nixpkgs/2786a2a72088ecf32aea5b3ec52099e6a7cff78f";
 
+    # Pin SOLO para OpenCode: nixpkgs-unstable (31ecbaca, 27-oct) trae 2.1.4,
+    # pero oh-my-opencode-slim 3.0.9 exige >= 2.4.3. Este pin de master trae
+    # 2.4.4 sin arrastrar niri/krita/obsidian/etc. a un update masivo.
+    nixpkgs-opencode.url = "github:NixOS/nixpkgs/a0afafe4d69778808bdfa2164fb44fe1e5f0e84e";
+
     # Home Manager sincronizado con la rama estable de nixpkgs.
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";

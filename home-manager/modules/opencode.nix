@@ -6,7 +6,7 @@
 #
 # DEPENDENCIAS:
 #   inputs        → Skills descargadas (definidas en flake.nix)
-#   pkgs-unstable → opencode desde nixpkgs-unstable
+#   inputs        → opencode desde el pin nixpkgs-opencode (2.4.1)
 #===================================================================
 { pkgs-unstable, inputs, pkgs, ... }:
 
@@ -38,13 +38,71 @@ in
         thinking = "show";
       };
       animations = true;
-      plugins = [ "*" "-opencode.notifications" ];
+      plugins = [
+        "*"
+        "-opencode.notifications"
+        # Plugins TUI (sidebar). Se cargan en la TUI, no en el servidor.
+        "oc-session-control@0.6.0"
+        "opencode-sidebar-cache@0.1.0"
+        "opencode-skills-dock@0.1.3"
+        # El plugin de cache reemplaza el panel de contexto nativo.
+        "-opencode.sidebar.context"
+      ];
+    };
+  };
+
+  # Routing de modelos de oh-my-opencode-slim: el orquestador hereda el modelo
+  # de la sesión; oracle/designer usan DeepSeek max; explorer/fixer, hy4-flash.
+  home.file.".config/opencode/oh-my-opencode-slim.jsonc" = {
+    force = true;
+    text = builtins.toJSON {
+      "$schema" = "https://unpkg.com/oh-my-opencode-slim@3.0.9/oh-my-opencode-slim.schema.json";
+      preset = "default";
+      presets.default = {
+        agents = {
+          orchestrator = {
+            inheritModelFrom = "session";
+            skills = [ "*" ];
+          };
+          oracle = {
+            model = "opencode-go/deepseek-v4.1-flash";
+            variant = "max";
+          };
+          designer = {
+            model = "opencode-go/deepseek-v4.1-flash";
+            variant = "max";
+          };
+          explorer = {
+            model = "opencode-go/hy4-flash";
+            variant = "default";
+          };
+          fixer = {
+            model = "opencode-go/hy4-flash";
+            variant = "default";
+          };
+        };
+      };
+    };
+  };
+
+  # Supermemory queda inerte: sin recall automático ni captura periódica.
+  # No hay credenciales (~/.supermemory-opencode/ no existe), pero así no
+  # inyecta contexto si alguna vez se autentica.
+  home.file.".config/opencode/supermemory.jsonc" = {
+    force = true;
+    text = builtins.toJSON {
+      recallMode = "off";
+      injectProfile = false;
+      autoRecallEveryPrompt = false;
+      captureEveryNTurns = 0;
+      compactionEnabled = false;
     };
   };
 
   programs.opencode = {
     enable = true;
-    package = pkgs-unstable.opencode;
+    # Pin dedicado: nixpkgs-unstable aún trae 2.1.4; este input trae 2.4.1.
+    package = inputs."nixpkgs-opencode".legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode;
     extraPackages = with pkgs; [
       pkgs.uv                   # Solo en PATH de opencode (para graphify CLI)
     ];
@@ -104,12 +162,14 @@ in
       plugins = [
         "superpowers@git+https://github.com/obra/superpowers.git#22f0b463e7a5e579904dd6211a520321035526f7"
         "opencode-agent-memory@0.3.1"
-        "opencode-supermemory@2.1.1"
-        "@tarquinen/opencode-dcp@3.2.0"
-        "@mohak34/opencode-notifier@latest"
-        "oh-my-opencode-slim@3.0.6"
-        # OAuth contra Antigravity (IDE de Google): modelos antigravity-* con cuenta Google
-        "opencode-antigravity-auth@2.1.2"
+        "opencode-supermemory@2.3.0"
+        "@tarquinen/opencode-dcp@3.2.2"
+        "@mohak34/opencode-notifier@1.3.1"
+        # 3.0.9 exige OpenCode >= 2.4.3; 2.4.1 instalado, 3.0.8 es la máxima compatible.
+        "oh-my-opencode-slim@3.0.9"
+        # Antigravity desactivado 03-dic-2026: cuenta Google suspendida por TOS.
+        # Reactivar solo si la apelación prospera.
+        # "opencode-antigravity-auth@2.1.2"
         (toString (builtins.path {
           path = ../opencode-plugins/command-inject-v2;
           name = "necro-command-inject-v2";
@@ -121,6 +181,13 @@ in
         (toString (builtins.path {
           path = ../opencode-plugins/deepseek-cache-v2;
           name = "necro-deepseek-cache-v2";
+        }))
+        # Restaura el costo visible en OpenCode Go: el gateway reporta
+        # usage.cost=0 y el precio real en usage.opencode.list_cost, que
+        # OpenCode no lee (desde 2.2.0 el 0 del proveedor es autoritativo).
+        (toString (builtins.path {
+          path = ../opencode-plugins/go-cost-v2;
+          name = "necro-go-cost-v2";
         }))
       ];
 
@@ -158,6 +225,19 @@ in
             environment = {
               MCP_SERVER_NAME = "Wolfram";
             };
+          };
+
+          # Netdata del homelab (metrics.bvmm.space es A→tailnet, /mcp no
+          # pasa por el túnel). Sin bearer: la clave MCP de Netdata solo se
+          # acepta si el agente está claimed a Netdata Cloud (is_agent_claimed
+          # en mcp_auth.c), y este nodo es standalone. Las métricas por app
+          # (app.cpu_utilization, app.mem_usage, etc.) no requieren clave.
+          netdata = {
+            type = "remote";
+            url = "https://metrics.bvmm.space/mcp";
+            oauth = false;
+            protocol = "legacy";
+            disabled = false;
           };
         };
       };

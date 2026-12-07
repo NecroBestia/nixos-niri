@@ -117,6 +117,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-opencode": {
+      "locked": {
+        "lastModified": 1796336114,
+        "narHash": "sha256-GfwdD+ddFGS3Gl9QkcT65IeEjbGl5FDAeMLfQGRbiX4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a0afafe4d69778808bdfa2164fb44fe1e5f0e84e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a0afafe4d69778808bdfa2164fb44fe1e5f0e84e",
+        "type": "github"
+      }
+    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1793110635,
@@ -222,6 +238,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-dsh": "nixpkgs-dsh",
         "nixpkgs-kernel": "nixpkgs-kernel",
+        "nixpkgs-opencode": "nixpkgs-opencode",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
         "oh-my-opencode": "oh-my-opencode",

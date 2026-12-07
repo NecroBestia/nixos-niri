@@ -1,0 +1,13 @@
+{
+  "name": "necro-go-cost",
+  "version": "0.1.0",
+  "description": "Restore visible session cost for flat-rate OpenCode Go usage on the gateway's list price.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ]
+}
