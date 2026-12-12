@@ -16,21 +16,7 @@ let
   MyTerminal = "kitty";
 
   # Scripts personalizados (spotify, symlinks).
-  myScripts = import ../modules/scripts.nix { inherit pkgs; };
-
-  # opensnitch-ui 1.8.0: move_popup() asume que QScreen.virtualSiblingAt()
-  # siempre devuelve una pantalla. En Wayland QCursor.pos() no existe (Qt
-  # devuelve (0,0)) y si ninguna salida cubre ese punto, virtualSiblingAt()
-  # devuelve None -> AttributeError en showEvent -> la GUI aborta al primer
-  # popup. Fix tomado de upstream (commit 662a8e0f, "fix(ui): null-check
-  # screen in PromptDialog"), que aún no está en ninguna release.
-  opensnitch-ui = pkgs-unstable.opensnitch-ui.overrideAttrs (old: {
-    postPatch = (old.postPatch or "") + ''
-      substituteInPlace opensnitch/dialogs/prompt/__init__.py --replace-fail \
-        'point = self.screen().virtualSiblingAt(QtGui.QCursor.pos()).availableGeometry()' \
-        'point = (self.screen().virtualSiblingAt(QtGui.QCursor.pos()) or self.screen()).availableGeometry()'
-    '';
-  });
+  myScripts = import ../../modules/features/scripts/_impl/scripts.nix { inherit pkgs; };
 in {
   nixpkgs.config.allowUnfree = true;
 
@@ -95,30 +81,22 @@ in {
     # reciente). El resto usa nixpkgs estable.
     packages = with pkgs; [
       # Sistema y Terminal
-      starship fastfetch tree curl nil        # kitty movido a feature kitty.
-      libreoffice gh libnotify btop                   # nix-direnv removido: idem.
-
-      # Entorno Gráfico Wayland
-      playerctl wl-clipboard                            # swayidle removido: redundante.
+      fastfetch tree curl nil        # kitty y starship movidos a feature/base-home.
 
       # Multimedia y Edición
-      pavucontrol nomacs vlc mupdf qalculate-qt # zathura movido a feature.
-      pkgs.devenv            # Entornos dev declarativos con servicios
+      nomacs vlc mupdf                # zathura movido a feature; pavucontrol/qalculate-qt a base-home.
 
       # Inestables (Última versión desde nixpkgs-unstable)
       pkgs-unstable.krita      # Ilustración digital.
       pkgs-unstable.obsidian   # Notas Markdown con graph view.
       pkgs-unstable.vscodium   # VS Code sin telemetría.
       pkgs-unstable.xournalpp  # Anotaciones en PDF.
-      opensnitch-ui # Firewall interactivo (GUI, parcheado: ver let)
       pkgs-unstable.osu-lazer  # osu lazer para nixos
       pkgs-unstable.librewolf   # fork de firefox 
       #pkgs-unstable.spotify
       pkgs-unstable.spotatui
       pkgs-unstable.codex
       # Scripts locales
-      myScripts.spotify-startup # Lanzador condicional (Flatpak/nativo).
-      myScripts.niri-symlinks   # Creador de enlaces simbólicos.
     ];
   };
 

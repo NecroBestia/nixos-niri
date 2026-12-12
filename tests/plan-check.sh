@@ -227,11 +227,16 @@ check_full_parity() { # label [allow_tack]
 }
 
 check_pkg_parity() { # label
-  local label="$1"
+  local label="$1" f
   gen_hm_pkgs desktop > /tmp/chk-hm-desktop-pkgs.json 2>/dev/null
   gen_hm_pkgs notebook > /tmp/chk-hm-notebook-pkgs.json 2>/dev/null
   gen_sys_pkgs desktop > /tmp/chk-sys-desktop-pkgs.json 2>/dev/null
   gen_sys_pkgs notebook > /tmp/chk-sys-notebook-pkgs.json 2>/dev/null
+  # tack se instaló en T1.5 y es el único paquete extra permitido.
+  for f in /tmp/chk-hm-desktop-pkgs.json /tmp/chk-hm-notebook-pkgs.json \
+           /tmp/chk-sys-desktop-pkgs.json /tmp/chk-sys-notebook-pkgs.json; do
+    sed -i 's/"tack-2\.0\.0",//; s/,"tack-2\.0\.0"//' "$f"
+  done
   diff_json /tmp/base-hm-desktop-pkgs.json /tmp/chk-hm-desktop-pkgs.json "paquetes HM desktop sin cambios"
   diff_json /tmp/base-hm-notebook-pkgs.json /tmp/chk-hm-notebook-pkgs.json "paquetes HM notebook sin cambios"
   diff_json /tmp/base-system-desktop-pkgs.json /tmp/chk-sys-desktop-pkgs.json "paquetes sistema desktop sin cambios ($label)"

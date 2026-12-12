@@ -24,6 +24,7 @@ let
       self.homeManagerModules.opencode
       self.homeManagerModules.dsh
       self.homeManagerModules.firefox
+      self.homeManagerModules.scripts
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };
