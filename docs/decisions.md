@@ -59,3 +59,34 @@ aunque el contenido sea idéntico. El check definitivo compara, por cada clave
 de `home.file`, el contenido del source base contra el actual, normalizando
 hashes de `/nix/store/` y `nixFlake-tack` → `nixFlake`. Detecta cambios reales
 de contenido; no penaliza mover archivos ni renombrar el repo.
+
+## D7 — Revs congeladas; canales solo con aprobación (T3.4, 2026-12-12)
+
+`tack dedup` no encontró nada que deduplicar y `tack look -v` reporta los 21
+pins sin cambios; `all_follow` cubre `nixpkgs`, `nixpkgs-stable` y
+`nixpkgs-unstable` y `kernel` mantiene `frozen = true`. Se decide **no**
+reemplazar las URLs `?rev=` por canales o ramas en esta migración: la paridad
+está validada contra revs exactas y cualquier canal introduce deriva de
+versiones ajena al objetivo de "mismo comportamiento". Cambiar a canales queda
+para una tarea posterior con aprobación explícita y `nix store diff-closures`
+por pin.
+
+## D8 — Kernel 6.18.13 frozen con NVIDIA 570 (T3.4, 2026-12-12)
+
+Verificación de compatibilidad: las series propietarias 570/575/580 son las
+últimas que soportan kernels hasta la línea 6.18 (LTS); el salto a 6.19+
+requiere 580.126.18 o superior. El pin `kernel` (6.18.13) con NVIDIA
+570.195.03 se mantiene `frozen = true`; moverlo rompería el driver de la GTX
+970 (Maxwell) y no hay fix de USB del notebook que justifique el riesgo sin
+prueba en hardware. Cualquier actualización futura debe mover kernel y driver
+juntos y validarse con `nvidia-smi` en el desktop.
+
+## D9 — Limpieza de configs muertas (T3.4, 2026-12-12)
+
+Se eliminaron `home-manager/modules/obs.nix` (no importado; OBS está muerto
+como paquete), `home-manager/config/neovim` (reemplazado por
+`modules/features/nvim/config/nvim` desde T2.4), `home-manager/config/waybar`
+(sin módulo que lo cablee) y `home-manager/config/dsh/*.mjs` (el parche
+"Always allow" es nativo desde dsh 0.2.2 y sus anclajes ya no existen). Antes
+de borrar se verificó por grep que ninguna referencia de configuración los
+usara; los comentarios históricos en módulos no cuentan como wiring.
