@@ -1,254 +1,97 @@
-# NixFlake — Configuración NixOS + Home Manager
+# nixFlake-tack — NixOS + Home Manager sobre tack 2.0 y flake-parts
 
-Flake NixOS que gestiona dos máquinas con Niri como compositor Wayland:
+Configuración declarativa de dos máquinas (desktop y notebook) con Niri como
+compositor Wayland. La estructura es híbrida: `flake.nix` solo cablea tack,
+flake-parts e import-tree; cada capacidad vive en una **feature** auto-importada.
 
 | Host | Descripción |
-|------|-------------|
-| **desktop** | PC sobremesa, GPU NVIDIA serie 570, discos NTFS, kernel pinneado |
-| **notebook** | ThinkPad, batería Intel, sin virtualización, thermald |
+|---|---|
+| **desktop** | PC sobremesa, NVIDIA 570 (GTX 970), dual-boot, kernel 6.18.13 pineado |
+| **notebook** | ThinkPad, batería/thermal, USB fix del kernel pineado |
 
 ## Estructura
 
 ```
 nixFlake-tack/
-├── flake.nix                 # Entrada principal (inputs + outputs)
-├── flake.lock                # Lockfile (trackear en git)
-├── .gitignore
-│
-├── nixos/                    # ← Configuración del SISTEMA
-│   ├── hosts/
-│   │   ├── desktop/          # Host: PC sobremesa
-│   │   │   ├── configuration.nix
-│   │   │   └── hardware-configuration.nix
-│   │   ├── notebook/         # Host: ThinkPad
-│   │   │   ├── configuration.nix
-│   │   │   └── hardware-configuration.nix
-│   │   └── shared/
-│   │       └── default.nix   # Módulos + config común
-│   └── modules/              # Módulos funcionales
-│       ├── audio.nix         # PipeWire + WirePlumber
-│       ├── bluetooth.nix     # Blueman
-│       ├── bootloader.nix    # GRUB EFI + osProber
-│       ├── containers.nix    # Podman/Docker (toggleable)
-│       ├── displayManager.nix# SDDM + tema astronauta
-│       ├── fileManager.nix   # Nautilus (toggleable)
-│       ├── firewall.nix      # nftables + OpenSnitch (toggleable)
-│       ├── locale.nix        # es_MX / es_CL
-│       ├── niri.nix          # Niri compositor (system-level)
-│       ├── nvidia.nix        # Driver NVIDIA pinneado 570
-│       ├── services.nix      # SSH, Syncthing, Flatpak, portales XDG
-│       ├── steam.nix         # Steam + Gamescope + Proton-GE
-│       └── vm.nix            # libvirtd (toggleable)
-│
-├── home-manager/             # ← Configuración de USUARIO
-│   ├── hosts/
-│   │   ├── desktop/
-│   │   │   └── default.nix   # Waybar desktop
-│   │   └── notebook/
-│   │       └── default.nix   # Waybar notebook
-│   ├── shared/
-│   │   └── default.nix       # Temas, scripts, alias, GTK/Qt, opencode
-│   ├── modules/
-│   │   ├── firefox.nix       # Firefox desde nixpkgs-unstable
-│   │   ├── niri.nix          # Niri (user-level) + swayidle + mako
-│   │   ├── nvim.nix          # Neovim aislado con LSPs
-│   │   ├── scripts.nix       # niri-clipboard, niri-wallpaper, spotify-startup
-│   │   ├── systemd.nix       # wlsunset + timer 22:00
-│   │   ├── waybar.nix        # Barra de estado
-│   │   └── wlogout.nix       # Menú de apagado
-│   └── config/               # Dotfiles
-│       ├── fuzzel/
-│       ├── kitty/
-│       ├── mako/
-│       ├── neovim/
-│       ├── niri/
-│       ├── waybar/
-│       ├── wlogout/
-│       └── zathura/
-```
-
-## Requisitos
-
-- NixOS 25.05+
-- Flakes habilitados (`nix.settings.experimental-features = [ "nix-command" "flakes" ]`)
-- Git
-
-## Instalación en una máquina nueva
-
-### 1. Clonar el repositorio
-
-```bash
-git clone <tu-repo> ~/nixFlake-tack
-```
-
-### 2. Generar hardware-configuration.nix
-
-En la máquina nueva, generar el archivo de hardware:
-
-```bash
-sudo nixos-generate-config --show-hardware-config > ~/nixFlake-tack/nixos/hosts/<nombre>/hardware-configuration.nix
-```
-
-### 3. Crear el host
-
-Copiar la configuración de un host existente como plantilla:
-
-```bash
-cp ~/nixFlake-tack/nixos/hosts/desktop/configuration.nix ~/nixFlake-tack/nixos/hosts/<nombre>/configuration.nix
-```
-
-Editar `configuration.nix`:
-- Cambiar `networking.hostName`
-- Ajustar discos, GPU, kernel
-- Activar/desactivar módulos toggleables
-
-### 4. Registrar el host en flake.nix
-
-Agregar una entrada en `nixosConfigurations`:
-
-```nix
-<nombre> = nixpkgs.lib.nixosSystem {
-  inherit system;
-  specialArgs = { inherit inputs pkgs-unstable; };
-  modules = [
-    ./nixos/hosts/<nombre>/configuration.nix
-  ];
-};
-```
-
-### 5. Hacer rebuild
-
-```bash
-sudo nixos-rebuild switch --flake ~/nixFlake-tack#<nombre>
-```
-
-## Uso diario
-
-### Reconstruir sistema
-
-```bash
-sudo nixos-rebuild switch --flake ~/nixFlake-tack#<nombre>
-# o usando el alias (si ya corre Home Manager):
-sys-switch
-```
-
-### Reconstruir Home Manager
-
-```bash
-home-manager switch --flake ~/nixFlake-tack#"necro@<hostname>"
-# o usando el alias:
-hm-switch
-```
-
-### Ambos a la vez
-
-```bash
-sys-switch && hm-switch
-```
-
-## Módulos toggleables
-
-| Opción | Default | Descripción |
-|--------|---------|-------------|
-| `vm.libvirtd` | `true` | Virtualización KVM/QEMU |
-| `services.opensnitch.enable` | `true` | Firewall interactivo |
-| `programs.containers.enable` | `true` | Runtime de contenedores |
-| `programs.containers.backend` | `"podman"` | `"podman"` o `"docker"` |
-| `fileManager.enable` | `true` | Nautilus + GVFS + UDisks2 |
-
-Cada host puede overridear:
-
-```nix
-# notebook/configuration.nix
-vm.libvirtd = false;
-services.opensnitch.enable = false;
-```
-
-## Personalización
-
-### Wallpapers
-
-Los scripts `niri-wallpaper` y `niri-wallpaper-blur` buscan imágenes en `~/Pictures/Wallpapers/`. Formatos: `.jpg` y `.png`.
-
-### Tema GTK/Qt/Cursor
-
-Editar variables al inicio de `home-manager/shared/default.nix`:
-
-```nix
-themeName = "Colloid-Dark";
-cursorName = "Bibata-Modern-Ice";
-cursorSize = 24;
-MyTerminal = "kitty";
-```
-
-### Atajos de teclado
-
-Editar `home-manager/config/niri/binds.kdl`.
-
-## A futuro: Disko + Impermanence
-
-Está planificado integrar dos herramientas avanzadas de NixOS:
-
-### Disko — Particionado declarativo
-
-[Disko](https://github.com/nix-community/disko) permite definir el particionado y formateo de discos directamente desde Nix, sin intervención manual. El flake completo (SO + particiones) se aplica de una sola vez.
-
-Estructura planeada:
-
-```
-nixos/
-├── disk-configs/
-│   ├── desktop.nix      # EFI + ext4 root + swap + NTFS data
-│   └── notebook.nix      # EFI + ext4 root + swap
-```
-
-Ejemplo de uso futuro:
-
-```bash
-# Particionar y formatear desde cero
-sudo nix run github:nix-community/disko -- --mode disko ./nixos/disk-configs/desktop.nix
-
-# Luego instalar el sistema
-sudo nixos-install --flake ~/nixFlake-tack#desktop
-```
-
-### Impermanence — Sistema de archivos efímero
-
-[Impermanence](https://github.com/nix-community/impermanence) monta `/` en tmpfs y solo persiste lo declarado explícitamente (via `/persist`). Cada reinicio obtiene un sistema limpio.
-
-```
-nixos/
+├── flake.nix                  # wiring: tack + flake-parts + import-tree
+├── flake.lock                 # vacío a propósito: los inputs viven en .tack/
+├── .tack/
+│   ├── pins.toml              # 21 pins con rev exacta (grupos system/apps/hardware/skills)
+│   ├── pins.lock.json         # narHash resueltos
+│   └── default.nix            # (import ./.tack) { } → inputs
 ├── modules/
-│   └── impermanence.nix  # Directorios y archivos a persistir
+│   ├── hosts/                 # manifests: qué features usa cada host
+│   │   ├── desktop.nix        # nixosConfigurations.desktop
+│   │   ├── notebook.nix       # nixosConfigurations.notebook
+│   │   └── home.nix           # homeConfigurations."necro@<host>"
+│   └── features/<name>/
+│       ├── default.nix        # SOLO aquí se declara flake.*Modules
+│       ├── _impl/             # módulos/helpers (no los ve import-tree)
+│       └── config/            # dotfiles y scripts
+├── nixos/                     # configuración cruda del sistema (hosts + shared)
+├── home-manager/              # configuración cruda de usuario (hosts + shared)
+├── docs/                      # inventory, decisions, noctalia-apps, testing
+└── tests/plan-check.sh        # suite de aceptación del plan de migración
 ```
 
-Lo que se persiste típicamente:
+`import-tree ./modules/features` importa únicamente los `default.nix` de cada
+feature. Regla: **solo** esos archivos declaran `flake.nixosModules.<x>` o
+`flake.homeManagerModules.<x>`; todo lo demás va bajo `_impl/` o con prefijo
+`_`. Añadir una feature = crear `modules/features/<x>/default.nix` y sumar
+`self.nixosModules.<x>` / `self.homeManagerModules.<x>` al host que corresponda.
 
-| Ruta | Motivo |
-|------|--------|
-| `/etc/ssh/ssh_host_*` | Claves del host SSH |
-| `/var/lib/bluetooth` | Dispositivos emparejados |
-| `/var/lib/flatpak` | Apps Flatpak instaladas |
-| `/var/lib/systemd` | Estados de servicios |
-| `/home` | Datos de usuario |
-| `/persist/root` | Dotfiles de root |
+## Comandos
 
-Ambos módulos son compatibles y se complementan: **Disko** declara la estructura de particiones (incluyendo `/persist`), e **Impermanence** define qué vive en `/persist` y qué se regenera en cada boot.
+```bash
+# Rebuild (alias declarados en home-manager/shared)
+hm-switch     # home-manager switch --flake ~/nixFlake-tack#"necro@$HOSTNAME"
+sys-switch    # sudo nixos-rebuild switch --flake ~/nixFlake-tack#$HOSTNAME
 
-## Solución de problemas
+# Pins (tack 2.0, instalado por la feature tack)
+tack look                  # estado de los 21 pins
+tack update system         # mueve el grupo system (o apps|hardware|skills)
+tack update nixpkgs        # mueve un pin individual
+tack undo                  # revierte el último update con historial
+tack dedup                 # deduplica follows
+tack freeze kernel         # vuelve a congelar el kernel
 
-### `docker` group no existe con Podman
+# Verificación
+nix flake check
+./tests/plan-check.sh --list          # tareas del plan
+./tests/plan-check.sh --only T3       # prefijo de tarea
+./tests/plan-check.sh                 # suite completa (builds + paridad)
+```
 
-El grupo `docker` solo se agrega cuando `programs.containers.backend = "docker"`. Con Podman no se necesita.
+- **Kernel frozen:** `inputs.kernel` está en 6.18.13 con `frozen = true`; NVIDIA
+  570 (Maxwell) solo soporta hasta la línea 6.18. No mover kernel y driver por
+  separado; validar con `nvidia-smi` en desktop.
+- **Nunca `nix flake update`:** los inputs se gestionan con tack. `flake.lock`
+  queda vacío porque tack inyecta los pins en evaluación.
+- **Staging:** `git add -A` antes de cualquier `nix build`/`eval` (los flakes
+  ignoran archivos sin trackear).
 
-### OpenSnitch bloquea todo al inicio
+## Noctalia (modelo B + E′)
 
-`services.opensnitch.settings.DefaultAction = "deny"`. Usar `opensnitch-ui` para permitir apps. Desactivar con `services.opensnitch.enable = false` en el host si es muy restrictivo.
+- Config curada read-only: `common.toml` + `hosts/<host>.toml`, este último
+  incluye al común y gana (`[include] autoload=false`).
+- La GUI escribe solo `~/.local/state/noctalia/settings.toml` (overlay de
+  runtime, gana sobre lo curado).
+- `noctalia-capture` (solo lectura) muestra el diff overlay ↔ curado para
+  promover a mano y commitear. No existe ningún servicio que escriba el repo.
+- Las plantillas generan únicamente artefactos dedicados (`noctalia.conf`,
+  `noctaliarc`, `noctalia.css`, `noctalia.kdl`, `noctalia.lua`); los configs
+  base de HM son read-only y declaran el include/source.
+- Matriz completa y política por app: `docs/noctalia-apps.md`.
 
-### NVIDIA + kernel pinneado
+## Documentación
 
-El kernel está fijado a una revisión específica de nixpkgs (rev `d756e13`). No cambiar sin verificar compatibilidad con el driver 570.195.03.
+- `docs/inventory.md` — 218 filas de paquetes con attr, host, origen y fase.
+- `docs/decisions.md` — decisiones D1–D11 y rulings de la migración.
+- `docs/noctalia-apps.md` — plantillas, hooks, outputs y modelo de sync.
+- `tests/README.md` — cómo correr la suite, modos `--fast/--full/--runtime` y baseline.
 
-### Syncthing no monta disco
+## Fallback
 
-Los discos NTFS usan `x-systemd.automount` — Syncthing espera automáticamente a que el disco esté disponible.
+El repo anterior `~/nixFlake` quedó intacto en `main` durante la migración; se
+puede volver a él con `sudo nixos-rebuild switch --flake ~/nixFlake#<host>` si
+una generación nueva falla. El tag `pre-tack` de este repo marca el baseline.

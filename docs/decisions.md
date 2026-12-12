@@ -125,3 +125,10 @@ generado (bootstrap vacío si falta), gtk.css en HM con `@import`, sioyek
 declara su `source`, un único generador de nvim; plantillas muertas deshabilitadas.
 El split common/host se validó round-trip contra los TOML originales y
 `noctalia config validate` pasa en ambos hosts.
+
+## D12 — README y cierre de fase 3 (T3.7, 2026-12-12)
+
+README reescrito para la estructura tack/híbrida (wiring, `/`features,
+comandos tack, kernel frozen, modelo Noctalia B+E′, fallback al repo viejo).
+El inventario quedó actualizado a las rutas de features y la fase 3 cierra con
+el tag `fase-3`.
