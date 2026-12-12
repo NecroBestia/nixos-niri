@@ -20,6 +20,7 @@ let
       self.homeManagerModules.kitty
       self.homeManagerModules.zathura
       self.homeManagerModules.sioyek
+      self.homeManagerModules.nvim
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

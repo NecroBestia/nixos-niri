@@ -348,7 +348,7 @@ in {
   #-----------------------------------------------------------------
   imports = [
     ../modules/firefox.nix   # Firefox desde unstable.
-    ../modules/nvim.nix      # Neovim aislado con LSPs.
+    # Neovim movido a modules/features/nvim.
     ../modules/opencode.nix  # opencode (skills, plugins, MCPs).
     ../modules/kdenlive.nix  # kdenlive: GSettings schemas para GLib.
     ../modules/zoom.nix      # Zoom: screen share nativo Wayland (portal GNOME).
