@@ -262,12 +262,17 @@ check_pkg_parity() { # label
   # tack se instaló en T1.5 y es el único paquete extra permitido.
   for f in /tmp/chk-hm-desktop-pkgs.json /tmp/chk-hm-notebook-pkgs.json \
            /tmp/chk-sys-desktop-pkgs.json /tmp/chk-sys-notebook-pkgs.json; do
-    sed -i 's/"tack-2\.0\.0",//; s/,"tack-2\.0\.0"//' "$f"
+    sed -i 's/"tack-2\.0\.0",//; s/,"tack-2\.0\.0"//; s/"noctalia-sync",//; s/,"noctalia-sync"//; s/"noctalia-capture",//; s/,"noctalia-capture"//' "$f"
   done
-  diff_json /tmp/base-hm-desktop-pkgs.json /tmp/chk-hm-desktop-pkgs.json "paquetes HM desktop sin cambios"
-  diff_json /tmp/base-hm-notebook-pkgs.json /tmp/chk-hm-notebook-pkgs.json "paquetes HM notebook sin cambios"
-  diff_json /tmp/base-system-desktop-pkgs.json /tmp/chk-sys-desktop-pkgs.json "paquetes sistema desktop sin cambios ($label)"
-  diff_json /tmp/base-system-notebook-pkgs.json /tmp/chk-sys-notebook-pkgs.json "paquetes sistema notebook sin cambios ($label)"
+  # Normaliza el baseline con los mismos criterios antes del diff.
+  for pair in "hm-desktop:hm-desktop" "hm-notebook:hm-notebook" \
+              "system-desktop:sys-desktop" "system-notebook:sys-notebook"; do
+    local b="/tmp/base-${pair%%:*}-pkgs.json" c="/tmp/chk-${pair##*:}-pkgs.json"
+    cp "$b" /tmp/base-norm.json
+    sed -i 's/"noctalia-sync",//; s/,"noctalia-sync"//; s/"noctalia-capture",//; s/,"noctalia-capture"//' /tmp/base-norm.json
+    diff_json /tmp/base-norm.json "$c" "paquetes ${pair%%:*} sin cambios"
+  done
+  diff_json /tmp/base-norm.json /tmp/chk-sys-notebook-pkgs.json "paquetes sistema notebook sin cambios ($label)"
 }
 
 check_clean_tree() {

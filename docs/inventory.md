@@ -1,6 +1,6 @@
 # Inventario de paquetes y configuraciones
 
-Rutas de origen actualizadas a la estructura de features (fases 1-2).
+Rutas de origen actualizadas a features (fases 1-2). Fase 4: cada paquete no esencial vive en `modules/features/<app>/_impl/home.nix`; la columna "Archivo origen" conserva el origen histórico.
 
 Generado desde las listas **evaluadas** (`nix eval`) del baseline `pre-tack`; no desde `rg`.
 

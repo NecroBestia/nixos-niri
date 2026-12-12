@@ -73,23 +73,6 @@ in {
       PYTHON_HISTORY = "$XDG_STATE_HOME/python_history";
     };
 
-    #-----------------------------------------------------------------
-    # PAQUETES DE USUARIO
-    #-----------------------------------------------------------------
-    # Divididos por categoría para facilitar el mantenimiento.
-    # Los paquetes "unstable" son la excepción (necesitan versión
-    # reciente). El resto usa nixpkgs estable.
-    packages = with pkgs; [
-      # Sistema y Terminal
-      fastfetch tree curl nil        # kitty y starship movidos a feature/base-home.
-
-      # Multimedia y Edición
-      # nomacs, vlc, mupdf y spotatui movidos a features (fase 4).
-
-      # Inestables (Última versión desde nixpkgs-unstable)
-      #pkgs-unstable.spotify
-      # Scripts locales
-    ];
   };
 
   #-----------------------------------------------------------------
