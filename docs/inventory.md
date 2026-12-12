@@ -1,5 +1,7 @@
 # Inventario de paquetes y configuraciones
 
+Rutas de origen actualizadas a la estructura de features (fases 1-2).
+
 Generado desde las listas **evaluadas** (`nix eval`) del baseline `pre-tack`; no desde `rg`.
 
 Totales: sistema 219 (desktop) / 203 (notebook); HM 63 / 63. Cada paquete aparece una vez;
@@ -18,7 +20,7 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | bibata-cursors-2.0.7 | bibata-cursors | nixpkgs | home | desktop/notebook | (evaluado; sin token directo) | — |  | base |
 | bind-9.20.30 | bind | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | blueman-2.4.6 | blueman | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
-| bluez-5.86 | bluez | nixpkgs | sistema | desktop/notebook | home-manager/modules/noctalia-plugins.nix | — |  | 4 |
+| bluez-5.86 | bluez | nixpkgs | sistema | desktop/notebook | modules/features/noctalia/_impl/plugins.nix | — |  | 4 |
 | brightnessctl-0.5.1 | brightnessctl | nixpkgs | sistema | notebook | nixos/hosts/notebook/configuration.nix | — |  | 4 |
 | btop-1.4.7 | btop | nixpkgs | home | desktop/notebook | home-manager/shared/default.nix | — | Monitor; esencial; T2.8 | 2 |
 | bzip2-1.0.8 | bzip2 | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
@@ -26,7 +28,7 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | colloid-icon-theme-2025-07-19 | colloid-icon-theme | nixpkgs | home | desktop/notebook | (evaluado; sin token directo) | — |  | base |
 | coreutils-full-9.11 | coreutils-full | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | cpio-2.15 | cpio | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
-| curl-8.23.0 | curl | nixpkgs | sistema+home | desktop/notebook | home-manager/modules/nvim.nix (+1) | — |  | base |
+| curl-8.23.0 | curl | nixpkgs | sistema+home | desktop/notebook | modules/features/nvim/_impl/home.nix (+1) | — |  | base |
 | dbus-1.16.2 | dbus | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | dbus-broker-37 | dbus-broker | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | dconf-0.49.0 | dconf | nixpkgs | sistema | desktop/notebook | home-manager/shared/default.nix | — |  | 4 |
@@ -45,7 +47,7 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | ffmpegthumbnailer-2.3.0 | ffmpegthumbnailer | nixpkgs | sistema | desktop/notebook | nixos/modules/fileManager.nix | — |  | 4 |
 | findutils-4.10.0 | findutils | nixpkgs | sistema | desktop/notebook | home-manager/hosts/desktop/default.nix (+1) | — |  | 4 |
 | firefox-158.0.1 | firefox | unstable | home | desktop/notebook | flake.nix (+2) | — | pkgs-unstable; T2.7 | 2 |
-| flatpak-1.18.4 | flatpak | nixpkgs | sistema | desktop/notebook | home-manager/modules/scripts.nix (+1) | — |  | 4 |
+| flatpak-1.18.4 | flatpak | nixpkgs | sistema | desktop/notebook | modules/features/scripts/_impl/scripts.nix (+1) | — |  | 4 |
 | fontconfig-2.17.1 | fontconfig | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | freecad-wrapped | freecad-wrapped | nixpkgs | sistema | desktop | nixos/modules/freecad.nix | — |  | 4 |
 | fuse-2.9.9 | fuse | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
@@ -56,13 +58,13 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | gawk-5.4.1 | gawk | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | getconf-glibc-2.42-103 | getconf-glibc | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | getent-glibc-2.42-103 | getent-glibc | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
-| gh-2.103.3 | gh | nixpkgs | home | desktop/notebook | home-manager/modules/opencode.nix (+1) | — | CLI GitHub; esencial shell; T2.8 | 2 |
-| git-2.54.0 | git | nixpkgs | sistema+home | desktop/notebook | home-manager/modules/noctalia-plugins.nix (+4) | — |  | base |
+| gh-2.103.3 | gh | nixpkgs | home | desktop/notebook | modules/features/opencode/_impl/home.nix (+1) | — | CLI GitHub; esencial shell; T2.8 | 2 |
+| git-2.54.0 | git | nixpkgs | sistema+home | desktop/notebook | modules/features/noctalia/_impl/plugins.nix (+4) | — |  | base |
 | glibc-2.42-103 | glibc | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | glibc-locales-2.42-103 | glibc-locales | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | gnome-autoar-0.4.5 | gnome-autoar | nixpkgs | sistema | desktop/notebook | nixos/modules/fileManager.nix | — |  | 4 |
 | gnome-desktop-44.5 | gnome-desktop | nixpkgs | sistema | desktop/notebook | nixos/modules/fileManager.nix | — |  | 4 |
-| gnome-keyring-50.0 | gnome-keyring | nixpkgs | sistema | desktop/notebook | home-manager/modules/niri.nix | — |  | 4 |
+| gnome-keyring-50.0 | gnome-keyring | nixpkgs | sistema | desktop/notebook | modules/features/niri/_impl/home.nix | — |  | 4 |
 | gnugrep-3.12 | gnugrep | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | gnused-4.10 | gnused | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | gnutar-1.35 | gnutar | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
@@ -109,10 +111,10 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | neovim-isolated | neovim | unstable | home | desktop/notebook | flake.nix (+1) | config/nvim |  | 2 |
 | network-manager-applet-1.36.0 | network-manager-applet | nixpkgs | sistema | notebook | (evaluado; sin token directo) | — |  | 4 |
 | networkmanager-1.56.0 | networkmanager | nixpkgs | sistema | desktop/notebook | nixos/hosts/shared/default.nix | — |  | 4 |
-| nil-2025-06-13 | nil | nixpkgs | home | desktop/notebook | home-manager/modules/nvim.nix (+1) | — |  | base |
+| nil-2025-06-13 | nil | nixpkgs | home | desktop/notebook | modules/features/nvim/_impl/home.nix (+1) | — |  | base |
 | niri-26.04 | niri | unstable | sistema | desktop/notebook | flake.nix (+9) | config/niri |  | 4 |
-| niri-symlinks | scripts | nixpkgs | home | desktop/notebook | home-manager/modules/noctalia.nix (+1) | — |  | 2 |
-| nix-2.34.9 | nix | nixpkgs | sistema | desktop/notebook | home-manager/modules/dsh.nix (+5) | — |  | 4 |
+| niri-symlinks | scripts | nixpkgs | home | desktop/notebook | modules/features/noctalia/_impl/module.nix (+1) | — |  | 2 |
+| nix-2.34.9 | nix | nixpkgs | sistema | desktop/notebook | modules/features/dsh/_impl/home.nix (+5) | — |  | 4 |
 | nix-bash-completions-0.6.8 | nix-bash-completions | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | nix-info | nix-info | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | nixos-build-vms | nixos-build-vms | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
@@ -129,7 +131,7 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | nixos-version | nixos-version | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | noctalia-5.4.0 | noctalia | nixpkgs | home | notebook | flake.nix (+7) | — |  | 4 |
 | noctalia-plugins | noctaliaPlugins | noctalia | home | desktop | home-manager/hosts/desktop/default.nix (+1) | config/noctalia | Plugins Noctalia pinneados; T2.2 | 2 |
-| noctalia-sync | noctalia-sync | noctalia | home | desktop/notebook | home-manager/modules/noctalia.nix | config/noctalia | Script de sync; T2.2; se rediseña en T3.6 | 2 |
+| noctalia-sync | noctalia-sync | noctalia | home | desktop/notebook | modules/features/noctalia/_impl/module.nix | config/noctalia | Script de sync; T2.2; se rediseña en T3.6 | 2 |
 | nomacs-3.22.1 | nomacs | nixpkgs | home | desktop/notebook | home-manager/shared/default.nix | — |  | 4 |
 | nvidia-settings-570.195.03 | nvidia-settings | nixpkgs | sistema | desktop | home-manager/shared/default.nix | — |  | 4 |
 | nvidia-x11-570.195.03 | nvidia-x11 | nixpkgs | sistema | desktop | (evaluado; sin token directo) | — |  | 4 |
@@ -142,7 +144,7 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | OpenTabletDriver-0.6.7 | OpenTabletDriver | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | osu-lazer-2026.1005.0 | osu-lazer | nixpkgs | home | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | papirus-icon-theme-20250501 | papirus-icon-theme | nixpkgs | sistema | desktop/notebook | nixos/hosts/shared/default.nix | — |  | base |
-| patch-2.8 | patch | nixpkgs | sistema | desktop/notebook | home-manager/modules/opencode.nix | — |  | 4 |
+| patch-2.8 | patch | nixpkgs | sistema | desktop/notebook | modules/features/opencode/_impl/home.nix | — |  | 4 |
 | pavucontrol-6.2 | pavucontrol | nixpkgs | home | desktop/notebook | home-manager/shared/default.nix | — | Mezclador audio; esencial; T2.8 | 2 |
 | perl-5.42.3 | perl | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | pipewire-1.6.6 | pipewire | nixpkgs | sistema | desktop/notebook | nixos/modules/audio.nix | — |  | 4 |
@@ -166,22 +168,22 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | setxkbmap-1.3.4 | setxkbmap | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | shadow-4.19.4 | shadow | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | shared-mime-info-2.4 | shared-mime-info | nixpkgs | sistema+home | desktop/notebook | nixos/modules/fileManager.nix | — |  | base |
-| sioyek-wrapped | sioyek-wrapped | nixpkgs | home | desktop/notebook | home-manager/modules/sioyek.nix | — |  | 4 |
+| sioyek-wrapped | sioyek-wrapped | nixpkgs | home | desktop/notebook | modules/features/sioyek/_impl/home.nix | — |  | 4 |
 | sound-theme-freedesktop-0.8 | sound-theme-freedesktop | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | spice-vdagent-0.23.0 | spice-vdagent | nixpkgs | sistema | desktop | nixos/modules/vm.nix | — |  | 4 |
 | spotatui-0.46.0 | spotatui | nixpkgs | home | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
-| spotify-startup | scripts | nixpkgs | home | desktop/notebook | home-manager/modules/noctalia.nix (+1) | — |  | 2 |
-| spotifyd-0.4.2 | spotifyd | unstable | home | desktop/notebook | home-manager/modules/spotifyd.nix | — | Usa `hostname` + `pkgs-unstable`; feature en T2.9 | 2 |
+| spotify-startup | scripts | nixpkgs | home | desktop/notebook | modules/features/noctalia/_impl/module.nix (+1) | — |  | 2 |
+| spotifyd-0.4.2 | spotifyd | unstable | home | desktop/notebook | modules/features/spotifyd/_impl/home.nix | — | Usa `hostname` + `pkgs-unstable`; feature en T2.9 | 2 |
 | starship-1.25.1 | starship | nixpkgs | home | desktop/notebook | home-manager/shared/default.nix | — |  | 2 |
 | steam-1.0.0.85 | steam | nixpkgs | sistema | desktop | (evaluado; sin token directo) | — |  | 4 |
 | steam-gamescope | steam-gamescope | nixpkgs | sistema | desktop | (evaluado; sin token directo) | — |  | 4 |
 | steam-run-1.0.0.85 | steam-run | nixpkgs | sistema | desktop | (evaluado; sin token directo) | — |  | 4 |
 | strace-7.3 | strace | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
-| sudo-1.9.17p2 | sudo | nixpkgs | sistema | desktop/notebook | home-manager/modules/noctalia-plugins.nix (+1) | — |  | 4 |
-| swayidle-1.9.0 | swayidle | nixpkgs | home | desktop/notebook | home-manager/modules/niri.nix (+1) | — |  | 4 |
-| swaylock-1.8.5 | swaylock | nixpkgs | home | desktop/notebook | home-manager/modules/niri.nix | — |  | 4 |
+| sudo-1.9.17p2 | sudo | nixpkgs | sistema | desktop/notebook | modules/features/noctalia/_impl/plugins.nix (+1) | — |  | 4 |
+| swayidle-1.9.0 | swayidle | nixpkgs | home | desktop/notebook | modules/features/niri/_impl/home.nix (+1) | — |  | 4 |
+| swaylock-1.8.5 | swaylock | nixpkgs | home | desktop/notebook | modules/features/niri/_impl/home.nix | — |  | 4 |
 | syncthing-2.1.3 | syncthing | nixpkgs | sistema | desktop/notebook | nixos/modules/services.nix | — |  | 4 |
-| systemd-260.5 | systemd | nixpkgs | sistema | desktop/notebook | home-manager/modules/noctalia.nix (+1) | — |  | 4 |
+| systemd-260.5 | systemd | nixpkgs | sistema | desktop/notebook | modules/features/noctalia/_impl/module.nix (+1) | — |  | 4 |
 | tailscale-1.98.10 | tailscale | nixpkgs | sistema | desktop/notebook | nixos/modules/services.nix | — |  | 4 |
 | texinfo-interactive-7.2 | texinfo-interactive | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | time-1.10 | time | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
@@ -189,15 +191,15 @@ la columna Host(s) indica dónde está instalado y Fase decide el destino de la 
 | udisks-2.11.2 | udisks | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | upower-1.91.4 | upower | nixpkgs | sistema | notebook | nixos/hosts/notebook/configuration.nix | — |  | 4 |
 | util-linux-2.42.4 | util-linux | nixpkgs | sistema | desktop/notebook | home-manager/hosts/desktop/default.nix (+1) | — |  | 4 |
-| vim-9.2.0541 | vim | nixpkgs | sistema | desktop/notebook | home-manager/modules/nvim.nix (+2) | — |  | base |
+| vim-9.2.0541 | vim | nixpkgs | sistema | desktop/notebook | modules/features/nvim/_impl/home.nix (+2) | — |  | base |
 | vim.desktop | vim.desktop | nixpkgs | home | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | virt-manager-5.1.0 | virt-manager | nixpkgs | sistema | desktop | nixos/modules/vm.nix | — |  | 4 |
 | vlc-3.0.24 | vlc | nixpkgs | home | desktop/notebook | home-manager/shared/default.nix | — |  | 4 |
 | vscodium-1.140.06880 | vscodium | nixpkgs | home | desktop/notebook | flake.nix | — |  | 4 |
-| wget-1.25.0 | wget | nixpkgs | sistema | desktop/notebook | home-manager/modules/nvim.nix (+1) | — |  | base |
+| wget-1.25.0 | wget | nixpkgs | sistema | desktop/notebook | modules/features/nvim/_impl/home.nix (+1) | — |  | base |
 | which-2.23 | which | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | wireplumber-0.5.14 | wireplumber | nixpkgs | sistema | desktop/notebook | nixos/modules/audio.nix | — |  | 4 |
-| wl-clipboard-2.3.0 | wl-clipboard | nixpkgs | home | desktop/notebook | home-manager/modules/nvim.nix (+1) | — | Portapapeles Wayland; esencial; T2.8 | 2 |
+| wl-clipboard-2.3.0 | wl-clipboard | nixpkgs | home | desktop/notebook | modules/features/nvim/_impl/home.nix (+1) | — | Portapapeles Wayland; esencial; T2.8 | 2 |
 | wolfram-engine-15.0.0 | wolfram-engine | nixpkgs | home | desktop/notebook | (evaluado; sin token directo) | — | Override unfree; T4.3 | 4 |
 | wpa_supplicant-2.12 | wpa_supplicant | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
 | X11-fonts | X11-fonts | nixpkgs | sistema | desktop/notebook | (evaluado; sin token directo) | — |  | 4 |
