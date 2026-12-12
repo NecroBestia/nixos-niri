@@ -11,13 +11,13 @@
 
 let
   #-----------------------------------------------------------------
-  # Kernel pinneado (nixpkgs-kernel)
+  # Kernel pinneado (input kernel)
   #-----------------------------------------------------------------
   # MOTIVO: el kernel zen 7.1.2 de nixpkgs 26.05 provocaba un oops del
   # kernel (execmem_free/load_module) en el primer hotplug USB, dejando
   # al GameSir-K1 sin permisos en /dev/input. Se usa el mismo kernel
   # pinneado (6.18.13 zen, rev d756e13) que el desktop.
-  pkgs-kernel = import inputs.nixpkgs-kernel {
+  pkgs-kernel = import inputs.kernel {
     inherit (pkgs.stdenv.hostPlatform) system;
     config.allowUnfree = true;
   };
@@ -25,7 +25,6 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ../shared/default.nix
   ];
 
   #-----------------------------------------------------------------

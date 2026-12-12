@@ -1,0 +1,21 @@
+{ self, inputs, ... }:
+let
+  system = "x86_64-linux";
+in
+{
+  flake.nixosConfigurations.notebook = inputs.nixpkgs.lib.nixosSystem {
+    inherit system;
+    specialArgs = {
+      inherit inputs;
+      pkgs-unstable = import inputs.unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+      hostname = "notebook";
+    };
+    modules = [
+      ../../nixos/hosts/notebook/configuration.nix
+      self.nixosModules.base
+    ];
+  };
+}

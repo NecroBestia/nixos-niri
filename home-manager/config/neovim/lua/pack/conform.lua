@@ -12,7 +12,7 @@
 --     "% tex-fmt: off" ... "% tex-fmt: on".
 --   - racketfmt necesita `raco pkg install fmt` (una vez).
 --   - prolog usa `swipl formatter` (pack lsp_server del home).
---   - cl-indentify es wrapper propio: nixFlake/pkgs/cl-indentify.nix.
+--   - cl-indentify es wrapper propio: nixFlake-tack/pkgs/cl-indentify.nix.
 --   - sqlfluff: dialecto postgres por defecto; un .sqlfluff por
 --     proyecto lo sobreescribe.
 -- =========================================================

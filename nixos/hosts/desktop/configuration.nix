@@ -9,13 +9,13 @@
 
 let
   #-----------------------------------------------------------------
-  # Kernel pinneado (nixpkgs-kernel)
+  # Kernel pinneado (input kernel)
   #-----------------------------------------------------------------
   # MOTIVO: La GPU NVIDIA serie 570 requiere el kernel 6.18.13 para
   # que el driver propietario compilar correctamente. Usar un kernel
   # más nuevo rompe la compatibilidad.
   # Se importa de un nixpkgs específico (rev d756e13).
-  pkgs-kernel = import inputs.nixpkgs-kernel {
+  pkgs-kernel = import inputs.kernel {
     inherit (pkgs.stdenv.hostPlatform) system;
     config.allowUnfree = true;
   };
@@ -25,12 +25,10 @@ in
   # IMPORTS
   #-----------------------------------------------------------------
   #   1. hardware-configuration.nix  → Autogenerado (discos, CPU).
-  #   2. ../shared/default.nix       → Módulos compartidos.
-  #   3. nvidia.nix                  → GPU NVIDIA.
-  #   4. steam.nix                   → Gaming.
+  #   2. nvidia.nix                  → GPU NVIDIA.
+  #   3. steam.nix                   → Gaming.
   imports = [
     ./hardware-configuration.nix
-    ../shared/default.nix
     ../../modules/nvidia.nix
     ../../modules/steam.nix
     ../../modules/zoom.nix # Cámara virtual OBS→Zoom (share pantalla).

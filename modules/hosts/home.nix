@@ -1,0 +1,25 @@
+{ self, inputs, ... }:
+let
+  system = "x86_64-linux";
+  mkHome = hostname: inputs.home-manager.lib.homeManagerConfiguration {
+    pkgs = import inputs.nixpkgs {
+      inherit system;
+      config.allowUnfree = true;
+    };
+    extraSpecialArgs = {
+      inherit inputs hostname;
+      pkgs-unstable = import inputs.unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    };
+    modules = [
+      self.homeManagerModules.base-home
+      ../../home-manager/hosts/${hostname}/default.nix
+    ];
+  };
+in
+{
+  flake.homeConfigurations."necro@desktop" = mkHome "desktop";
+  flake.homeConfigurations."necro@notebook" = mkHome "notebook";
+}

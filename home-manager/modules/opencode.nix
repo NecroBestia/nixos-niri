@@ -102,7 +102,7 @@ in
   programs.opencode = {
     enable = true;
     # Pin dedicado: nixpkgs-unstable aún trae 2.1.4; este input trae 2.4.1.
-    package = inputs."nixpkgs-opencode".legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode;
+    package = inputs.opencode.legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode;
     extraPackages = with pkgs; [
       pkgs.uv                   # Solo en PATH de opencode (para graphify CLI)
     ];

@@ -148,6 +148,9 @@ diff_json() { # base current label
   if diff -q "$1" "$2" >/dev/null 2>&1; then pass "$3"; else fail "$3 (diff: $(diff "$1" "$2" 2>/dev/null | head -6 | tr '\n' ' '))"; fi
 }
 
+# Ignora hashes de /nix/store: dos rutas con el mismo nombre/versión cuentan igual.
+normalize_store_paths() { sed -E 's#/nix/store/[a-z0-9]{32}-#STORE/#g' "$1"; }
+
 build_out() { # attr outlink label
   if nix build "$1" --out-link "$2" >/tmp/plan-check-build.log 2>&1; then pass "$3"; else fail "$3 (ver /tmp/plan-check-build.log)"; fi
 }
@@ -180,7 +183,11 @@ check_full_parity() { # label [allow_tack]
   gen_hm_sources desktop > /tmp/chk-hm-desktop-sources.json 2>/dev/null
   diff_json /tmp/base-hm-desktop-files.json /tmp/chk-hm-desktop-files.json "home.file keys desktop"
   diff_json /tmp/base-hm-notebook-files.json /tmp/chk-hm-notebook-files.json "home.file keys notebook"
-  diff_json /tmp/base-hm-desktop-sources.json /tmp/chk-hm-desktop-sources.json "home.file sources desktop"
+  if diff -q <(normalize_store_paths /tmp/base-hm-desktop-sources.json) <(normalize_store_paths /tmp/chk-hm-desktop-sources.json) >/dev/null 2>&1; then
+    pass "home.file sources desktop (rutas normalizadas)"
+  else
+    fail "home.file sources desktop (diff: $(diff <(normalize_store_paths /tmp/base-hm-desktop-sources.json) <(normalize_store_paths /tmp/chk-hm-desktop-sources.json) 2>/dev/null | head -4 | tr '\n' ' '))"
+  fi
 }
 
 check_pkg_parity() { # label

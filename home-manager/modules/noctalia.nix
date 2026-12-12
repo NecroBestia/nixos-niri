@@ -83,7 +83,7 @@ let
   # de esa ruta es imposible. Se traduce de vuelta al repo real quitándole el
   # prefijo del source del flake y anteponiendo el directorio del repo.
   # Si algún día movés el repo, sobreescribí noctaliaSync.flakeConfig.
-  flakeDir = "${config.home.homeDirectory}/nixFlake";
+  flakeDir = "${config.home.homeDirectory}/nixFlake-tack";
   storeRoot = toString inputs.self.outPath;
   settingsPath = toString config.programs.noctalia.settings;
   repoConfig =
@@ -114,7 +114,7 @@ in
     type = lib.types.str;
     default = repoConfig;
     defaultText = lib.literalExpression ''
-      "<home>/nixFlake" + (ruta de programs.noctalia.settings sin el prefijo del store)
+      "<home>/nixFlake-tack" + (ruta de programs.noctalia.settings sin el prefijo del store)
     '';
     description = ''
       Ruta ABSOLUTA en el repo del TOML que noctalia-sync mantiene espejado.

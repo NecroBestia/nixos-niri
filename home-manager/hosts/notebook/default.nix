@@ -2,11 +2,9 @@
 # HOME MANAGER — Notebook
 #===================================================================
 # Configuración específica del usuario para el ThinkPad.
-# Hereda toda la configuración compartida de ../shared/default.nix.
 #===================================================================
 { pkgs, ... }: {
   imports = [
-    ../../shared/default.nix
   ];
 
   home = {

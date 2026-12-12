@@ -42,13 +42,13 @@ in {
     #-----------------------------------------------------------------
     # hm-switch: Reconstruye Home Manager para el host actual.
     #   $HOSTNAME se expande en el shell (desktop/notebook).
-    #   Ejemplo: home-manager switch --flake ~/nixFlake#"necro@desktop"
+    #   Ejemplo: home-manager switch --flake ~/nixFlake-tack#"necro@desktop"
     #
     # sys-switch: Reconstruye NixOS para el host actual.
     #-----------------------------------------------------------------
     shellAliases = {
-      hm-switch = "home-manager switch --flake ~/nixFlake#\"necro@$HOSTNAME\"";
-      sys-switch = "sudo nixos-rebuild switch --flake ~/nixFlake#$HOSTNAME";
+      hm-switch = "home-manager switch --flake ~/nixFlake-tack#\"necro@$HOSTNAME\"";
+      sys-switch = "sudo nixos-rebuild switch --flake ~/nixFlake-tack#$HOSTNAME";
       nvidia-settings = "nvidia-settings --config='${config.xdg.configHome}/nvidia/settings'";
     };
 

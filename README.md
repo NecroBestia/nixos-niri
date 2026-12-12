@@ -10,7 +10,7 @@ Flake NixOS que gestiona dos máquinas con Niri como compositor Wayland:
 ## Estructura
 
 ```
-nixFlake/
+nixFlake-tack/
 ├── flake.nix                 # Entrada principal (inputs + outputs)
 ├── flake.lock                # Lockfile (trackear en git)
 ├── .gitignore
@@ -78,7 +78,7 @@ nixFlake/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <tu-repo> ~/nixFlake
+git clone <tu-repo> ~/nixFlake-tack
 ```
 
 ### 2. Generar hardware-configuration.nix
@@ -86,7 +86,7 @@ git clone <tu-repo> ~/nixFlake
 En la máquina nueva, generar el archivo de hardware:
 
 ```bash
-sudo nixos-generate-config --show-hardware-config > ~/nixFlake/nixos/hosts/<nombre>/hardware-configuration.nix
+sudo nixos-generate-config --show-hardware-config > ~/nixFlake-tack/nixos/hosts/<nombre>/hardware-configuration.nix
 ```
 
 ### 3. Crear el host
@@ -94,7 +94,7 @@ sudo nixos-generate-config --show-hardware-config > ~/nixFlake/nixos/hosts/<nomb
 Copiar la configuración de un host existente como plantilla:
 
 ```bash
-cp ~/nixFlake/nixos/hosts/desktop/configuration.nix ~/nixFlake/nixos/hosts/<nombre>/configuration.nix
+cp ~/nixFlake-tack/nixos/hosts/desktop/configuration.nix ~/nixFlake-tack/nixos/hosts/<nombre>/configuration.nix
 ```
 
 Editar `configuration.nix`:
@@ -119,7 +119,7 @@ Agregar una entrada en `nixosConfigurations`:
 ### 5. Hacer rebuild
 
 ```bash
-sudo nixos-rebuild switch --flake ~/nixFlake#<nombre>
+sudo nixos-rebuild switch --flake ~/nixFlake-tack#<nombre>
 ```
 
 ## Uso diario
@@ -127,7 +127,7 @@ sudo nixos-rebuild switch --flake ~/nixFlake#<nombre>
 ### Reconstruir sistema
 
 ```bash
-sudo nixos-rebuild switch --flake ~/nixFlake#<nombre>
+sudo nixos-rebuild switch --flake ~/nixFlake-tack#<nombre>
 # o usando el alias (si ya corre Home Manager):
 sys-switch
 ```
@@ -135,7 +135,7 @@ sys-switch
 ### Reconstruir Home Manager
 
 ```bash
-home-manager switch --flake ~/nixFlake#"necro@<hostname>"
+home-manager switch --flake ~/nixFlake-tack#"necro@<hostname>"
 # o usando el alias:
 hm-switch
 ```
@@ -209,7 +209,7 @@ Ejemplo de uso futuro:
 sudo nix run github:nix-community/disko -- --mode disko ./nixos/disk-configs/desktop.nix
 
 # Luego instalar el sistema
-sudo nixos-install --flake ~/nixFlake#desktop
+sudo nixos-install --flake ~/nixFlake-tack#desktop
 ```
 
 ### Impermanence — Sistema de archivos efímero
