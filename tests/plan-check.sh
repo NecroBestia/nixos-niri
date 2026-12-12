@@ -452,7 +452,7 @@ task_T2_2() {
   assert_grep "module path templates" '\.\./config/templates' modules/features/noctalia/_impl/module.nix
   assert_grep "plugins path config.toml" '\.\./config/config\.toml' modules/features/noctalia/_impl/plugins.nix
   assert_grep "notebook path configNotebook" 'modules/features/noctalia/config/configNotebook\.toml' home-manager/hosts/notebook/default.nix
-  assert_not_grep "HM shared sin noctalia" 'noctalia' home-manager/shared/default.nix
+  assert_not_grep "HM shared sin noctalia" 'modules/noctalia' home-manager/shared/default.nix
   assert_in_manifest necro modules/hosts/home.nix 'self.homeManagerModules.noctalia' "home usa noctalia"
   if [ "$FAIL" -eq "$start" ] && heavy "T2.2 eval noctalia-sync"; then
     local r

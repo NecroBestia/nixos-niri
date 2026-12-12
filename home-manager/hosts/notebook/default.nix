@@ -15,5 +15,5 @@
 
   home.packages = [ ];  # with pkgs; removido: innecesario en lista vacía y generaba advertencia.
 
-  programs.noctalia.settings = ../../config/noctalia/configNotebook.toml;
+  programs.noctalia.settings = ../../../modules/features/noctalia/config/configNotebook.toml;
 }

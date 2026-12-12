@@ -114,7 +114,7 @@ in
 
     configFile = lib.mkOption {
       type = lib.types.path;
-      default = ../config/noctalia/config.toml;
+      default = ../config/config.toml;
       description = ''
         TOML del flake que manda sobre los plugins: su `[plugins].enabled` es la
         lista de plugins activos. Se lee en evaluación solo para avisar cuando esa

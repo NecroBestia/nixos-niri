@@ -16,6 +16,7 @@ let
     modules = [
       self.homeManagerModules.base-home
       self.homeManagerModules.niri
+      self.homeManagerModules.noctalia
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

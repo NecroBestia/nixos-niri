@@ -102,7 +102,7 @@ let
       cfg.package
     ];
     text = ''
-      exec python3 ${../config/noctalia/scripts/noctalia-sync} \
+      exec python3 ${../config/scripts/noctalia-sync} \
         --flake-config ${toString config.noctaliaSync.flakeConfig} "$@"
     '';
   };
@@ -131,7 +131,7 @@ in
 
       systemd.enable = true;
 
-      settings = lib.mkDefault ../config/noctalia/config.toml;
+      settings = lib.mkDefault ../config/config.toml;
     };
 
     home.packages = [ noctaliaSync ];
@@ -140,7 +140,7 @@ in
       # Stub — deleted after first wallpaper change creates the actual symlink
     '';
 
-    home.file.".config/noctalia/templates/".source = ../config/noctalia/templates;
+    home.file.".config/noctalia/templates/".source = ../config/templates;
 
     # Necesario para que linkGeneration pueda reemplazar la copia escribible
     # que deja la activación de abajo (si no, HM aborta con "Existing file
