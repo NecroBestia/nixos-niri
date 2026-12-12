@@ -271,7 +271,7 @@ task_T1_3() {
   assert_grep "rev opencode" 'a0afafe4d69778808bdfa2164fb44fe1e5f0e84e' .tack/pins.toml
   assert_grep "rev kernel" 'd756e131ad4cc63b6e0dde373fbae0ce4ce9d683' .tack/pins.toml
   assert_grep "rev noctalia" '8682987d4727463429625073a62c0e96ad10b61e' .tack/pins.toml
-  assert_grep "all_follow" 'nixpkgs = \[ "nixpkgs", "nixpkgs-stable", "nixpkgs-unstable" \]' .tack/pins.toml
+  assert_grep "all_follow" 'nixpkgs *= *\[ *"nixpkgs", *"nixpkgs-stable", *"nixpkgs-unstable" *\]' .tack/pins.toml
   assert_grep "kernel frozen" 'frozen = true' .tack/pins.toml
   local fetch nar
   fetch="$(grep -cE '^type = "fetch"' .tack/pins.toml)"

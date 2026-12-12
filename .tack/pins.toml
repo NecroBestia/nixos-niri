@@ -1,0 +1,100 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+[all_follow]
+nixpkgs = ["nixpkgs", "nixpkgs-stable", "nixpkgs-unstable"]
+
+[inputs.nixpkgs]
+url = "github:NixOS/nixpkgs?rev=08d3a97586f6b6343b3b5e799980773629432610"
+group = "system"
+
+[inputs.nixpkgs-noctalia]
+url = "github:NixOS/nixpkgs?rev=3ec636362e1816bc2f0888fa0fa2c69f1bc9e504"
+group = "system"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager?rev=24f2190587513b9c2f73db112a17844ae912d965"
+follows = { nixpkgs = "nixpkgs" }
+group = "system"
+
+[inputs.noctalia]
+url = "github:noctalia-dev/noctalia?rev=8682987d4727463429625073a62c0e96ad10b61e"
+follows = { nixpkgs = "nixpkgs-noctalia" }
+group = "system"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+group = "system"
+
+[inputs.import-tree]
+url = "github:denful/import-tree"
+group = "system"
+
+[inputs.unstable]
+url = "github:NixOS/nixpkgs?rev=31ecbaca1bdefa45dffc409f0250bd8039ea0010"
+group = "apps"
+
+[inputs.opencode]
+url = "github:NixOS/nixpkgs?rev=a0afafe4d69778808bdfa2164fb44fe1e5f0e84e"
+group = "apps"
+
+[inputs.dsh]
+url = "github:NixOS/nixpkgs?rev=2786a2a72088ecf32aea5b3ec52099e6a7cff78f"
+group = "apps"
+
+[inputs.kernel]
+url = "github:NixOS/nixpkgs?rev=d756e131ad4cc63b6e0dde373fbae0ce4ce9d683"
+group = "hardware"
+frozen = true
+
+[inputs.nixos-skill]
+url = "github:marceloeatworld/nixos-ai-skill?rev=d540c2238bef065b95b2d260e1de2ce9ce059648"
+type = "fetch"
+group = "skills"
+
+[inputs.vercel-skills]
+url = "github:vercel-labs/agent-skills?rev=1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62"
+type = "fetch"
+group = "skills"
+
+[inputs.anthropic-skills]
+url = "github:anthropics/skills?rev=ca45fc496a3436251f191354091d557da31c15b5"
+type = "fetch"
+group = "skills"
+
+[inputs.opencode-kit]
+url = "github:skeletorflet/opencode-kit?rev=2945f5886ea7ce209c58a40bb6294d15b0e1ee71"
+type = "fetch"
+group = "skills"
+
+[inputs.opencode-6-2026]
+url = "github:mohamednaeem92-max/OPENCODE-6-2026?rev=c67da50502d1c4df33b51295cad8f33b43609898"
+type = "fetch"
+group = "skills"
+
+[inputs.tutiendaweb-public]
+url = "github:MaxiAramayo/TuTiendaWeb-public?rev=44d14a3b2e6ae62b62b46005480bfb594fc93ffd"
+type = "fetch"
+group = "skills"
+
+[inputs.oh-my-opencode]
+url = "github:code-yeongyu/oh-my-opencode?rev=568dc6dd7fb46ccaf785d0293fdf211d1ede8df8"
+type = "fetch"
+group = "skills"
+
+[inputs.typeui]
+url = "github:bergside/typeui?rev=efc5f21dff38692e4eaffc304fed465d7cb531e8"
+type = "fetch"
+group = "skills"
+
+[inputs.stop-slop]
+url = "github:hardikpandya/stop-slop?rev=8da1f030185bdfe8471220585162991eaeb970e9"
+type = "fetch"
+group = "skills"
+
+[inputs.composio-skills]
+url = "github:composio-community/opencode-skills?rev=5076f6673e5bf8b1f46dc5e934d1e3dd37250e10"
+type = "fetch"
+group = "skills"
