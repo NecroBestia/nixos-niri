@@ -142,3 +142,51 @@ T3.6 queda bloqueada hasta que el usuario apruebe el modelo. Opciones:
 
 La aprobación y el modelo elegido se registran en `docs/decisions.md` antes de
 tocar código.
+
+## 7. Implementación T3.6 (modelo B + E′, aprobado 2026-12-12)
+
+Elegido por el usuario: **B + E′**. Cambios aplicados:
+
+- **Config curada read-only.** `config.toml` (deployed por
+  `programs.noctalia.settings`) es `common.toml`; `host.toml` es
+  `hosts/desktop.toml` o `hosts/notebook.toml` según `hostname`. El host
+  declara `[include] autoload = false, files = ["config.toml"]` y gana sobre
+  el común (el archivo que incluye gana). El split se verificó comparando el
+  efectivo `common ∪ host` contra el TOML original: idéntico clave por clave.
+  `config.toml` y `configNotebook.toml` se eliminaron; sus comentarios de
+  diseño viven en este documento y en `docs/decisions.md`.
+- **Sin sync.** Se eliminaron `noctalia-sync`, `noctaliaSync.flakeConfig`,
+  `flakeDir`, `storeRoot`, la activation que volvía escribible `config.toml`
+  y las unidades systemd user. `noctalia-capture` (read-only) exporta el
+  merged y lo compara contra common+host; nunca escribe. Uso:
+  `noctalia-capture` (diff) o `noctalia-capture --raw` (merged completo).
+- **Home file (deltas intencionales respecto del baseline):**
+  - `~/.config/niri/noctalia.kdl` deja de ser `home.file`: pasa a artefacto
+    de Noctalia. La activation `ensureNoctaliaArtifact` lo crea vacío solo si
+    falta y elimina el symlink legado.
+  - Los otros 7 `.kdl` de niri pierden `force`; quedan read-only.
+  - `~/.config/gtk-{3,4}.0/gtk.css` pasan a HM con
+    `@import url("noctalia.css");`; Noctalia solo genera `noctalia.css`.
+  - `~/.config/noctalia/host.toml` se agrega como home.file read-only.
+- **Plantillas.** builtin: `gtk3, gtk4, niri, kitty, qt` (se quitó `starship`,
+  que no existe). community desktop: `discord, vscode, sioyek, zathura` (se
+  quitaron `opencode`, `obsidian`, `neovim` y `papirus-icons` por outputs
+  muertos/rotos o conflicto de icon theme); notebook: `vscode, zathura`.
+- **sioyek.** `prefs_user.config` declara `source ~/.config/sioyek/themes/noctalia.config`;
+  el hook ya no intenta appendear (grep lo encuentra).
+- **nvim.** Queda un solo generador: el user template `nvim-base16` →
+  `~/.config/nvim/lua/noctalia.lua`. El community `neovim` quedó deshabilitado.
+  Limitación documentada: `output_path` sigue siendo absoluto (`/home/necro/...`)
+  porque Noctalia no expande `$XDG_CONFIG_HOME` en user templates; el home es
+  idéntico en ambos hosts.
+- **kitty.** El builtin sigue generando `themes/noctalia.conf`; su hook no
+  escribe porque `kitty.conf` ya incluye el tema. Si el include faltara, la
+  escritura sobre el symlink al store fallaría: no declarar un `kitty.conf`
+  distinto sin el include.
+- **Overlay heredado.** `settings.toml` puede conservar listas viejas de
+  plantillas (p. ej. `starship`, `opencode`) y ganar sobre el común. Tras el
+  primer switch, borrar las claves de plantillas del overlay (o el archivo
+  entero) y validar con `noctalia-capture`; es parte del smoke T5.3.
+
+`noctalia config validate` da "Config is valid" para ambas composiciones
+(common+desktop y common+notebook).

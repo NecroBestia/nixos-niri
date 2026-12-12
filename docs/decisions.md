@@ -114,3 +114,14 @@ Modelo de sync recomendado para el gate (pendiente de aprobación): **B (promoci
 aislamiento de artefactos**. C queda como alternativa si se prioriza no perder
 ajustes aunque no se promuevan; A se documenta como riesgo y no se recomienda.
 **Pendiente: aprobación explícita del usuario para implementar T3.6.**
+
+## D11 — Modelo de sync elegido: B + E′ (T3.6, 2026-12-12)
+
+El usuario aprobó **B + E′** en el gate de T3.5. Implementación: config curada
+read-only (`common.toml` + `hosts/<host>.toml` con `[include] autoload=false`),
+`noctalia-capture` de solo lectura, sin `noctalia-sync`/`flakeDir`/`storeRoot`
+ni units que escriban el repo. Artefactos aislados: niri solo `noctalia.kdl`
+generado (bootstrap vacío si falta), gtk.css en HM con `@import`, sioyek
+declara su `source`, un único generador de nvim; plantillas muertas deshabilitadas.
+El split common/host se validó round-trip contra los TOML originales y
+`noctalia config validate` pasa en ambos hosts.

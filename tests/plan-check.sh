@@ -649,9 +649,12 @@ task_T3_6() {
   local start=$FAIL
   assert_not_grep "sin flakeDir" 'flakeDir' modules/features/noctalia modules/features/niri
   assert_not_grep "sin storeRoot" 'storeRoot' modules/features/noctalia modules/features/niri
+  assert_not_grep "sin force en configs noctalia/niri" "force = true;" modules/features/noctalia modules/features/niri
   if grep -q 'Modelo elegido.*B' docs/decisions.md 2>/dev/null; then
     assert_not_grep "modelo B: sin noctalia-sync" 'noctalia-sync' modules/features/noctalia modules/features/niri
+    assert_grep "modelo B: capture presente" 'noctalia-capture' modules/features/noctalia/_impl/module.nix
   fi
+  assert_grep "cambios home.file documentados" 'home\.file' docs/noctalia-apps.md
   if [ "$FAIL" -eq "$start" ] && heavy "T3.6 eval/build noctalia"; then
     local src
     src="$(nix_raw "$(hm_attr desktop xdg.configFile.\"noctalia/config.toml\".source)" 'x: x' 2>/dev/null || true)"
@@ -659,9 +662,27 @@ task_T3_6() {
       /nix/store/*) pass "config.toml read-only del store" ;;
       *) fail "config.toml no apunta al store ($src)" ;;
     esac
-    feature_parity "T3.6 noctalia declarativa"
+    # T3.6 cambia a propósito claves de home.file (gtk.css, host.toml, niri
+    # noctalia.kdl); la paridad se limita a versiones de los closures.
+    if require_baseline; then
+      build_out "$ROOT#nixosConfigurations.desktop.config.system.build.toplevel" /tmp/chk-desktop "build desktop" || return
+      build_out "$ROOT#nixosConfigurations.notebook.config.system.build.toplevel" /tmp/chk-notebook "build notebook" || return
+      build_out "$ROOT#homeConfigurations.\"necro@desktop\".activationPackage" /tmp/chk-hm-desktop "build HM desktop" || return
+      build_out "$ROOT#homeConfigurations.\"necro@notebook\".activationPackage" /tmp/chk-hm-notebook "build HM notebook" || return
+      assert_closure_parity /tmp/base-desktop /tmp/chk-desktop "closures desktop sin cambios" 1
+      assert_closure_parity /tmp/base-notebook /tmp/chk-notebook "closures notebook sin cambios" 1
+      # HM: T3.6 agrega archivos (common/host/gtk.css) y quita bc/fzf que solo
+      # usaba el wrapper noctalia-sync eliminado. Cualquier otra diferencia falla.
+      local hm_bad
+      hm_bad="$( { nix store diff-closures /tmp/base-hm-desktop /tmp/chk-hm-desktop; nix store diff-closures /tmp/base-hm-notebook /tmp/chk-hm-notebook; } 2>/dev/null \
+        | sed -E 's/\x1b\[[0-9;]*m//g' \
+        | grep -vE '^(common\.toml|(hm_)?(desktop|notebook)\.toml|hm_\.configgtk[34]\.0gtk\.css|noctalia-capture\.py): ∅ → ε$' \
+        | grep -vE '^(bc|fzf|hm_noctalia\.kdl|noctalia-sync\.(path|service)|python3\.13-tomlkit): [^ ]+ → ∅(,.*)?$' \
+        | grep -vE ': -?[0-9.]+ [KMG]iB$' \
+        | grep -E ': ' || true )"
+      if [ -z "$hm_bad" ]; then pass "closures HM solo deltas esperados"; else fail "closures HM con deltas no esperados: $hm_bad"; fi
+    fi
   fi
-  if git rev-parse -q --verify refs/tags/fase-3 >/dev/null; then pass "tag fase-3 existe"; else fail "falta tag fase-3"; fi
 }
 
 task_T3_7() {
@@ -670,6 +691,7 @@ task_T3_7() {
   assert_grep "README tack undo" 'tack undo' README.md
   assert_grep "README kernel frozen" '(kernel|Kernel).*(frozen|6\.18)' README.md
   assert_grep "decisions noctalia" '(Noctalia|noctalia)' docs/decisions.md
+  if git rev-parse -q --verify refs/tags/fase-3 >/dev/null; then pass "tag fase-3 existe"; else fail "falta tag fase-3"; fi
 }
 
 # ---------------------------------------------------------------- T4.x

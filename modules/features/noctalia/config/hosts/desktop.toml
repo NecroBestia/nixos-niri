@@ -1,0 +1,233 @@
+# Host desktop. Incluye el común y desactiva el autoload de otros root *.toml.
+[include]
+autoload = false
+files = [ "config.toml" ]
+
+# Generado por T3.6: fragmento desktop del split common+host.
+# El orden/estructura se validó comparando el efectivo contra el TOML original.
+[theme]
+wallpaper_scheme = "vibrant"
+community_palette = "ADW"
+shell_mode = "dark"
+custom_palette = "magick-wallpaper"
+builtin = "Ayu"
+
+[theme.templates]
+community_ids = [
+    "discord",
+    "vscode",
+    "sioyek",
+    "zathura",
+]
+
+[widget.clock]
+format = "{:%I:%M %p}"
+
+[widget.media]
+album_art_only = true
+art_size = 22
+
+[lockscreen_widgets]
+widget_order = [
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@HDMI-A-1",
+]
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+box_height = 196.0
+rotation = 0.0
+box_width = 720.0
+placement_width = 1366.0
+placement_height = 768.0
+output = "HDMI-A-1"
+type = "login_box"
+cx = 759.0
+cy = 734.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+show_weather = true
+show_media = true
+show_unlock_hint = true
+layout = "regular"
+input_radius = 6.0
+center_password_text = false
+show_keyboard_layout = true
+show_login_button = true
+input_opacity = 1.0
+show_caps_lock = true
+background_opacity = 0.88
+background_color = "surface_container"
+show_password_reveal = true
+background_radius = 12.0
+show_session_buttons = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+placement_width = 1920.0
+placement_height = 1080.0
+output = "DP-1"
+type = "login_box"
+rotation = 0.0
+box_width = 810.0
+cx = 960.0
+cy = 554.0
+box_height = 196.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+show_login_button = true
+center_password_text = false
+show_caps_lock = true
+background_color = "surface_container"
+background_radius = 0.0
+show_session_buttons = true
+input_opacity = 1.0
+show_media = true
+background_opacity = 0.88
+show_unlock_hint = true
+show_password_reveal = true
+layout = "regular"
+input_radius = 0.0
+show_weather = true
+show_keyboard_layout = true
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+placement_width = 1920.0
+box_height = 480.0
+output = "DP-1"
+rotation = 0.0
+box_width = 912.0
+placement_height = 1080.0
+type = "audio_visualizer"
+cx = 952.0
+cy = 540.0
+
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+background = false
+bands = 32
+show_when_idle = true
+
+[audio]
+enable_overdrive = true
+
+[shell]
+external_ip_enabled = true
+lang = "es"
+show_close_buttons = false
+time_format = "{:%I:%M %p}"
+clipboard_confirm_clear_history = false
+
+[shell.animation]
+speed = 1.5
+
+[desktop_widgets]
+widget_order = []
+schema_version = 2
+
+[desktop_widgets.grid]
+major_interval = 4
+visible = true
+cell_size = 8
+
+[plugin_settings."nightwatch75/file-search"]
+panel_placement = "floating"
+panel_position = "center"
+panel_layer = "overlay"
+search_folder = "/home/necro"
+
+[plugin_settings."raycursive/niri-displays"]
+panel_placement = "floating"
+panel_open_near_click = false
+panel_position = "center"
+
+[wallpaper]
+transition = [
+    "zoom",
+]
+
+[wallpaper.automation]
+interval_seconds = 3600
+
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/necro/Pictures/Wallpapers/wallpaper7.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "vibrant"
+
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/necro/Pictures/Wallpapers/wallpaper14.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "vibrant"
+
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/necro/Pictures/Wallpapers/wallpaper11.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "faithful"
+
+[brightness]
+enable_ddcutil = true
+
+[bar.main]
+thickness = 34
+start = [
+    "workspaces",
+    "spacer_2",
+    "tray",
+]
+margin_edge = 6
+margin_ends = 180
+enabled = true
+end = [
+    "bar",
+    "media",
+    "spacer_2",
+    "group:g1",
+    "spacer_2",
+    "control-center",
+    "session",
+]
+
+[[bar.main.capsule_group]]
+enabled = true
+fill = "surface_container"
+id = "g1"
+members = [
+    "notifications",
+    "clipboard",
+    "volume",
+]
+opacity = 1.0
+padding = 6.0
+
+[plugins]
+auto_update = "official"
+enabled = [
+    "nightwatch75/file-search",
+    "raycursive/niri-displays",
+]
+
+[control_center]
+shortcuts = [
+    { type = "wifi" },
+    { type = "bluetooth" },
+    { type = "caffeine" },
+    { type = "nightlight" },
+    { type = "notification" },
+    { type = "clipboard" },
+]
+hidden_tabs = [
+    "power",
+]
+
+[control_center.calendar]
+show_week_numbers = true
+
+[osd.kinds]
+power_profile = false
+
+[dock]
+launcher_position = "end"
+
+[backdrop]
+tint_intensity = 0.1

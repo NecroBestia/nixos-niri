@@ -164,6 +164,11 @@ in {
     iconTheme = { name = "Colloid"; package = pkgs.colloid-icon-theme; };
   };
 
+  # Modelo B (T3.5): gtk.css es de HM y solo importa el artefacto generado
+  # por Noctalia (noctalia.css); el hook de la plantilla ya no lo toca.
+  home.file.".config/gtk-3.0/gtk.css".text = "@import url(\"noctalia.css\");";
+  home.file.".config/gtk-4.0/gtk.css".text = "@import url(\"noctalia.css\");";
+
   qt = {
     enable = true;
     platformTheme.name = "gtk3";
@@ -314,7 +319,7 @@ in {
   # apply.sh toma SIEMPRE la rama fallback que funciona. NO reemplazamos
   # el symlink con un archivo escribible — eso rompería la recarga.
   #
-  # El wallpaper_changed hook en config.toml también envía SIGUSR1 (~2s
+  # El wallpaper_changed hook en common.toml también envía SIGUSR1 (~2s
   # después del cambio) como respaldo adicional.
   #-----------------------------------------------------------------
   imports = [

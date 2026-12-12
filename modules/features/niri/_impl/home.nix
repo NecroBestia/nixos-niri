@@ -43,29 +43,30 @@ in {
     # Archivos individuales en vez de xdg.configFile."niri/" (directorio completo).
     # Con directorio, HM choca contra ~/.config/niri existente en checkLinkTargets
     # incluso con force = true. Archivos individuales evitan la colisión.
+    #
+    # Modelo B (T3.5): solo noctalia.kdl es un artefacto generado por Noctalia;
+    # los otros 7 quedan read-only en el store. config.kdl ya declara el include.
     home.file = {
-      ".config/niri/binds.kdl"    = { source = ../config/binds.kdl;    force = true; };
-      ".config/niri/config.kdl"   = { source = ../config/config.kdl;   force = true; };
-      ".config/niri/input.kdl"    = { source = ../config/input.kdl;    force = true; };
-      ".config/niri/layout.kdl"   = { source = ../config/layout.kdl;   force = true; };
-      ".config/niri/noctalia.kdl" = { source = ../config/noctalia.kdl; force = true; };
-      ".config/niri/outputs.kdl"  = { source = ../config/outputs.kdl;  force = true; };
-      ".config/niri/rules.kdl"    = { source = ../config/rules.kdl;    force = true; };
-      ".config/niri/startup.kdl"  = { source = ../config/startup.kdl;  force = true; };
+      ".config/niri/binds.kdl"   = { source = ../config/binds.kdl; };
+      ".config/niri/config.kdl"  = { source = ../config/config.kdl; };
+      ".config/niri/input.kdl"   = { source = ../config/input.kdl; };
+      ".config/niri/layout.kdl"  = { source = ../config/layout.kdl; };
+      ".config/niri/outputs.kdl" = { source = ../config/outputs.kdl; };
+      ".config/niri/rules.kdl"   = { source = ../config/rules.kdl; };
+      ".config/niri/startup.kdl" = { source = ../config/startup.kdl; };
     };
 
-    # Noctalia modifica estos archivos en caliente (noctalia.kdl, config.kdl).
-    # HM los despliega como symlinks read-only; el activation block asegura
-    # que sean archivos escribibles después de cada regeneración.
-    home.activation.ensureWritableNiriConfig = config.lib.dag.entryAfter ["linkGeneration"] ''
-      niri_dir="${config.home.homeDirectory}/.config/niri"
-      if [ -d "$niri_dir" ]; then
-        find "$niri_dir" -type l -name "*.kdl" -exec sh -c '
-          target=$(readlink -f "$1" 2>/dev/null || true)
-          if [ -n "$target" ] && [ -f "$target" ]; then
-            rm -f "$1" && cp "$target" "$1" && chmod u+w "$1"
-          fi
-        ' _ {} \;
+    # Bootstrap (no config): niri exige que el include exista al arrancar,
+    # antes de que Noctalia genere el tema. Se crea vacío solo si falta y se
+    # elimina el symlink legado del modelo A (Noctalia no puede escribir
+    # a través de un symlink al store).
+    home.activation.ensureNoctaliaArtifact = config.lib.dag.entryAfter [ "linkGeneration" ] ''
+      kdl="${config.home.homeDirectory}/.config/niri/noctalia.kdl"
+      if [ -L "$kdl" ]; then
+        rm -f "$kdl"
+      fi
+      if [ ! -e "$kdl" ]; then
+        : > "$kdl"
       fi
     '';
 
