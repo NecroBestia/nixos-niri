@@ -95,3 +95,16 @@ nix flake check
 El repo anterior `~/nixFlake` quedó intacto en `main` durante la migración; se
 puede volver a él con `sudo nixos-rebuild switch --flake ~/nixFlake#<host>` si
 una generación nueva falla. El tag `pre-tack` de este repo marca el baseline.
+
+## Problemas conocidos (known issues)
+
+- `settings.toml` de Noctalia puede conservar claves/plantillas viejas y ganar
+  sobre la config curada; `noctalia-capture` las muestra. Limpiarlas tras el
+  primer switch (T5.3).
+- `tack update` sobre pins con `?rev=` exacta reporta `unchanged`; mover revs
+  exige cambiar la URL a canal/rama (D7) o editar el pin.
+- `tack freeze` escribe `frozen = "<rev>"`; el repo usa `frozen = true`.
+- Los user templates de Noctalia no expanden `$XDG_CONFIG_HOME`: el output de
+  nvim usa path absoluto `/home/necro/...` (igual en ambos hosts).
+- El smoke runtime (T5.3/T5.4) y el drill de rollback (T5.5) requieren aplicar
+  la generación en el hardware real; no los cubre la suite por defecto.
