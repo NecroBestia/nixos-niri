@@ -14,9 +14,6 @@
   # Algunos módulos tienen opciones toggle (vm.libvirtd,
   # services.opensnitch.enable) que cada host puede override.
   imports = [
-    ../../modules/bootloader.nix       # GRUB + EFI + dual-boot.
-    ../../modules/fileManager.nix      # Nautilus + GVFS + UDisks2.
-    ../../modules/displayManager.nix   # SDDM + tema astronauta.
   ];
 
   #-----------------------------------------------------------------

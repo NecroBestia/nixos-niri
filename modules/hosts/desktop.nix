@@ -25,6 +25,10 @@ in
       self.nixosModules.firewall
       self.nixosModules.containers
       self.nixosModules.vm
+      self.nixosModules.bootloader
+      self.nixosModules.displayManager
+      self.nixosModules.fileManager
+      self.nixosModules.nvidia
     ];
   };
 }
