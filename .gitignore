@@ -4,3 +4,4 @@ result-*
 docs/superpowers/
 ~/nixFlake/nixos/hosts/desktop/ISSUES.md
 .slim/deepwork/
+.tack/history/
