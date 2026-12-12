@@ -180,6 +180,12 @@ check_hm_sources() { # label base_json current_json
     key="${pair#\"}"; key="${key%%\":\"*}"
     b="${pair#*\":\"}"; b="${b%\"}"
     needle="\"$key\":\""
+    case "$key" in
+      *niri/noctalia.kdl) continue ;;      # T3.6: artefacto generado
+      *sioyek/prefs_user.config) continue ;; # T3.6: declara source del tema
+      *noctalia/config.toml) continue ;;   # T3.6: common.toml read-only
+      *noctalia-sync.*) continue ;;        # T3.6: sync eliminado
+    esac
     if [[ "$curjson" != *"$needle"* ]]; then
       echo "  falta $key" >&2; bad=1; continue
     fi
@@ -202,9 +208,30 @@ assert_closure_parity() { # base-link new-link label allow_tack(0|1)
     pass "$label"
   elif [ "$allow" = 1 ] && [ -z "$(printf '%s\n' "$d" | grep -v 'tack')" ]; then
     pass "$label (solo tack)"
+  elif [ "$allow" = 1 ] && [ -z "$(closure_residual "$d")" ]; then
+    pass "$label (solo tack + deltas documentados T3.6)"
   else
     fail "$label (diferencias: $(printf '%s\n' "$d" | head -5 | tr '\n' ' '))"
   fi
+}
+
+# Deltas intencionales de T3.6 (noctalia B+E′): archivos nuevos, unidades y
+# wrapper del sync eliminados, y sus deps (fzf/bc/tomlkit). Todo lo demás es
+# una regresión de versión.
+closure_residual() {
+  printf '%s\n' "$1" | sed -E 's/\x1b\[[0-9;]*m//g' \
+    | grep -vE '^tack: ' \
+    | grep -vE '^(common\.toml|(hm_)?(desktop|notebook)\.toml|hm_\.configgtk[34]\.0gtk\.css|noctalia-capture\.py): ∅ → ε$' \
+    | grep -vE '^(bc|fzf|hm_noctalia\.kdl|noctalia-sync\.(path|service)|python3\.13-tomlkit): [^ ]+ → ∅(,.*)?$' \
+    | grep -vE ': -?[0-9.]+ [KMG]iB$' \
+    | grep -E ': ' || true
+}
+
+# Claves cuyo alta/baja es intencional desde T3.6 (ver docs/noctalia-apps.md §7).
+keys_diff() { # base_json current_json
+  local filter='gtk-[34]\.0/gtk\.css|niri/noctalia\.kdl|noctalia/host\.toml|noctalia-sync\.(path|service)|default\.target\.wants/noctalia-sync\.path'
+  diff -q <(tr ',' '\n' < "$1" | grep -vE "$filter") \
+          <(tr ',' '\n' < "$2" | grep -vE "$filter") >/dev/null 2>&1
 }
 
 check_full_parity() { # label [allow_tack]
@@ -221,8 +248,8 @@ check_full_parity() { # label [allow_tack]
   gen_hm_files desktop > /tmp/chk-hm-desktop-files.json 2>/dev/null
   gen_hm_files notebook > /tmp/chk-hm-notebook-files.json 2>/dev/null
   gen_hm_sources desktop > /tmp/chk-hm-desktop-sources.json 2>/dev/null
-  if diff -q /tmp/base-hm-desktop-files.json /tmp/chk-hm-desktop-files.json >/dev/null 2>&1; then pass "home.file keys desktop"; else fail "home.file keys desktop (difieren)"; fi
-  if diff -q /tmp/base-hm-notebook-files.json /tmp/chk-hm-notebook-files.json >/dev/null 2>&1; then pass "home.file keys notebook"; else fail "home.file keys notebook (difieren)"; fi
+  if keys_diff /tmp/base-hm-desktop-files.json /tmp/chk-hm-desktop-files.json; then pass "home.file keys desktop"; else fail "home.file keys desktop (difieren)"; fi
+  if keys_diff /tmp/base-hm-notebook-files.json /tmp/chk-hm-notebook-files.json; then pass "home.file keys notebook"; else fail "home.file keys notebook (difieren)"; fi
   check_hm_sources "home.file sources desktop (contenido)" /tmp/base-hm-desktop-sources.json /tmp/chk-hm-desktop-sources.json
 }
 

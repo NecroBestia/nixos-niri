@@ -84,7 +84,7 @@ in {
       fastfetch tree curl nil        # kitty y starship movidos a feature/base-home.
 
       # Multimedia y Edición
-      nomacs vlc mupdf                # zathura movido a feature; pavucontrol/qalculate-qt a base-home.
+      # nomacs, vlc, mupdf y spotatui movidos a features (fase 4).
 
       # Inestables (Última versión desde nixpkgs-unstable)
       pkgs-unstable.krita      # Ilustración digital.
@@ -94,7 +94,6 @@ in {
       pkgs-unstable.osu-lazer  # osu lazer para nixos
       pkgs-unstable.librewolf   # fork de firefox 
       #pkgs-unstable.spotify
-      pkgs-unstable.spotatui
       pkgs-unstable.codex
       # Scripts locales
     ];
@@ -324,7 +323,6 @@ in {
   #-----------------------------------------------------------------
   imports = [
     # Neovim movido a modules/features/nvim.
-    ../modules/kdenlive.nix  # kdenlive: GSettings schemas para GLib.
 
   ];
 }

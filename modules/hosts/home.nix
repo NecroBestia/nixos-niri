@@ -27,6 +27,11 @@ let
       self.homeManagerModules.scripts
       self.homeManagerModules.spotifyd
       self.homeManagerModules.zoom
+      self.homeManagerModules.vlc
+      self.homeManagerModules.nomacs
+      self.homeManagerModules.mupdf
+      self.homeManagerModules.spotatui
+      self.homeManagerModules.kdenlive
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };
