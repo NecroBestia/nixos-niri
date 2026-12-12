@@ -32,6 +32,11 @@ let
       self.homeManagerModules.mupdf
       self.homeManagerModules.spotatui
       self.homeManagerModules.kdenlive
+      self.homeManagerModules.obsidian
+      self.homeManagerModules.vscodium
+      self.homeManagerModules.codex
+      self.homeManagerModules.xournalpp
+      self.homeManagerModules.krita
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

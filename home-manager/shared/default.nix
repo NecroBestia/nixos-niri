@@ -87,14 +87,9 @@ in {
       # nomacs, vlc, mupdf y spotatui movidos a features (fase 4).
 
       # Inestables (Última versión desde nixpkgs-unstable)
-      pkgs-unstable.krita      # Ilustración digital.
-      pkgs-unstable.obsidian   # Notas Markdown con graph view.
-      pkgs-unstable.vscodium   # VS Code sin telemetría.
-      pkgs-unstable.xournalpp  # Anotaciones en PDF.
       pkgs-unstable.osu-lazer  # osu lazer para nixos
       pkgs-unstable.librewolf   # fork de firefox 
       #pkgs-unstable.spotify
-      pkgs-unstable.codex
       # Scripts locales
     ];
   };
