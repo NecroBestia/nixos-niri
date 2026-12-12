@@ -90,3 +90,27 @@ como paquete), `home-manager/config/neovim` (reemplazado por
 "Always allow" es nativo desde dsh 0.2.2 y sus anclajes ya no existen). Antes
 de borrar se verificó por grep que ninguna referencia de configuración los
 usara; los comentarios históricos en módulos no cuentan como wiring.
+
+## D10 — Evaluación Noctalia (T3.5): recomendación B + E′ (2026-12-12)
+
+La matriz completa (plantillas activas, outputs, hooks, dueño HM y clases a–d)
+está en `docs/noctalia-apps.md`. Hallazgos que condicionan la decisión:
+
+- `noctalia-sync` escribe el TOML del repo desde activation y systemd, con
+  `flakeDir`/`storeRoot` hardcodeados y merge add-only que nunca borra claves;
+  el prototipo confirmó que una clave eliminada en la GUI queda en el repo.
+- La activation fuerza `config.toml` y 8 `.kdl` de niri a copias escribibles,
+  aunque solo `noctalia.kdl` es generado.
+- `sioyek/apply.sh` intenta añadir `source` a un `home.file` read-only (falla y
+  el tema no se carga); `kitty/apply.sh` reescribiría `kitty.conf` (HM) si su
+  contenido cambiara; gtk deja `gtk.css` fuera de HM; opencode/obsidian/
+  community-neovim/starship son outputs muertos o rotos; papirus pisa el icon
+  theme de HM.
+- `noctalia config export merged` funciona headless (sin flag `--credentials`,
+  que ya no existe); el diff semántico es viable como comando de solo lectura.
+
+Modelo de sync recomendado para el gate (pendiente de aprobación): **B (promoción manual con
+`noctalia-capture` read-only) + E′ (TOML único con include por host) +
+aislamiento de artefactos**. C queda como alternativa si se prioriza no perder
+ajustes aunque no se promuevan; A se documenta como riesgo y no se recomienda.
+**Pendiente: aprobación explícita del usuario para implementar T3.6.**
