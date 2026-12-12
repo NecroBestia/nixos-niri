@@ -148,8 +148,48 @@ diff_json() { # base current label
   if diff -q "$1" "$2" >/dev/null 2>&1; then pass "$3"; else fail "$3 (diff: $(diff "$1" "$2" 2>/dev/null | head -6 | tr '\n' ' '))"; fi
 }
 
-# Ignora hashes de /nix/store: dos rutas con el mismo nombre/versión cuentan igual.
-normalize_store_paths() { sed -E 's#/nix/store/[a-z0-9]{32}-#STORE/#g' "$1"; }
+# Compara contenido de sources de home.file; ignora hashes de /nix/store y el
+# renombre de ruta nixFlake → nixFlake-tack (cambios intencionales de T1.4).
+norm_text() { sed -E 's#/nix/store/[a-z0-9]{32}-#STORE/#g; s/nixFlake-tack/nixFlake/g'; }
+
+source_equivalent() { # base_src new_src
+  local b="$1" n="$2" rel
+  if [ -f "$b" ] && [ -f "$n" ]; then
+    diff -q <(norm_text < "$b") <(norm_text < "$n") >/dev/null 2>&1
+  elif [ -d "$b" ] && [ -d "$n" ]; then
+    diff -q <(cd "$b" && find . \( -type f -o -type l \) | sort) \
+            <(cd "$n" && find . \( -type f -o -type l \) | sort) >/dev/null 2>&1 || return 1
+    while IFS= read -r rel; do
+      if [ -L "$b/$rel" ] && [ -L "$n/$rel" ]; then
+        [ "$(readlink "$b/$rel")" = "$(readlink "$n/$rel")" ] || return 1
+      elif [ -f "$b/$rel" ] && [ -f "$n/$rel" ]; then
+        diff -q <(norm_text < "$b/$rel") <(norm_text < "$n/$rel") >/dev/null 2>&1 || return 1
+      else
+        return 1
+      fi
+    done < <(cd "$b" && find . \( -type f -o -type l \) | sort)
+  else
+    return 1
+  fi
+}
+
+check_hm_sources() { # label base_json current_json
+  local label="$1" base="$2" cur="$3" curjson pair key b n needle bad=0
+  curjson="$(cat "$cur")"
+  while IFS= read -r pair; do
+    key="${pair#\"}"; key="${key%%\":\"*}"
+    b="${pair#*\":\"}"; b="${b%\"}"
+    needle="\"$key\":\""
+    if [[ "$curjson" != *"$needle"* ]]; then
+      echo "  falta $key" >&2; bad=1; continue
+    fi
+    n="${curjson#*"$needle"}"; n="${n%%\"*}"
+    if ! source_equivalent "$b" "$n"; then
+      echo "  difiere $key: $b vs $n" >&2; bad=1
+    fi
+  done < <(grep -oE '"[^"]+":"[^"]*"' "$base")
+  if [ "$bad" = 0 ]; then pass "$label"; else fail "$label (ver detalle arriba)"; fi
+}
 
 build_out() { # attr outlink label
   if nix build "$1" --out-link "$2" >/tmp/plan-check-build.log 2>&1; then pass "$3"; else fail "$3 (ver /tmp/plan-check-build.log)"; fi
@@ -181,13 +221,9 @@ check_full_parity() { # label [allow_tack]
   gen_hm_files desktop > /tmp/chk-hm-desktop-files.json 2>/dev/null
   gen_hm_files notebook > /tmp/chk-hm-notebook-files.json 2>/dev/null
   gen_hm_sources desktop > /tmp/chk-hm-desktop-sources.json 2>/dev/null
-  diff_json /tmp/base-hm-desktop-files.json /tmp/chk-hm-desktop-files.json "home.file keys desktop"
-  diff_json /tmp/base-hm-notebook-files.json /tmp/chk-hm-notebook-files.json "home.file keys notebook"
-  if diff -q <(normalize_store_paths /tmp/base-hm-desktop-sources.json) <(normalize_store_paths /tmp/chk-hm-desktop-sources.json) >/dev/null 2>&1; then
-    pass "home.file sources desktop (rutas normalizadas)"
-  else
-    fail "home.file sources desktop (diff: $(diff <(normalize_store_paths /tmp/base-hm-desktop-sources.json) <(normalize_store_paths /tmp/chk-hm-desktop-sources.json) 2>/dev/null | head -4 | tr '\n' ' '))"
-  fi
+  if diff -q /tmp/base-hm-desktop-files.json /tmp/chk-hm-desktop-files.json >/dev/null 2>&1; then pass "home.file keys desktop"; else fail "home.file keys desktop (difieren)"; fi
+  if diff -q /tmp/base-hm-notebook-files.json /tmp/chk-hm-notebook-files.json >/dev/null 2>&1; then pass "home.file keys notebook"; else fail "home.file keys notebook (difieren)"; fi
+  check_hm_sources "home.file sources desktop (contenido)" /tmp/base-hm-desktop-sources.json /tmp/chk-hm-desktop-sources.json
 }
 
 check_pkg_parity() { # label

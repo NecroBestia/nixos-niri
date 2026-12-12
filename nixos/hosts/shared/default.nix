@@ -19,7 +19,6 @@
     ../../modules/fileManager.nix      # Nautilus + GVFS + UDisks2.
     ../../modules/locale.nix           # Zona horaria + idioma.
     ../../modules/bluetooth.nix        # Bluetooth + Blueman.
-    ../../modules/niri.nix             # Niri compositor (system-wide).
     ../../modules/displayManager.nix   # SDDM + tema astronauta.
     ../../modules/services.nix         # SSH, Syncthing, Flatpak, portales XDG.
     ../../modules/containers.nix       # Podman (runtime de contenedores).

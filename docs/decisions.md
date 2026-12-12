@@ -43,3 +43,19 @@ el baseline muestra únicamente `tack: ∅ → 2.0.0`; la suite T1.4 lo admite.
 Los cuatro builds, `nix flake check`, las claves de `home.file` y las rutas
 normalizadas de sources coinciden con el baseline. `tack look` reporta los 21
 pins con narHash y sin cambios pendientes.
+
+## D6 — Declarar `flake.homeManagerModules` (2026-12-12)
+
+flake-parts conoce `flake.nixosModules` pero no `homeManagerModules`; con una
+sola definición no se nota, pero al añadir la segunda feature (`niri`) el
+módulo falla con "defined multiple times". Se declara la opción una vez en
+`flake.nix` como `lazyAttrsOf raw` para que las features la mergeen. Coste si
+el ruling es incorrecto: opción global nueva en el wiring (dos líneas).
+
+## D3b — Paridad de sources por contenido (2026-12-12)
+
+Mover un dotfile a `modules/features/<x>/config/` cambia la ruta `source`
+aunque el contenido sea idéntico. El check definitivo compara, por cada clave
+de `home.file`, el contenido del source base contra el actual, normalizando
+hashes de `/nix/store/` y `nixFlake-tack` → `nixFlake`. Detecta cambios reales
+de contenido; no penaliza mover archivos ni renombrar el repo.

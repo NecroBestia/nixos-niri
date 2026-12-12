@@ -17,6 +17,7 @@ in
       ../../nixos/hosts/desktop/configuration.nix
       self.nixosModules.base
       self.nixosModules.tack
+      self.nixosModules.niri
     ];
   };
 }

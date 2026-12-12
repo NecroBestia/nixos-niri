@@ -2,7 +2,7 @@
 # NIRI — Compositor Wayland (User-Level)
 #===================================================================
 # Este módulo configura el entorno de usuario para Niri:
-#   - Copia los archivos de configuración (config/niri/) a ~/.config/niri/.
+#   - Copia los archivos de configuración (config/) a ~/.config/niri/.
 #   - Habilita servicios esenciales para el entorno Wayland.
 #
 # SERVICIOS:
@@ -44,14 +44,14 @@ in {
     # Con directorio, HM choca contra ~/.config/niri existente en checkLinkTargets
     # incluso con force = true. Archivos individuales evitan la colisión.
     home.file = {
-      ".config/niri/binds.kdl"    = { source = ../config/niri/binds.kdl;    force = true; };
-      ".config/niri/config.kdl"   = { source = ../config/niri/config.kdl;   force = true; };
-      ".config/niri/input.kdl"    = { source = ../config/niri/input.kdl;    force = true; };
-      ".config/niri/layout.kdl"   = { source = ../config/niri/layout.kdl;   force = true; };
-      ".config/niri/noctalia.kdl" = { source = ../config/niri/noctalia.kdl; force = true; };
-      ".config/niri/outputs.kdl"  = { source = ../config/niri/outputs.kdl;  force = true; };
-      ".config/niri/rules.kdl"    = { source = ../config/niri/rules.kdl;    force = true; };
-      ".config/niri/startup.kdl"  = { source = ../config/niri/startup.kdl;  force = true; };
+      ".config/niri/binds.kdl"    = { source = ../config/binds.kdl;    force = true; };
+      ".config/niri/config.kdl"   = { source = ../config/config.kdl;   force = true; };
+      ".config/niri/input.kdl"    = { source = ../config/input.kdl;    force = true; };
+      ".config/niri/layout.kdl"   = { source = ../config/layout.kdl;   force = true; };
+      ".config/niri/noctalia.kdl" = { source = ../config/noctalia.kdl; force = true; };
+      ".config/niri/outputs.kdl"  = { source = ../config/outputs.kdl;  force = true; };
+      ".config/niri/rules.kdl"    = { source = ../config/rules.kdl;    force = true; };
+      ".config/niri/startup.kdl"  = { source = ../config/startup.kdl;  force = true; };
     };
 
     # Noctalia modifica estos archivos en caliente (noctalia.kdl, config.kdl).

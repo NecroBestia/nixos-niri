@@ -6,7 +6,7 @@
 # y proporciona xwayland-satellite (servidor XWayland independiente).
 #
 # La configuración del USUARIO (keybinds, layouts, etc.) está en
-# home-manager/modules/niri.nix y los dotfiles en config/niri/.
+# modules/features/niri/_impl/home.nix y los dotfiles en modules/features/niri/config/.
 #===================================================================
 { pkgs, pkgs-unstable, ... }: {
   programs.niri = {

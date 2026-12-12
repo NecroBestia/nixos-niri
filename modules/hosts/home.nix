@@ -15,6 +15,7 @@ let
     };
     modules = [
       self.homeManagerModules.base-home
+      self.homeManagerModules.niri
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

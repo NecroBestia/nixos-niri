@@ -351,7 +351,6 @@ in {
   # después del cambio) como respaldo adicional.
   #-----------------------------------------------------------------
   imports = [
-    ../modules/niri.nix      # Niri + polkit + keyring.
     ../modules/firefox.nix   # Firefox desde unstable.
     ../modules/nvim.nix      # Neovim aislado con LSPs.
     ../modules/opencode.nix  # opencode (skills, plugins, MCPs).
