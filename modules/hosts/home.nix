@@ -22,6 +22,7 @@ let
       self.homeManagerModules.sioyek
       self.homeManagerModules.nvim
       self.homeManagerModules.opencode
+      self.homeManagerModules.dsh
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

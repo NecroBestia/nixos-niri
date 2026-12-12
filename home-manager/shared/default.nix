@@ -344,7 +344,6 @@ in {
     # Neovim movido a modules/features/nvim.
     ../modules/kdenlive.nix  # kdenlive: GSettings schemas para GLib.
     ../modules/zoom.nix      # Zoom: screen share nativo Wayland (portal GNOME).
-    ../modules/dsh.nix       # dsh (DeepSeek Harness): wrapper sin node global.
     ../modules/spotifyd.nix
 
   ];
