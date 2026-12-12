@@ -37,6 +37,9 @@ let
       self.homeManagerModules.codex
       self.homeManagerModules.xournalpp
       self.homeManagerModules.krita
+      self.homeManagerModules.osu-lazer
+      self.homeManagerModules.librewolf
+      self.homeManagerModules.wolfram
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

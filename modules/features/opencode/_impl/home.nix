@@ -17,7 +17,6 @@ let
   wolframEngine = import ../../wolfram/_impl/wolfram-engine.nix { inherit pkgs; };
 in
 {
-  home.packages = [ wolframEngine ];
 
   # El notifier V2 sustituye las alertas nativas para evitar duplicados.
   # Se conservan los ajustes CLI existentes y se desactiva solo el plugin

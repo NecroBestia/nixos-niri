@@ -87,8 +87,6 @@ in {
       # nomacs, vlc, mupdf y spotatui movidos a features (fase 4).
 
       # Inestables (Última versión desde nixpkgs-unstable)
-      pkgs-unstable.osu-lazer  # osu lazer para nixos
-      pkgs-unstable.librewolf   # fork de firefox 
       #pkgs-unstable.spotify
       # Scripts locales
     ];
