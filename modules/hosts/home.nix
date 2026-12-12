@@ -23,6 +23,7 @@ let
       self.homeManagerModules.nvim
       self.homeManagerModules.opencode
       self.homeManagerModules.dsh
+      self.homeManagerModules.firefox
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };
