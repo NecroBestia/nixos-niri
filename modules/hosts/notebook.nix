@@ -18,6 +18,13 @@ in
       self.nixosModules.base
       self.nixosModules.tack
       self.nixosModules.niri
+      self.nixosModules.audio
+      self.nixosModules.bluetooth
+      self.nixosModules.locale
+      self.nixosModules.services
+      self.nixosModules.firewall
+      self.nixosModules.containers
+      self.nixosModules.vm
     ];
   };
 }
