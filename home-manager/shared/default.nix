@@ -320,7 +320,6 @@ in {
   imports = [
     # Neovim movido a modules/features/nvim.
     ../modules/kdenlive.nix  # kdenlive: GSettings schemas para GLib.
-    ../modules/zoom.nix      # Zoom: screen share nativo Wayland (portal GNOME).
 
   ];
 }

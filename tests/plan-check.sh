@@ -611,7 +611,9 @@ task_T3_2() {
 
 task_T3_3() {
   local start=$FAIL n
-  for n in steam zoom freecad; do feature_static "$n" ambos; done
+  # steam y freecad son módulos de sistema; zoom tiene sistema + usuario.
+  for n in steam freecad; do feature_static "$n" sys; done
+  feature_static zoom ambos
   assert_no_file nixos/modules/steam.nix
   assert_no_file nixos/modules/zoom.nix
   assert_no_file nixos/modules/freecad.nix

@@ -29,6 +29,9 @@ in
       self.nixosModules.displayManager
       self.nixosModules.fileManager
       self.nixosModules.nvidia
+      self.nixosModules.steam
+      self.nixosModules.zoom
+      self.nixosModules.freecad
     ];
   };
 }

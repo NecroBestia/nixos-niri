@@ -26,6 +26,7 @@ let
       self.homeManagerModules.firefox
       self.homeManagerModules.scripts
       self.homeManagerModules.spotifyd
+      self.homeManagerModules.zoom
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

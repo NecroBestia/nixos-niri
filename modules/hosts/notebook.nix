@@ -28,6 +28,7 @@ in
       self.nixosModules.bootloader
       self.nixosModules.displayManager
       self.nixosModules.fileManager
+      self.nixosModules.zoom
     ];
   };
 }
