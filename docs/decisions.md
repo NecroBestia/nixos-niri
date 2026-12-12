@@ -24,3 +24,14 @@ en `.bashrc`, ruta embebida en `noctalia-sync`) se verificaron a mano y se
 documentan en el ledger. Coste si el ruling es incorrecto: una regresión que
 solo cambie el contenido de un archivo generado con el mismo nombre pasaría
 la paridad automática.
+
+## D4 — Pin dedicado para tack 2.0.0 (2026-12-12)
+
+El plan asumía que `inputs.unstable` (rev `31ecbac`, oct-2026) traía tack
+2.0.0; en realidad trae 1.0.1. Los pins de apps no pueden moverse sin romper
+la paridad de la fase 1, así que se agregó un pin `tack` a
+`github:manic-systems/tack?rev=9402a3b`, que empaqueta 2.0.0. El feature usa
+`inputs.tack.packages`. La suite T1.3 ahora espera 21 pins (20 del plan + tack)
+y T1.5 el pin dedicado. Coste si el ruling es incorrecto: un input extra
+(21 en vez de 20) y builds de tack atados a su propio nixpkgs; si se prefiere
+volver al plan, habría que aceptar tack 1.0.1 o mover `unstable`.

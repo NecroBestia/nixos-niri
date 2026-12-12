@@ -271,20 +271,21 @@ task_T1_3() {
   if ! have .tack/pins.toml; then return; fi
   local n
   n="$(grep -cE '^\[inputs\.' .tack/pins.toml)"
-  assert_eq "20 pins" "$n" "20"
+  assert_eq "21 pins" "$n" "21"
   assert_grep "rev nixpkgs" '08d3a97586f6b6343b3b5e799980773629432610' .tack/pins.toml
   assert_grep "rev nixpkgs-noctalia" '3ec636362e1816bc2f0888fa0fa2c69f1bc9e504' .tack/pins.toml
   assert_grep "rev dsh" '2786a2a72088ecf32aea5b3ec52099e6a7cff78f' .tack/pins.toml
   assert_grep "rev opencode" 'a0afafe4d69778808bdfa2164fb44fe1e5f0e84e' .tack/pins.toml
   assert_grep "rev kernel" 'd756e131ad4cc63b6e0dde373fbae0ce4ce9d683' .tack/pins.toml
   assert_grep "rev noctalia" '8682987d4727463429625073a62c0e96ad10b61e' .tack/pins.toml
+  assert_grep "rev tack" '9402a3b42d9638ab71c08a074e4755730ecb7a61' .tack/pins.toml
   assert_grep "all_follow" 'nixpkgs *= *\[ *"nixpkgs", *"nixpkgs-stable", *"nixpkgs-unstable" *\]' .tack/pins.toml
   assert_grep "kernel frozen" 'frozen = true' .tack/pins.toml
   local fetch nar
   fetch="$(grep -cE '^type = "fetch"' .tack/pins.toml)"
   assert_eq "10 skills fetch" "$fetch" "10"
   nar="$(grep -c 'narHash' .tack/pins.lock.json)"
-  if [ "$nar" -ge 20 ]; then pass "lock con narHash ($nar)"; else fail "lock sin narHash suficientes ($nar)"; fi
+  if [ "$nar" -ge 21 ]; then pass "lock con narHash ($nar)"; else fail "lock sin narHash suficientes ($nar)"; fi
   assert_grep "grupo apps" 'group = "apps"' .tack/pins.toml
   assert_grep "grupo hardware" 'group = "hardware"' .tack/pins.toml
   assert_grep "grupo skills" 'group = "skills"' .tack/pins.toml
@@ -339,7 +340,7 @@ task_T1_5() {
   assert_grep "clave manic" 'cache\.manic\.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=' modules/features/tack/default.nix
   assert_grep "extra-substituters" 'extra-substituters' modules/features/tack/default.nix
   assert_grep "tack enable" 'programs\.tack\.enable = true' modules/features/tack/default.nix
-  assert_grep "tack desde unstable" 'inputs\.unstable\.legacyPackages' modules/features/tack/default.nix
+  assert_grep "tack 2.0 pin dedicado" 'inputs\.tack\.packages' modules/features/tack/default.nix
   assert_grep "desktop incluye tack" 'self\.nixosModules\.tack' modules/hosts/desktop.nix
   assert_grep "notebook incluye tack" 'self\.nixosModules\.tack' modules/hosts/notebook.nix
   if [ "$FAIL" -eq "$start" ] && heavy "T1.5 eval/build"; then

@@ -16,6 +16,7 @@
     "opencode-6-2026": "github:mohamednaeem92-max/OPENCODE-6-2026?rev=c67da50502d1c4df33b51295cad8f33b43609898",
     "opencode-kit": "github:skeletorflet/opencode-kit?rev=2945f5886ea7ce209c58a40bb6294d15b0e1ee71",
     "stop-slop": "github:hardikpandya/stop-slop?rev=8da1f030185bdfe8471220585162991eaeb970e9",
+    "tack": "github:manic-systems/tack?rev=9402a3b42d9638ab71c08a074e4755730ecb7a61",
     "tutiendaweb-public": "github:MaxiAramayo/TuTiendaWeb-public?rev=44d14a3b2e6ae62b62b46005480bfb594fc93ffd",
     "typeui": "github:bergside/typeui?rev=efc5f21dff38692e4eaffc304fed465d7cb531e8",
     "unstable": "github:NixOS/nixpkgs?rev=31ecbaca1bdefa45dffc409f0250bd8039ea0010",
@@ -191,6 +192,15 @@
       "hash": "sha256-NWvw641UQPVJ/nmRqLJRXD6W+kQt6HoB5stGh3sCAwg=",
       "outHash": "sha256-d0I44fjMkb8WYC+D0BqYw5DP5LzFBmiltX8BvM5uF5E="
     },
+    "public": true
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "9402a3b42d9638ab71c08a074e4755730ecb7a61",
+    "narHash": "sha256-dxoyn56hF0karF5GHImcaacMRMTEgOBUMczB423ih1U=",
+    "lastModified": 1796864130,
     "public": true
   },
   "tutiendaweb-public": {

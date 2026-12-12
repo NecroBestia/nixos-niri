@@ -16,6 +16,7 @@ in
     modules = [
       ../../nixos/hosts/notebook/configuration.nix
       self.nixosModules.base
+      self.nixosModules.tack
     ];
   };
 }
