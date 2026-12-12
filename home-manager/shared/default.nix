@@ -316,13 +316,6 @@ in {
       MimeType=application/pdf;
     '';
 
-    # TUI plugins para OpenCode (sidebars de monitoreo)
-    ".config/opencode/tui.jsonc".text = builtins.toJSON {
-      plugin = [
-        "opencode-visual-cache@1.2.16"
-        "opencode-subagent-statusline@1.2.0"
-      ];
-    };
   };
 
   #-----------------------------------------------------------------
@@ -349,7 +342,6 @@ in {
   imports = [
     ../modules/firefox.nix   # Firefox desde unstable.
     # Neovim movido a modules/features/nvim.
-    ../modules/opencode.nix  # opencode (skills, plugins, MCPs).
     ../modules/kdenlive.nix  # kdenlive: GSettings schemas para GLib.
     ../modules/zoom.nix      # Zoom: screen share nativo Wayland (portal GNOME).
     ../modules/dsh.nix       # dsh (DeepSeek Harness): wrapper sin node global.

@@ -6,7 +6,7 @@
 #
 # DEPENDENCIAS:
 #   inputs        → Skills descargadas (definidas en flake.nix)
-#   inputs        → opencode desde el pin nixpkgs-opencode (2.4.1)
+#   inputs        → opencode desde el pin opencode (2.4.1)
 #===================================================================
 { pkgs-unstable, inputs, pkgs, ... }:
 
@@ -14,7 +14,7 @@ let
   # Atajo para builtins.path (reduce ruido visual).
   skill = path: builtins.path { inherit path; };
 
-  wolframEngine = import ../pkgs/wolfram-engine.nix { inherit pkgs; };
+  wolframEngine = import ../../wolfram/_impl/wolfram-engine.nix { inherit pkgs; };
 in
 {
   home.packages = [ wolframEngine ];
@@ -47,6 +47,17 @@ in
         "opencode-skills-dock@0.1.3"
         # El plugin de cache reemplaza el panel de contexto nativo.
         "-opencode.sidebar.context"
+      ];
+    };
+  };
+
+  # TUI plugins para OpenCode (sidebars de monitoreo)
+  home.file.".config/opencode/tui.jsonc" = {
+    force = true;
+    text = builtins.toJSON {
+      plugin = [
+        "opencode-visual-cache@1.2.16"
+        "opencode-subagent-statusline@1.2.0"
       ];
     };
   };
@@ -171,22 +182,22 @@ in
         # Reactivar solo si la apelación prospera.
         # "opencode-antigravity-auth@2.1.2"
         (toString (builtins.path {
-          path = ../opencode-plugins/command-inject-v2;
+          path = ../plugins/command-inject-v2;
           name = "necro-command-inject-v2";
         }))
         (toString (builtins.path {
-          path = ../opencode-plugins/tokenscope-v2;
+          path = ../plugins/tokenscope-v2;
           name = "necro-tokenscope-v2";
         }))
         (toString (builtins.path {
-          path = ../opencode-plugins/deepseek-cache-v2;
+          path = ../plugins/deepseek-cache-v2;
           name = "necro-deepseek-cache-v2";
         }))
         # Restaura el costo visible en OpenCode Go: el gateway reporta
         # usage.cost=0 y el precio real en usage.opencode.list_cost, que
         # OpenCode no lee (desde 2.2.0 el 0 del proveedor es autoritativo).
         (toString (builtins.path {
-          path = ../opencode-plugins/go-cost-v2;
+          path = ../plugins/go-cost-v2;
           name = "necro-go-cost-v2";
         }))
       ];

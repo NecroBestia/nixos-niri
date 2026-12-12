@@ -21,6 +21,7 @@ let
       self.homeManagerModules.zathura
       self.homeManagerModules.sioyek
       self.homeManagerModules.nvim
+      self.homeManagerModules.opencode
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };
