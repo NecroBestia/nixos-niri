@@ -35,3 +35,11 @@ la paridad de la fase 1, así que se agregó un pin `tack` a
 y T1.5 el pin dedicado. Coste si el ruling es incorrecto: un input extra
 (21 en vez de 20) y builds de tack atados a su propio nixpkgs; si se prefiere
 volver al plan, habría que aceptar tack 1.0.1 o mover `unstable`.
+
+## D5 — Gate fase 1: paridad con una sola diferencia (2026-12-12)
+
+T1.4 se revalida después de T1.5, por lo que `nix store diff-closures` contra
+el baseline muestra únicamente `tack: ∅ → 2.0.0`; la suite T1.4 lo admite.
+Los cuatro builds, `nix flake check`, las claves de `home.file` y las rutas
+normalizadas de sources coinciden con el baseline. `tack look` reporta los 21
+pins con narHash y sin cambios pendientes.

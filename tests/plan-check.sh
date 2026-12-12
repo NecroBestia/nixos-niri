@@ -326,7 +326,7 @@ task_T1_4() {
   if [ "$FAIL" -eq "$start" ] && heavy "T1.4 builds+paridad"; then
     if require_baseline; then
       if nix flake check >/tmp/plan-check-flakecheck.log 2>&1; then pass "nix flake check"; else fail "nix flake check (ver /tmp/plan-check-flakecheck.log)"; fi
-      check_full_parity "T1.4" 0
+      check_full_parity "T1.4" 1
     fi
   fi
 }
