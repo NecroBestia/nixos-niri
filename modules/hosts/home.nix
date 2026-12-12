@@ -17,6 +17,9 @@ let
       self.homeManagerModules.base-home
       self.homeManagerModules.niri
       self.homeManagerModules.noctalia
+      self.homeManagerModules.kitty
+      self.homeManagerModules.zathura
+      self.homeManagerModules.sioyek
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

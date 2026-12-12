@@ -95,14 +95,14 @@ in {
     # reciente). El resto usa nixpkgs estable.
     packages = with pkgs; [
       # Sistema y Terminal
-      kitty starship fastfetch tree curl nil        # direnv removido: ya configurado via programs.direnv.
+      starship fastfetch tree curl nil        # kitty movido a feature kitty.
       libreoffice gh libnotify btop                   # nix-direnv removido: idem.
 
       # Entorno Gráfico Wayland
       playerctl wl-clipboard                            # swayidle removido: redundante.
 
       # Multimedia y Edición
-      pavucontrol nomacs vlc zathura mupdf qalculate-qt
+      pavucontrol nomacs vlc mupdf qalculate-qt # zathura movido a feature.
       pkgs.devenv            # Entornos dev declarativos con servicios
 
       # Inestables (Última versión desde nixpkgs-unstable)
@@ -303,10 +303,6 @@ in {
   # asignación. Al deshabilitar la plantilla, quitar esa línea a mano.
   #-----------------------------------------------------------------
   home.file = {
-    ".config/kitty/kitty.conf".source   = ../config/kitty/kitty.conf;
-    ".config/zathura/zathurarc".source  = ../config/zathura/zathurarc;
-    ".config/sioyek/keys_user.config".source  = ../config/sioyek/keys_user.config;
-    ".config/sioyek/prefs_user.config".source = ../config/sioyek/prefs_user.config;
 
     # Thumbnailer para PDF (pdftoppm viene con poppler-utils)
     # Flags clave:
@@ -354,7 +350,6 @@ in {
     ../modules/firefox.nix   # Firefox desde unstable.
     ../modules/nvim.nix      # Neovim aislado con LSPs.
     ../modules/opencode.nix  # opencode (skills, plugins, MCPs).
-    ../modules/sioyek.nix    # Sioyek: PDF reader con Qt/XCB (fix NVIDIA Wayland).
     ../modules/kdenlive.nix  # kdenlive: GSettings schemas para GLib.
     ../modules/zoom.nix      # Zoom: screen share nativo Wayland (portal GNOME).
     ../modules/dsh.nix       # dsh (DeepSeek Harness): wrapper sin node global.

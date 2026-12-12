@@ -24,4 +24,9 @@ let
   };
 in {
   home.packages = [ sioyek-wrapped ];
+
+  home.file = {
+    ".config/sioyek/keys_user.config".source  = ../config/keys_user.config;
+    ".config/sioyek/prefs_user.config".source = ../config/prefs_user.config;
+  };
 }
