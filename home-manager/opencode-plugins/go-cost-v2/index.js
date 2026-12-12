@@ -18,19 +18,34 @@
 const positive = (value) =>
   typeof value === "number" && Number.isFinite(value) && value > 0
 
+// Chat Completions carries `usage` at the top level; the Responses API
+// (events such as `response.completed`) nests it under `response.usage`.
+function usageBlocks(payload) {
+  if (!payload || typeof payload !== "object") return []
+  const blocks = []
+  if (payload.usage && typeof payload.usage === "object") blocks.push(payload.usage)
+  if (payload.response?.usage && typeof payload.response.usage === "object") {
+    blocks.push(payload.response.usage)
+  }
+  return blocks
+}
+
 function applyUsage(payload, mode) {
-  const usage = payload && payload.usage
-  const opencode = usage && usage.opencode
-  if (!usage || !opencode) return false
+  let changed = false
+  for (const usage of usageBlocks(payload)) {
+    const opencode = usage.opencode
+    if (!opencode) continue
 
-  // A real charge is authoritative: do not replace it.
-  if (typeof usage.cost === "number" && usage.cost > 0) return false
+    // A real charge is authoritative: do not replace it.
+    if (typeof usage.cost === "number" && usage.cost > 0) continue
 
-  const value = mode === "allowance" ? opencode.allowance : opencode.list_cost
-  if (!positive(value)) return false
+    const value = mode === "allowance" ? opencode.allowance : opencode.list_cost
+    if (!positive(value)) continue
 
-  usage.cost = value
-  return true
+    usage.cost = value
+    changed = true
+  }
+  return changed
 }
 
 const headerBag = (headers) => {

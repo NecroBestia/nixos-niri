@@ -43,8 +43,14 @@ Referencias upstream: #58562 (cambio), #59861, #61712, #59653, #53044.
 
 Hook `http.response` del servidor, limitado a `providerID: "opencode-go"`.
 Cuando la respuesta trae `usage.cost <= 0` y `usage.opencode.list_cost > 0`,
-reescribe `usage.cost` con ese valor. Soporta respuestas SSE (streaming) y JSON.
-No toca respuestas con costo positivo.
+reescribe `usage.cost` con ese valor. Soporta respuestas SSE (streaming) y JSON,
+tanto de Chat Completions (`usage` de primer nivel) como de la Responses API
+(`response.usage` en eventos `response.completed`). No toca respuestas con
+costo positivo.
+
+Nota: el transporte WebSocket no pasa por `http.response`; el módulo de Nix
+fuerza `providers.opencode-go.settings.transport = "http"` para que el hook
+vea todas las respuestas.
 
 Resultado: vuelve el `$X spent` que se veía antes de 2.2.0, calculado con el
 precio de lista real del gateway (incluye multiplicadores de hora pico y

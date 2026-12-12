@@ -16,8 +16,11 @@ opt.shiftwidth = 2
 opt.expandtab = true
 
 -- Comportamiento del texto y comandos
-opt.wrap = false
+opt.wrap = true
+opt.linebreak = true
+opt.breakindent = true
 opt.smartindent = true
+opt.smoothscroll = true
 opt.inccommand = "split" -- muestra la búsqueda y reemplazo en vivo en otra ventana
 
 -- Divisiones de pantalla (splits)

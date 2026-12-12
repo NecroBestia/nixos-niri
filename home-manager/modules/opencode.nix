@@ -191,6 +191,72 @@ in
         }))
       ];
 
+      # El transporte WebSocket de los modelos Go no pasa por el hook
+      # http.response, así que el plugin go-cost nunca ve el usage y el costo
+      # queda en 0. Forzar HTTP mantiene cada respuesta observable.
+      providers = {
+        "opencode-go".settings.transport = "http";
+
+        kaggle = {
+          name = "Kaggle Qwen3.8";
+          package = "@opencode/ai/providers/openai-compatible";
+          settings = {
+            baseURL = "http://kaggle-qwen.tailf15247.ts.net:8081/v1";
+            apiKey = "{env:KAGGLE_QWEN_KEY}";
+            headerTimeout = 900000;
+            chunkTimeout = 900000;
+          };
+          models = {
+            "qwen3.8-27b" = {
+              name = "Qwen3.8 27B (Kaggle 2xT4)";
+              modelID = "qwen3.8-27b";
+              capabilities = {
+                tools = true;
+                input = [ "text" ];
+                output = [ "text" ];
+              };
+              compatibility.maxTokensField = "max_tokens";
+              limit = {
+                context = 262144;
+                input = 262144;
+                output = 16384;
+              };
+            };
+          };
+        };
+
+        # Gemma 4 12B QAT en una sesión de Colab T4, alcanzada por un forward
+        # SSH local (colab ssh --proxy-mode): 127.0.0.1:18082 -> Colab:8082.
+        # Solo existe mientras la sesión y el forward estén vivos.
+        gemma = {
+          name = "Gemma 4 12B (Colab T4)";
+          package = "@opencode/ai/providers/openai-compatible";
+          settings = {
+            baseURL = "http://127.0.0.1:18082/v1";
+            apiKey = "{env:KAGGLE_QWEN_KEY}";
+            headerTimeout = 900000;
+            chunkTimeout = 900000;
+          };
+          models = {
+            "gemma-4-12b" = {
+              name = "Gemma 4 12B QAT (Colab T4)";
+              modelID = "gemma-4-12b";
+              capabilities = {
+                tools = true;
+                input = [ "text" ];
+                output = [ "text" ];
+              };
+              compatibility.maxTokensField = "max_tokens";
+              limit = {
+                context = 65536;
+                input = 65536;
+                output = 16384;
+              };
+            };
+          };
+        };
+      };
+
       permissions = [
         {
           action = "tool.use";
