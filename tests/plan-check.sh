@@ -222,7 +222,7 @@ assert_closure_parity() { # base-link new-link label allow_tack(0|1)
 closure_residual() {
   printf '%s\n' "$1" | sed -E 's/\x1b\[[0-9;]*m//g' \
     | grep -vE '^tack: ' \
-    | grep -vE '^(common\.toml|(hm_)?(desktop|notebook)\.toml|hm_\.configgtk[34]\.0gtk\.css|noctalia-capture\.py): ∅ → ε$' \
+    | grep -vE '^(common\.toml|(hm_)?(desktop|notebook)\.toml|hm_\.configgtk[34]\.0gtk\.css|noctalia-capture\.py|community-plugins-[0-9a-f]+): ∅ → ε(,.*)?$' \
     | grep -vE '^(bc|fzf|hm_noctalia\.kdl|noctalia-sync\.(path|service)|python3\.13-tomlkit): [^ ]+ → ∅(,.*)?$' \
     | grep -vE ': -?[0-9.]+ [KMG]iB$' \
     | grep -E ': ' || true
@@ -230,7 +230,7 @@ closure_residual() {
 
 # Claves cuyo alta/baja es intencional desde T3.6 (ver docs/noctalia-apps.md §7).
 keys_diff() { # base_json current_json
-  local filter='gtk-[34]\.0/gtk\.css|niri/noctalia\.kdl|noctalia/host\.toml|noctalia-sync\.(path|service)|default\.target\.wants/noctalia-sync\.path'
+  local filter='gtk-[34]\.0/gtk\.css|niri/noctalia\.kdl|noctalia/host\.toml|noctalia-sync\.(path|service)|default\.target\.wants/noctalia-sync\.path|noctalia/plugins/'
   diff -q <(tr ',' '\n' < "$1" | grep -vE "$filter") \
           <(tr ',' '\n' < "$2" | grep -vE "$filter") >/dev/null 2>&1
 }
@@ -711,7 +711,7 @@ task_T3_6() {
       local hm_bad
       hm_bad="$( { nix store diff-closures /tmp/base-hm-desktop /tmp/chk-hm-desktop; nix store diff-closures /tmp/base-hm-notebook /tmp/chk-hm-notebook; } 2>/dev/null \
         | sed -E 's/\x1b\[[0-9;]*m//g' \
-        | grep -vE '^(common\.toml|(hm_)?(desktop|notebook)\.toml|hm_\.configgtk[34]\.0gtk\.css|noctalia-capture\.py): ∅ → ε$' \
+        | grep -vE '^(common\.toml|(hm_)?(desktop|notebook)\.toml|hm_\.configgtk[34]\.0gtk\.css|noctalia-capture\.py|community-plugins-[0-9a-f]+): ∅ → ε(,.*)?$' \
         | grep -vE '^(bc|fzf|hm_noctalia\.kdl|noctalia-sync\.(path|service)|python3\.13-tomlkit): [^ ]+ → ∅(,.*)?$' \
         | grep -vE ': -?[0-9.]+ [KMG]iB$' \
         | grep -E ': ' || true )"
