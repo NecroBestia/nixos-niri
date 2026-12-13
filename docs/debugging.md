@@ -87,3 +87,13 @@ puede escribir. Reglas:
 - El repo no se toca durante un rollback: `git status` debe seguir limpio.
 - Si el rollback es por un pin, `tack undo` revierte el último update; el
   commit de pins se revierte con git.
+
+### apps que se cierran al reiniciar Noctalia
+
+Si Firefox/Electron/Nautilus mueren al hacer `hm-switch` o cambiar la config de
+Noctalia, revisar el cgroup: `systemctl --user status noctalia.service` muestra
+las apps lanzadas desde el launcher como hijas. Con `KillMode=control-group`
+(default) el restart de la unidad las mata. La feature fija
+`KillMode=process`; si vuelve a aparecer, comprobar
+`systemctl --user show noctalia.service -p KillMode` y que el override siga en
+`modules/features/noctalia/_impl/module.nix`.

@@ -132,3 +132,13 @@ README reescrito para la estructura tack/híbrida (wiring, `/`features,
 comandos tack, kernel frozen, modelo Noctalia B+E′, fallback al repo viejo).
 El inventario quedó actualizado a las rutas de features y la fase 3 cierra con
 el tag `fase-3`.
+
+## D13 — KillMode=process en noctalia.service (2026-12-12)
+
+Síntoma: al hacer `hm-switch` o cambiar algo en Noctalia se cerraban Firefox,
+apps Electron y Nautilus. Causa: las apps lanzadas desde el launcher/dock de
+Noctalia heredan el cgroup de `noctalia.service`; con el `KillMode=control-group`
+por defecto, systemd mata todo el cgroup al reiniciar la unidad (y HM la
+reinicia en cada switch o cambio de config). Se fija `KillMode=process`: la
+señal va solo al proceso principal y las apps sobreviven. Verificado moviendo un
+proceso canario al cgroup y reiniciando la unidad: sobrevive.

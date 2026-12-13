@@ -106,5 +106,7 @@ una generación nueva falla. El tag `pre-tack` de este repo marca el baseline.
 - `tack freeze` escribe `frozen = "<rev>"`; el repo usa `frozen = true`.
 - Los user templates de Noctalia no expanden `$XDG_CONFIG_HOME`: el output de
   nvim usa path absoluto `/home/necro/...` (igual en ambos hosts).
+- Las apps lanzadas desde Noctalia viven en su cgroup; el módulo fija
+  `KillMode=process` para que un restart de la unidad no las cierre (D13).
 - El smoke runtime (T5.3/T5.4) y el drill de rollback (T5.5) requieren aplicar
   la generación en el hardware real; no los cubre la suite por defecto.

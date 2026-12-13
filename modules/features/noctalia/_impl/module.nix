@@ -83,6 +83,12 @@ in
 
     home.packages = [ noctaliaCapture ];
 
+    # Las apps lanzadas desde Noctalia (launcher/dock) heredan su cgroup. Con
+    # KillMode=control-group (default), cualquier restart de la unidad —p. ej.
+    # un hm-switch o un cambio de config— mata Firefox, Electron, Nautilus, etc.
+    # `process` limita la señal al proceso principal y deja vivir a las apps.
+    systemd.user.services.noctalia.Service.KillMode = lib.mkForce "process";
+
     home.file.".cache/noctalia-symlink-stub".text = ''
       # Stub — deleted after first wallpaper change creates the actual symlink
     '';
