@@ -97,6 +97,15 @@ El repo anterior `~/nixFlake` quedó intacto en `main` durante la migración; se
 puede volver a él con `sudo nixos-rebuild switch --flake ~/nixFlake#<host>` si
 una generación nueva falla. El tag `pre-tack` de este repo marca el baseline.
 
+**Gotcha (2026-12-13):** `hm-switch`/`sys-switch` son alias definidos en el
+`.bashrc` que gestiona Home Manager. Una shell abierta **antes** de la
+migración conserva en memoria el alias viejo (apuntando a `~/nixFlake`) y, al
+ejecutarlo, reconstruye la generación legacy: sin `KillMode=process` y con
+`noctalia-sync`, lo que mata las apps lanzadas desde el launcher en el restart.
+Después de migrar, abrir una shell nueva o `source ~/.bashrc`; ante la duda usar
+la ruta explícita:
+`home-manager switch --flake ~/nixFlake-tack#necro@$HOSTNAME`.
+
 ## Problemas conocidos (known issues)
 
 - `settings.toml` de Noctalia puede conservar claves/plantillas viejas y ganar

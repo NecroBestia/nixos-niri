@@ -97,3 +97,36 @@ las apps lanzadas desde el launcher como hijas. Con `KillMode=control-group`
 `KillMode=process`; si vuelve a aparecer, comprobar
 `systemctl --user show noctalia.service -p KillMode` y que el override siga en
 `modules/features/noctalia/_impl/module.nix`.
+
+Caso observado (2026-12-13): `KillMode` volvía a `control-group` **aunque el
+módulo lo fijaba**, porque la generación activa no era de este repo. Una shell
+abierta antes de la migración tenía el alias `hm-switch` viejo (→ `~/nixFlake`);
+ejecutarlo reconstruyó la config legacy (modelo A, sin KillMode y con
+`noctalia-sync`). Diagnóstico y reparación:
+
+```bash
+# 1. ¿La generación activa es legacy?
+readlink -f ~/.config/systemd/user/noctalia-sync.path   # existe → sí
+grep hm-switch ~/.bashrc                                 # ¿apunta a qué repo?
+
+# 2. Parar el sync resucitado
+systemctl --user stop noctalia-sync.path
+
+# 3. Proteger las apps durante el switch de reparación
+mkdir -p ~/.config/systemd/user/noctalia.service.d
+printf '[Service]\nKillMode=process\n' \
+  > ~/.config/systemd/user/noctalia.service.d/99-killmode-guard.conf
+systemctl --user daemon-reload
+systemctl --user show noctalia.service -p KillMode      # process
+
+# 4. Reconstruir desde este repo (ruta explícita, sin alias)
+home-manager switch --flake ~/nixFlake-tack#necro@$HOSTNAME
+
+# 5. Limpiar el guardia (el unit del repo ya trae KillMode)
+rm -rf ~/.config/systemd/user/noctalia.service.d
+systemctl --user daemon-reload
+```
+
+Las shells abiertas conservan el alias viejo hasta reiniciarse: abrir una
+terminal nueva o `source ~/.bashrc`. El `.bashrc` generado por este repo apunta
+a `~/nixFlake-tack`.
