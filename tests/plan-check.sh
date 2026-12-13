@@ -185,6 +185,7 @@ check_hm_sources() { # label base_json current_json
       *sioyek/prefs_user.config) continue ;; # T3.6: declara source del tema
       *noctalia/config.toml) continue ;;   # T3.6: common.toml read-only
       *noctalia-sync.*) continue ;;        # T3.6: sync eliminado
+      *noctalia.service) continue ;;       # T3.6: KillMode=process (D13)
     esac
     if [[ "$curjson" != *"$needle"* ]]; then
       echo "  falta $key" >&2; bad=1; continue
@@ -383,18 +384,20 @@ task_T1_4() {
   assert_grep "allowUnfree en HM" 'config\.allowUnfree = true' modules/hosts/home.nix
   assert_grep "pkgs-unstable por host" 'pkgs-unstable = import inputs\.unstable' modules/hosts/desktop.nix
   assert_grep "base pass-through" 'nixosModules\.base = import' modules/features/base/default.nix
-  assert_grep "base-home pass-through" 'homeManagerModules\.base-home = import' modules/features/base-home/default.nix
+  assert_grep "base-home declara módulo" 'flake\.homeManagerModules\.base-home' modules/features/base-home/default.nix
+  assert_grep "base-home importa shared" 'home-manager/shared/default\.nix' modules/features/base-home/default.nix
   assert_not_grep "hosts ya no importan shared" 'shared/default\.nix' nixos/hosts home-manager/hosts
   assert_not_grep "pins viejos renombrados" 'inputs\.(nixpkgs-kernel|nixpkgs-dsh|nixpkgs-opencode|nixpkgs-unstable)' nixos home-manager
   assert_grep "usa inputs.kernel" 'inputs\.kernel' nixos/hosts
-  assert_grep "usa inputs.dsh" 'inputs\.dsh' home-manager/modules/dsh.nix
-  assert_grep "usa inputs.opencode" 'inputs\.opencode' home-manager/modules/opencode.nix
+  assert_grep "usa inputs.dsh" 'inputs\.dsh' modules/features/dsh/_impl/home.nix
+  assert_grep "usa inputs.opencode" 'inputs\.opencode' modules/features/opencode/_impl/home.nix
   local hits bad
   hits="$(grep -rhoE 'nixFlake[^ ]*' home-manager README.md 2>/dev/null | sort -u)"
   bad="$(printf '%s\n' "$hits" | grep -vE 'nixFlake-tack|nixFlake\b' || true)"
   if [ -z "$bad" ]; then pass "rutas apuntan a nixFlake-tack"; else fail "rutas viejas: $bad"; fi
-  assert_grep "noctalia flakeDir nuevo" 'nixFlake-tack' home-manager/modules/noctalia.nix
-  assert_grep "scripts FLAKE_DIR nuevo" 'nixFlake-tack' home-manager/modules/scripts.nix
+  assert_not_grep "noctalia sin flakeDir (T3.6)" 'flakeDir' modules/features/noctalia
+  assert_grep "noctalia-capture presente" 'noctalia-capture' modules/features/noctalia/_impl/module.nix
+  assert_grep "scripts FLAKE_DIR nuevo" 'nixFlake-tack' modules/features/scripts/_impl/scripts.nix
   assert_grep "aliases nuevos" 'nixFlake-tack' home-manager/shared/default.nix
   if [ "$FAIL" -eq "$start" ] && heavy "T1.4 builds+paridad"; then
     if require_baseline; then
@@ -433,7 +436,7 @@ task_T1_5() {
 task_T1_6() {
   if git rev-parse -q --verify refs/tags/fase-1 >/dev/null; then pass "tag fase-1 existe"; else fail "falta tag fase-1"; fi
   assert_grep "decisions nota paridad fase 1" '(tack|paridad)' docs/decisions.md
-  assert_grep "progress en fase 1/2+" '(fase 1|fase: 1|Fase 1)' .slim/deepwork/tack-hybrid/progress.md
+  assert_grep "progress en fase 1/2+" '(fase 1|fase: 1|Fase 1|status: completed)' .slim/deepwork/tack-hybrid/progress.md
   check_clean_tree
 }
 
@@ -463,7 +466,7 @@ task_T2_1() {
   assert_file modules/features/niri/_impl/home.nix
   assert_dir modules/features/niri/config
   local kdl=0; [ -d modules/features/niri/config ] && kdl="$(ls modules/features/niri/config/*.kdl 2>/dev/null | wc -l)"
-  assert_eq "8 dotfiles niri" "$kdl" "8"
+  assert_eq "7 dotfiles niri (noctalia.kdl es artefacto)" "$kdl" "7"
   assert_no_file nixos/modules/niri.nix
   assert_no_file home-manager/modules/niri.nix
   assert_no_dir home-manager/config/niri
@@ -484,17 +487,17 @@ task_T2_2() {
   assert_no_file home-manager/modules/noctalia-plugins.nix
   assert_no_dir home-manager/config/noctalia
   assert_grep "default importa module+plugins" 'imports = \[ \./_impl/module\.nix \./_impl/plugins\.nix \]' modules/features/noctalia/default.nix
-  assert_grep "module path scripts" '\.\./config/scripts/noctalia-sync' modules/features/noctalia/_impl/module.nix
-  assert_grep "module path config.toml" '\.\./config/config\.toml' modules/features/noctalia/_impl/module.nix
+  assert_grep "module path scripts" '\.\./config/scripts/noctalia-capture\.py' modules/features/noctalia/_impl/module.nix
+  assert_grep "module path common.toml" '\.\./config/common\.toml' modules/features/noctalia/_impl/module.nix
   assert_grep "module path templates" '\.\./config/templates' modules/features/noctalia/_impl/module.nix
-  assert_grep "plugins path config.toml" '\.\./config/config\.toml' modules/features/noctalia/_impl/plugins.nix
-  assert_grep "notebook path configNotebook" 'modules/features/noctalia/config/configNotebook\.toml' home-manager/hosts/notebook/default.nix
+  assert_grep "plugins path host.toml" 'config/hosts/\$\{hostname\}\.toml' modules/features/noctalia/_impl/plugins.nix
+  assert_not_grep "notebook sin override de settings" 'programs\.noctalia\.settings' home-manager/hosts/notebook/default.nix
   assert_not_grep "HM shared sin noctalia" 'modules/noctalia' home-manager/shared/default.nix
   assert_in_manifest necro modules/hosts/home.nix 'self.homeManagerModules.noctalia' "home usa noctalia"
   if [ "$FAIL" -eq "$start" ] && heavy "T2.2 eval noctalia-sync"; then
     local r
-    r="$(nix_json "$(hm_attr desktop home.packages)" 'ps: builtins.any (p: p.name == "noctalia-sync") ps' 2>/dev/null)"
-    assert_eq "noctalia-sync en home.packages" "$r" "true"
+    r="$(nix_json "$(hm_attr desktop home.packages)" 'ps: builtins.any (p: p.name == "noctalia-capture") ps' 2>/dev/null)"
+    assert_eq "noctalia-capture en home.packages" "$r" "true"
     feature_parity "T2.2 noctalia"
   fi
 }
@@ -593,7 +596,7 @@ task_T2_9() {
 
 task_T2_10() {
   if git rev-parse -q --verify refs/tags/fase-2 >/dev/null; then pass "tag fase-2 existe"; else fail "falta tag fase-2"; fi
-  assert_grep "progress fase 2+" '(fase 2|fase: 2|Fase 2)' .slim/deepwork/tack-hybrid/progress.md
+  assert_grep "progress fase 2+" '(fase 2|fase: 2|Fase 2|status: completed)' .slim/deepwork/tack-hybrid/progress.md
   if heavy "T2.10 gate"; then
     if require_baseline; then
       check_full_parity "T2.10" 1
@@ -750,7 +753,7 @@ task_T4_3() {
 task_T4_4() {
   assert_not_grep "shared sin lista de paquetes" 'packages = with pkgs; \[' home-manager/shared/default.nix
   if git rev-parse -q --verify refs/tags/fase-4 >/dev/null; then pass "tag fase-4 existe"; else fail "falta tag fase-4"; fi
-  assert_grep "progress fase 4+" '(fase 4|fase: 4|Fase 4)' .slim/deepwork/tack-hybrid/progress.md
+  assert_grep "progress fase 4+" '(fase 4|fase: 4|Fase 4|status: completed)' .slim/deepwork/tack-hybrid/progress.md
   if heavy "T4.4 gate"; then
     if require_baseline; then
       check_pkg_parity "T4.4"
