@@ -25,6 +25,7 @@
   config,
   lib,
   pkgs,
+  hostname,
   ...
 }:
 
@@ -114,7 +115,7 @@ in
 
     configFile = lib.mkOption {
       type = lib.types.path;
-      default = ../config/common.toml;
+      default = ../config/hosts/${hostname}.toml;
       description = ''
         TOML del flake que manda sobre los plugins: su `[plugins].enabled` es la
         lista de plugins activos. Se lee en evaluación solo para avisar cuando esa
