@@ -15,7 +15,7 @@
 #     hls (Haskell)
 #   - Formatters: clang-format (en clang-tools), rustfmt (Rust),
 #     sqlfluff (SQL, CLI), ormolu (Haskell, usado por HLS),
-#     y los CLI de conform.nvim: nixfmt-rfc-style, stylua, tex-fmt,
+#     y los CLI de conform.nvim: nixfmt, stylua, tex-fmt,
 #     shfmt, gofmt (pkg go), google-java-format, taplo, prettier,
 #     racket (raco fmt) y wrappers propios de pkgs: cl-indentify
 #     (Common Lisp) y prolog-formatter (Prolog stdout, definidos abajo).
@@ -140,7 +140,7 @@ let
     pkgs-unstable.haskell-language-server # Haskell: LSP (hls)
     pkgs-unstable.ormolu                 # Haskell: formatter usado por HLS
     # Formatters CLI para conform.nvim (ver lua/pack/conform.lua):
-    nixfmt-rfc-style                     # Nix (RFC 166)
+    nixfmt                              # Nix (RFC 166; alias nixfmt-rfc-style deprecado)
     stylua                               # Lua
     tex-fmt                              # LaTeX (rápido; latexindent ya viene en texlive)
     shfmt                                # Shell (sh/bash/zsh)

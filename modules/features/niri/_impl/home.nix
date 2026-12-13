@@ -61,7 +61,7 @@ in {
     # antes de checkLinkTargets para que HM no aborte por archivos existentes.
     home.activation.niriLegacyCleanup = config.lib.dag.entryBefore [ "checkLinkTargets" ] ''
       niri_dir="${config.home.homeDirectory}/.config/niri"
-      for f in input outputs layout startup rules binds config; do
+      for f in input outputs layout startup rules binds config zoom; do
         p="$niri_dir/$f.kdl"
         if [ -e "$p" ] && [ ! -L "$p" ]; then
           rm -f "$p"
