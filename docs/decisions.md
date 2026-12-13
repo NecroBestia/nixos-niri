@@ -71,6 +71,12 @@ versiones ajena al objetivo de "mismo comportamiento". Cambiar a canales queda
 para una tarea posterior con aprobación explícita y `nix store diff-closures`
 por pin.
 
+Revisión 2026-12-13: `flake-parts` e `import-tree` eran los dos únicos pins sin
+`?rev=` (seguían ramas y solo el lock los fijaba). Se anclaron a la rev que ya
+tenían en el lock (`63bf28d`, `eb1b52e`), así los 21 pins son exactos y un
+`tack update` masivo no puede mover tooling de build por sorpresa. En la misma
+revisión se congelaron `unstable`, `opencode` y `dsh`.
+
 ## D8 — Kernel 6.18.13 frozen con NVIDIA 570 (T3.4, 2026-12-12)
 
 Verificación de compatibilidad: las series propietarias 570/575/580 son las

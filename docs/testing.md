@@ -83,7 +83,7 @@ En un clon desechable para no mover los pins del repo:
 
 ```bash
 git clone ~/nixFlake-tack /tmp/tack-drill && cd /tmp/tack-drill
-tack look                      # 21 pins, kernel frozen
+tack look                      # 21 pins, kernel/unstable/opencode/dsh frozen
 tack update nixpkgs            # mueve un pin y actualiza el lock
 tack undo                      # revierte al estado anterior
 tack freeze kernel             # vuelve a congelar (idempotente)

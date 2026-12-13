@@ -38,8 +38,8 @@ group = "apps"
   `hardware`, `skills`).
 - `follows = { nixpkgs = "nixpkgs"; }` evita duplicar nixpkgs.
 - `[all_follow]` aplica a todos los pins con ese nombre de input.
-- `frozen = true` (kernel, unstable) impide que un `tack update` masivo lo
-  mueva; `tack update <pin>` nombrado sí puede moverlo.
+- `frozen = true` (kernel, unstable, opencode, dsh) impide que un
+  `tack update` masivo lo mueva; `tack update <pin>` nombrado sí puede moverlo.
 
 ```bash
 tack add miApp github:owner/miApp?rev=<sha>
