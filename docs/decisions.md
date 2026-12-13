@@ -142,3 +142,12 @@ por defecto, systemd mata todo el cgroup al reiniciar la unidad (y HM la
 reinicia en cada switch o cambio de config). Se fija `KillMode=process`: la
 señal va solo al proceso principal y las apps sobreviven. Verificado moviendo un
 proceso canario al cgroup y reiniciando la unidad: sobrevive.
+
+## D14 — Drill de rollback T5.5 no ejecutado (2026-12-13)
+
+El usuario decidió saltar el reinicio en la generación anterior. El camino de
+rollback queda documentado en `docs/testing.md` (`nixos-rebuild switch
+--rollback`, `home-manager generations`/`--switch-generation`, fallback a
+`~/nixFlake`), y las generaciones viejas siguen en GRUB. Coste si el ruling es
+incorrecto: el primer rollback real no está ensayado; el fallback por repo
+viejo y las generaciones existentes cubren el caso.
