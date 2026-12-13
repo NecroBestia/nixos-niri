@@ -822,6 +822,11 @@ task_T5_4() {
   if audio_ok; then pass "audio"; else fail "audio"; fi
   if [ -z "$(git -C "$ROOT" status --porcelain)" ]; then pass "repo limpio"; else fail "repo sucio"; fi
   if noctalia config validate >/dev/null 2>&1; then pass "noctalia config validate"; else fail "noctalia config validate"; fi
+  local f
+  for f in ~/.config/kitty/kitty.conf ~/.config/niri/config.kdl ~/.config/noctalia/config.toml ~/.config/noctalia/host.toml; do
+    if [ -L "$f" ] && readlink "$f" | grep -q '^/nix/store/'; then pass "$f symlink al store"; else fail "$f no es symlink al store"; fi
+  done
+  if command -v noctalia-capture >/dev/null; then pass "noctalia-capture en PATH"; else fail "noctalia-capture no en PATH"; fi
 }
 
 task_T5_5() {
