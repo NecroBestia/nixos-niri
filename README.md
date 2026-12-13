@@ -86,7 +86,8 @@ nix flake check
 ## Documentación
 
 - `docs/inventory.md` — 218 filas de paquetes con attr, host, origen y fase.
-- `docs/decisions.md` — decisiones D1–D11 y rulings de la migración.
+- `docs/decisions.md` — decisiones D1–D14 y rulings de la migración.
+- `docs/adding-features.md` — tack, patrón dendrítico y recetas para añadir pin/app.
 - `docs/noctalia-apps.md` — plantillas, hooks, outputs y modelo de sync.
 - `tests/README.md` — cómo correr la suite, modos `--fast/--full/--runtime` y baseline.
 

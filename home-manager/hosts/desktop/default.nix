@@ -6,7 +6,7 @@
 # Waybar no se usa (Noctalia v5 reemplaza la barra).
 # Los estilos waybar/style.css quedan como referencia.
 #===================================================================
-{ pkgs, pkgs-unstable, ... }: {
+{ pkgs, ... }: {
   imports = [
   ];
 
