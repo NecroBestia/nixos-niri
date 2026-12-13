@@ -35,6 +35,7 @@ group = "system"
 [inputs.unstable]
 url = "github:NixOS/nixpkgs?rev=31ecbaca1bdefa45dffc409f0250bd8039ea0010"
 group = "apps"
+frozen = true
 
 [inputs.opencode]
 url = "github:NixOS/nixpkgs?rev=a0afafe4d69778808bdfa2164fb44fe1e5f0e84e"

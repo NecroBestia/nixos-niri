@@ -38,7 +38,8 @@ group = "apps"
   `hardware`, `skills`).
 - `follows = { nixpkgs = "nixpkgs"; }` evita duplicar nixpkgs.
 - `[all_follow]` aplica a todos los pins con ese nombre de input.
-- `frozen = true` (kernel) impide que `tack update` lo mueva.
+- `frozen = true` (kernel, unstable) impide que un `tack update` masivo lo
+  mueva; `tack update <pin>` nombrado sí puede moverlo.
 
 ```bash
 tack add miApp github:owner/miApp?rev=<sha>
@@ -51,6 +52,25 @@ tack freeze kernel / tack unfreeze kernel
 ```
 
 Commitear siempre `pins.toml` + `pins.lock.json` juntos.
+
+### Actualización manual (freeze)
+
+Todos los pins de este repo llevan `?rev=<sha>`: `tack update` sobre ellos
+reporta `unchanged` y **ninguna app cambia de versión** hasta que se edite la
+rev en `.tack/pins.toml`. `frozen = true` es una segunda capa: protege del
+`tack update` masivo si un pin pasa a seguir una rama o canal.
+
+Flujo para actualizar a mano:
+
+1. Elegir la rev nueva (commit de nixpkgs o del flake).
+2. Editar `url` en `.tack/pins.toml`.
+3. `tack update <pin>` (nombrarlo funciona incluso con freeze).
+4. `git add -A`, build y tests; commit de `pins.toml` + `pins.lock.json`.
+
+`unstable` es un único snapshot compartido por ~20 apps (firefox, obsidian,
+vscodium, kdenlive, nvim…). Congelarlo mantiene todas en la misma foto; para
+mover una sola app hay que crear un pin propio (como `opencode` y `dsh`), a
+costo de otra copia de nixpkgs en el store y más evaluación.
 
 ## Patrón dendrítico
 
