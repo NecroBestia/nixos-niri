@@ -46,7 +46,7 @@ Requiere aplicar la generación real; no lo corre la suite sin `--runtime`.
 3. Tras el login: `hm-switch` (Home Manager) y verificar:
    - niri arranca; `~/.config/niri/noctalia.kdl` existe (lo genera Noctalia).
    - barra/launcher/ajustes de Noctalia; `noctalia config validate`.
-   - audio (`pactl info`), bluetooth, red, montajes.
+   - audio (`wpctl status`; `pactl` si existe), bluetooth, red, montajes.
    - `nvidia-smi` (desktop) y `uname -r` = 6.18.13.
    - steam, kitty, nvim, firefox, zathura/sioyek (tema cargado).
    - `opencode` TUI: 14 skills y 10 plugins; `dsh` arranca.

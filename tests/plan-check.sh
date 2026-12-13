@@ -791,6 +791,12 @@ task_T5_2() {
   fi
 }
 
+audio_ok() {
+  { command -v pactl >/dev/null && pactl info >/dev/null 2>&1; } \
+    || { command -v wpctl >/dev/null && wpctl status >/dev/null 2>&1; } \
+    || { command -v pw-cli >/dev/null && pw-cli info 0 >/dev/null 2>&1; }
+}
+
 task_T5_3() {
   runtime_mode "T5.3 smoke desktop" || return
   [ "$(hostname)" = "desktop" ] || { skip "no estamos en desktop"; return; }
@@ -799,7 +805,7 @@ task_T5_3() {
   local k; k="$(uname -r)"
   case "$k" in *6.18.13*) pass "kernel 6.18.13 ($k)" ;; *) fail "kernel inesperado: $k" ;; esac
   if command -v nvidia-smi >/dev/null && nvidia-smi >/dev/null 2>&1; then pass "nvidia-smi"; else fail "nvidia-smi"; fi
-  if command -v pactl >/dev/null && pactl info >/dev/null 2>&1; then pass "pactl info"; else fail "pactl info"; fi
+  if audio_ok; then pass "audio (pactl/wpctl/pw-cli)"; else fail "audio (pactl/wpctl/pw-cli)"; fi
   if [ -z "$(git status --porcelain)" ]; then pass "repo limpio tras uso"; else fail "repo sucio tras uso"; fi
   local f
   for f in ~/.config/kitty/kitty.conf ~/.config/niri/config.kdl ~/.config/noctalia/config.toml; do
@@ -813,7 +819,7 @@ task_T5_4() {
   if [ "$(hostname)" != "notebook" ]; then skip "no estamos en notebook"; return; fi
   local k; k="$(uname -r)"
   case "$k" in *6.18.13*) pass "kernel 6.18.13 ($k)" ;; *) fail "kernel inesperado: $k" ;; esac
-  if command -v pactl >/dev/null && pactl info >/dev/null 2>&1; then pass "audio"; else fail "audio"; fi
+  if audio_ok; then pass "audio"; else fail "audio"; fi
   if [ -z "$(git -C "$ROOT" status --porcelain)" ]; then pass "repo limpio"; else fail "repo sucio"; fi
   if noctalia config validate >/dev/null 2>&1; then pass "noctalia config validate"; else fail "noctalia config validate"; fi
 }
