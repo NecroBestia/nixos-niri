@@ -110,5 +110,5 @@ una generación nueva falla. El tag `pre-tack` de este repo marca el baseline.
   `KillMode=process` para que un restart de la unidad no las cierre (D13).
 - El drill de rollback (T5.5) no se ejecutó (decisión D14); el procedimiento
   está en docs/testing.md.
-- El smoke runtime (T5.3/T5.4) y el drill de rollback (T5.5) requieren aplicar
-  la generación en el hardware real; no los cubre la suite por defecto.
+- El smoke runtime (T5.3/T5.4) requiere aplicar la generación en el hardware
+  real; no lo cubre la suite por defecto.
