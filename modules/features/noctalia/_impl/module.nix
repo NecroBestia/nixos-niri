@@ -92,13 +92,19 @@ in
     # Host overlay read-only; config.toml (common) queda como include base.
     home.file.".config/noctalia/host.toml".source = ../config/hosts/${hostname}.toml;
 
-    # Transitorio: el modelo A dejaba config.toml como archivo regular
-    # escribible. HM necesita la ruta libre para linkear el store.
-    home.activation.noctaliaLegacyCleanup = config.lib.dag.entryBefore [ "linkGeneration" ] ''
-      noctalia_cfg="${config.xdg.configHome}/noctalia/config.toml"
-      if [ -f "$noctalia_cfg" ] && [ ! -L "$noctalia_cfg" ]; then
-        rm -f "$noctalia_cfg"
-      fi
+    # Transitorio (migración modelo A → B): config.toml y gtk.css quedaron como
+    # archivos regulares (copias escribibles / artefactos del hook). HM necesita
+    # las rutas libres para linkear el store; los datos de la GUI viven en
+    # settings.toml y no se tocan. Debe correr antes de checkLinkTargets.
+    home.activation.noctaliaLegacyCleanup = config.lib.dag.entryBefore [ "checkLinkTargets" ] ''
+      for f in \
+        "${config.xdg.configHome}/noctalia/config.toml" \
+        "${config.xdg.configHome}/gtk-3.0/gtk.css" \
+        "${config.xdg.configHome}/gtk-4.0/gtk.css"; do
+        if [ -e "$f" ] && [ ! -L "$f" ]; then
+          rm -f "$f"
+        fi
+      done
     '';
   };
 }

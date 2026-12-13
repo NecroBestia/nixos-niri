@@ -56,15 +56,26 @@ in {
       ".config/niri/startup.kdl" = { source = ../config/startup.kdl; };
     };
 
+    # Migración modelo A → B: los 8 .kdl eran copias escribibles; los 7 de HM
+    # vuelven a ser symlinks al store y noctalia.kdl pasa a artefacto. Corre
+    # antes de checkLinkTargets para que HM no aborte por archivos existentes.
+    home.activation.niriLegacyCleanup = config.lib.dag.entryBefore [ "checkLinkTargets" ] ''
+      niri_dir="${config.home.homeDirectory}/.config/niri"
+      for f in input outputs layout startup rules binds config; do
+        p="$niri_dir/$f.kdl"
+        if [ -e "$p" ] && [ ! -L "$p" ]; then
+          rm -f "$p"
+        fi
+      done
+      if [ -L "$niri_dir/noctalia.kdl" ]; then
+        rm -f "$niri_dir/noctalia.kdl"
+      fi
+    '';
+
     # Bootstrap (no config): niri exige que el include exista al arrancar,
-    # antes de que Noctalia genere el tema. Se crea vacío solo si falta y se
-    # elimina el symlink legado del modelo A (Noctalia no puede escribir
-    # a través de un symlink al store).
+    # antes de que Noctalia genere el tema. Se crea vacío solo si falta.
     home.activation.ensureNoctaliaArtifact = config.lib.dag.entryAfter [ "linkGeneration" ] ''
       kdl="${config.home.homeDirectory}/.config/niri/noctalia.kdl"
-      if [ -L "$kdl" ]; then
-        rm -f "$kdl"
-      fi
       if [ ! -e "$kdl" ]; then
         : > "$kdl"
       fi
