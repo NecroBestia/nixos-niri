@@ -52,9 +52,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "ec9b0bc741fc3ca22e325c37f021940caa727597",
-    "narHash": "sha256-0Wfqm2tC1OXqTTbipx1dhitH2SUR6miqXwH1v5RO3cw=",
-    "lastModified": 1797531005,
+    "rev": "1a41b4e81bb87db1fcc55fa0ba8c532de7c03612",
+    "narHash": "sha256-+8VK5mfrKDgm6ACP5zUIpR3xLyH2nKNQoavNouSh/HA=",
+    "lastModified": 1797531234,
     "public": true
   },
   "flake-parts": {
@@ -150,9 +150,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "ec9b0bc741fc3ca22e325c37f021940caa727597",
-    "narHash": "sha256-0Wfqm2tC1OXqTTbipx1dhitH2SUR6miqXwH1v5RO3cw=",
-    "lastModified": 1797531005,
+    "rev": "1a41b4e81bb87db1fcc55fa0ba8c532de7c03612",
+    "narHash": "sha256-+8VK5mfrKDgm6ACP5zUIpR3xLyH2nKNQoavNouSh/HA=",
+    "lastModified": 1797531234,
     "public": true
   },
   "opencode-6-2026": {
@@ -233,9 +233,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "ec9b0bc741fc3ca22e325c37f021940caa727597",
-    "narHash": "sha256-0Wfqm2tC1OXqTTbipx1dhitH2SUR6miqXwH1v5RO3cw=",
-    "lastModified": 1797531005,
+    "rev": "1a41b4e81bb87db1fcc55fa0ba8c532de7c03612",
+    "narHash": "sha256-+8VK5mfrKDgm6ACP5zUIpR3xLyH2nKNQoavNouSh/HA=",
+    "lastModified": 1797531234,
     "public": true
   },
   "vercel-skills": {
