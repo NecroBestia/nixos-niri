@@ -2,7 +2,7 @@
   "$declared": {
     "anthropic-skills": "github:anthropics/skills",
     "composio-skills": "github:composio-community/opencode-skills",
-    "dsh": "github:NixOS/nixpkgs",
+    "dsh": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "flake-parts": "github:hercules-ci/flake-parts?rev=63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "home-manager": "github:nix-community/home-manager?rev=24f2190587513b9c2f73db112a17844ae912d965",
     "import-tree": "github:denful/import-tree?rev=eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
@@ -12,14 +12,14 @@
     "nixpkgs-noctalia": "github:NixOS/nixpkgs?rev=3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
     "noctalia": "github:noctalia-dev/noctalia?rev=8682987d4727463429625073a62c0e96ad10b61e",
     "oh-my-opencode": "github:code-yeongyu/oh-my-opencode",
-    "opencode": "github:NixOS/nixpkgs",
+    "opencode": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "opencode-6-2026": "github:mohamednaeem92-max/OPENCODE-6-2026",
     "opencode-kit": "github:skeletorflet/opencode-kit",
     "stop-slop": "github:hardikpandya/stop-slop",
     "tack": "github:manic-systems/tack",
     "tutiendaweb-public": "github:MaxiAramayo/TuTiendaWeb-public",
     "typeui": "github:bergside/typeui",
-    "unstable": "github:NixOS/nixpkgs",
+    "unstable": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "vercel-skills": "github:vercel-labs/agent-skills"
   },
   "anthropic-skills": {
@@ -52,9 +52,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "1a41b4e81bb87db1fcc55fa0ba8c532de7c03612",
-    "narHash": "sha256-+8VK5mfrKDgm6ACP5zUIpR3xLyH2nKNQoavNouSh/HA=",
-    "lastModified": 1797531234,
+    "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+    "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+    "lastModified": 1797493581,
     "public": true
   },
   "flake-parts": {
@@ -150,9 +150,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "1a41b4e81bb87db1fcc55fa0ba8c532de7c03612",
-    "narHash": "sha256-+8VK5mfrKDgm6ACP5zUIpR3xLyH2nKNQoavNouSh/HA=",
-    "lastModified": 1797531234,
+    "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+    "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+    "lastModified": 1797493581,
     "public": true
   },
   "opencode-6-2026": {
@@ -233,9 +233,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "1a41b4e81bb87db1fcc55fa0ba8c532de7c03612",
-    "narHash": "sha256-+8VK5mfrKDgm6ACP5zUIpR3xLyH2nKNQoavNouSh/HA=",
-    "lastModified": 1797531234,
+    "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+    "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+    "lastModified": 1797493581,
     "public": true
   },
   "vercel-skills": {

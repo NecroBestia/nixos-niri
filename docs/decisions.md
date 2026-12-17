@@ -177,4 +177,23 @@ updates y `tack look -v` muestra el drift.
 `unstable`, `opencode` y `dsh` apuntan los tres a `github:NixOS/nixpkgs`, así
 que siguen master y resuelven a la misma rev (ec9b0bc al momento de este
 cambio); `tack` sigue `github:manic-systems/tack` (c1b7548). Los 6 pins de
-`system` conservan `?rev=` exacta. Revisa D7 para apps/skills.
+`system` conservan `?rev=` exacta. Revisa D7 para apps/skills. Ver D16: los
+tres pins de nixpkgs pasan a la rama `nixpkgs-unstable` para evitar builds.
+
+## D16 — Pins de nixpkgs a `nixpkgs-unstable` para evitar builds (2026-12-17)
+
+`unstable`, `opencode` y `dsh` apuntaban a `github:NixOS/nixpkgs` (master). Un
+`tack update` los movió a un commit master sin caché binaria y `hm-switch`
+quería compilar 43 derivaciones: cadena .NET/ASP.NET SDK de osu-lazer,
+llama-cpp/whisper/ffmpeg-full de kdenlive, firefox/librewolf con onnxruntime.
+Se cambian los tres a `github:NixOS/nixpkgs/nixpkgs-unstable`, rama que Hydra
+construye y sube a cache.nixos.org.
+
+Verificación con `nix build --dry-run` en `1e69be9`: HM desktop baja a 10
+derivaciones livianas (wrappers de firefox/kdenlive/osu + generation) y 29
+paths desde caché (542.9 MiB); notebook 11 derivaciones. En el
+`nixosConfiguration` las 169 derivaciones restantes son casi todas
+`tack-2.0.0` y crates Rust por el pin `tack` siguiendo master (`c1b7548`), más
+unidades de sistema; niri y opensnitch sí salen de caché. Si se quiere evitar
+también ese build de tack en `sys-switch`, fijar `tack` a una rev ya construida
+(`?rev=9402a3b...`).

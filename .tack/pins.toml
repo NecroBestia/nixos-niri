@@ -33,17 +33,17 @@ url = "github:denful/import-tree?rev=eb1b52eaecc57f7c136d07ae8a93e724dfecac46"
 group = "system"
 
 [inputs.unstable]
-url = "github:NixOS/nixpkgs"
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
 group = "apps"
 frozen = false
 
 [inputs.opencode]
-url = "github:NixOS/nixpkgs"
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
 group = "apps"
 frozen = false
 
 [inputs.dsh]
-url = "github:NixOS/nixpkgs"
+url = "github:NixOS/nixpkgs/nixpkgs-unstable"
 group = "apps"
 frozen = false
 

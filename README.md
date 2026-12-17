@@ -118,7 +118,8 @@ la ruta explícita:
   `apps` y los 10 de `skills` usan URL de rama sin freeze: `tack update apps`
   / `tack update skills` (o `<pin>` nombrado) los mueven a la última rev de su
   repo (D15). `unstable`, `opencode` y `dsh` apuntan los tres a
-  `github:NixOS/nixpkgs`, así que siguen master y resuelven a la misma rev.
+  `github:NixOS/nixpkgs/nixpkgs-unstable` (rama de canal construida por Hydra,
+  cacheada) y resuelven a la misma rev (D16).
 - `tack freeze` escribe `frozen = "<rev>"`; el repo no usa `frozen = true`.
 - `tack update` de pins en rama consulta la API de GitHub; sin token el límite
   anónimo (60/h) devuelve 403. El alias `tack` del shell inyecta

@@ -355,7 +355,7 @@ task_T1_3() {
   assert_not_grep "dsh sin rev fija" '2786a2a72088ecf32aea5b3ec52099e6a7cff78f' .tack/pins.toml
   assert_not_grep "opencode sin rev fija" 'a0afafe4d69778808bdfa2164fb44fe1e5f0e84e' .tack/pins.toml
   assert_not_grep "tack sin rev fija" '9402a3b42d9638ab71c08a074e4755730ecb7a61' .tack/pins.toml
-  assert_grep "apps siguen repo nixpkgs" '^url = "github:NixOS/nixpkgs"$' .tack/pins.toml
+  assert_grep "apps siguen nixpkgs-unstable" '^url = "github:NixOS/nixpkgs/nixpkgs-unstable"$' .tack/pins.toml
   assert_grep "tack sigue repo" '^url = "github:manic-systems/tack"$' .tack/pins.toml
   assert_grep "dsh en lock" '"dsh": \{' .tack/pins.lock.json
   assert_grep "opencode en lock" '"opencode": \{' .tack/pins.lock.json

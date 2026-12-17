@@ -76,11 +76,15 @@ límite anónimo es 60/h y al agotarse devuelve `auth: ...`. El alias `tack` del
 shell inyecta `GH_TOKEN=$(gh auth token)`; fuera del shell usar
 `GH_TOKEN=$(gh auth token) tack update` (o exportar `GH_TOKEN`/`GITHUB_TOKEN`).
 
-`unstable`, `opencode` y `dsh` apuntan los tres a `github:NixOS/nixpkgs`: al
-seguir la rama, resuelven a la misma rev master y se mueven juntos con
-`tack update apps`. `opencode`/`dsh` no son repos propios, son snapshots de
-nixpkgs para tener versiones más nuevas de esos paquetes; las ~20 apps de
-`unstable` comparten ese snapshot. `tack` sigue `github:manic-systems/tack`.
+`unstable`, `opencode` y `dsh` apuntan los tres a
+`github:NixOS/nixpkgs/nixpkgs-unstable` (rama de canal que Hydra construye y
+sube a caché): al seguir la rama, resuelven a la misma rev y se mueven juntos
+con `tack update apps`. No usar `github:NixOS/nixpkgs` a secas (master): sus
+commits no tienen caché binaria garantizada y `hm-switch` compila desde fuente
+(dotnet/ASP.NET, llama-cpp, firefox, onnxruntime…). `opencode`/`dsh` no son
+repos propios, son snapshots de nixpkgs para tener versiones más nuevas de esos
+paquetes; las ~20 apps de `unstable` comparten ese snapshot. `tack` sigue
+`github:manic-systems/tack`.
 
 ## Patrón dendrítico
 
