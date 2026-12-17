@@ -75,7 +75,8 @@ Revisión 2026-12-13: `flake-parts` e `import-tree` eran los dos únicos pins si
 `?rev=` (seguían ramas y solo el lock los fijaba). Se anclaron a la rev que ya
 tenían en el lock (`63bf28d`, `eb1b52e`), así los 21 pins son exactos y un
 `tack update` masivo no puede mover tooling de build por sorpresa. En la misma
-revisión se congelaron `unstable`, `opencode` y `dsh`.
+revisión se congelaron `unstable`, `opencode` y `dsh` (revertido en D15). Ver
+D15 (2026-12-17): apps y skills pasan a rama sin freeze.
 
 ## D8 — Kernel 6.18.13 frozen con NVIDIA 570 (T3.4, 2026-12-12)
 
@@ -86,6 +87,10 @@ requiere 580.126.18 o superior. El pin `kernel` (6.18.13) con NVIDIA
 970 (Maxwell) y no hay fix de USB del notebook que justifique el riesgo sin
 prueba en hardware. Cualquier actualización futura debe mover kernel y driver
 juntos y validarse con `nvidia-smi` en el desktop.
+
+Nota (D15, 2026-12-17): el flag `frozen` se quitó de todos los pins, incluido
+`kernel`, pero el pin conserva su `?rev=` exacta en 6.18.13 y `tack update`
+sigue reportándolo `unchanged`; no se mueve sin editar la rev.
 
 ## D9 — Limpieza de configs muertas (T3.4, 2026-12-12)
 
@@ -157,3 +162,19 @@ rollback queda documentado en `docs/testing.md` (`nixos-rebuild switch
 `~/nixFlake`), y las generaciones viejas siguen en GRUB. Coste si el ruling es
 incorrecto: el primer rollback real no está ensayado; el fallback por repo
 viejo y las generaciones existentes cubren el caso.
+
+## D15 — Apps y skills siguen su rama, sin freeze (2026-12-17)
+
+A pedido del usuario, los pins de `apps` (`unstable`, `opencode`, `dsh`,
+`tack`) y los 10 de `skills` dejan de llevar `?rev=` en `.tack/pins.toml` y
+usan la URL de rama por defecto de su repo. Se quitaron todos los `frozen = true`
+(incluido `kernel`, que queda con `frozen = false` pero sigue protegido por su
+`?rev=` 6.18.13, ver D8). `tack update apps`, `tack update skills` o
+`tack update <pin>` resuelven la última rev y la escriben en
+`pins.lock.json` con `narHash`; el lock mantiene el build reproducible entre
+updates y `tack look -v` muestra el drift.
+
+`unstable`, `opencode` y `dsh` apuntan los tres a `github:NixOS/nixpkgs`, así
+que siguen master y resuelven a la misma rev (ec9b0bc al momento de este
+cambio); `tack` sigue `github:manic-systems/tack` (c1b7548). Los 6 pins de
+`system` conservan `?rev=` exacta. Revisa D7 para apps/skills.

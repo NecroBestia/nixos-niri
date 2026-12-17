@@ -83,10 +83,10 @@ En un clon desechable para no mover los pins del repo:
 
 ```bash
 git clone ~/nixFlake-tack /tmp/tack-drill && cd /tmp/tack-drill
-tack look                      # 21 pins, kernel/unstable/opencode/dsh frozen
-tack update nixpkgs            # mueve un pin y actualiza el lock
+tack look                      # 21 pins: 7 con rev (system+kernel), 14 en rama (apps+skills)
+tack update apps               # mueve el grupo apps a la última rev de su rama
 tack undo                      # revierte al estado anterior
-tack freeze kernel             # vuelve a congelar (idempotente)
+tack freeze <pin>              # opcional: congela un pin (escribe frozen="<rev>")
 tack look -v                   # confirma revs y follows
 git diff -- .tack              # solo debe quedar lo que decidas commitear
 ```
@@ -98,7 +98,7 @@ Notas medidas en el drill (2026-12-12):
 
 - `tack update nixpkgs` sobre una URL con `?rev=` exacta reporta `unchanged`:
   mover revs requiere cambiar la URL a un canal/rama (decisión D7) o editar el
-  pin; no hay deriva automática.
+  pin; no hay deriva automática. Los grupos `apps` y `skills` (rama, sin freeze,
+  D15) se mueven con `tack update apps`/`tack update skills` o nombrando el pin.
 - `tack freeze kernel` reescribe el pin como `frozen = "<rev>"` (no `true`).
-  El repo usa `frozen = true`; no ejecutar `tack freeze` sobre el repo si se
-  quiere conservar esa forma (la suite T1.3 la espera).
+  El repo no usa `frozen = true`; no ejecutar `tack freeze` sobre el repo.

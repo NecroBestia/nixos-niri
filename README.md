@@ -16,7 +16,7 @@ nixFlake-tack/
 ├── flake.nix                  # wiring: tack + flake-parts + import-tree
 ├── flake.lock                 # vacío a propósito: los inputs viven en .tack/
 ├── .tack/
-│   ├── pins.toml              # 21 pins con rev exacta (grupos system/apps/hardware/skills)
+│   ├── pins.toml              # 21 pins: system/hardware con rev exacta; apps/skills en rama
 │   ├── pins.lock.json         # narHash resueltos
 │   └── default.nix            # (import ./.tack) { } → inputs
 ├── modules/
@@ -49,11 +49,13 @@ sys-switch    # sudo nixos-rebuild switch --flake ~/nixFlake-tack#$HOSTNAME
 
 # Pins (tack 2.0, instalado por la feature tack)
 tack look                  # estado de los 21 pins
-tack update system         # mueve el grupo system (o apps|hardware|skills)
-tack update nixpkgs        # mueve un pin individual
+tack update system         # mueve el grupo system (rev exacta: normalmente unchanged)
+tack update apps           # mueve apps (rama) a la última rev de su repo
+tack update skills         # mueve skills (rama) a la última rev de su repo
+tack update nixos-skill    # mueve un pin individual
 tack undo                  # revierte el último update con historial
 tack dedup                 # deduplica follows
-tack freeze kernel         # vuelve a congelar el kernel
+tack freeze <pin>          # opcional: congela un pin en su rev lockeada
 
 # Verificación
 nix flake check
@@ -62,9 +64,9 @@ nix flake check
 ./tests/plan-check.sh                 # suite completa (builds + paridad)
 ```
 
-- **Kernel frozen:** `inputs.kernel` está en 6.18.13 con `frozen = true`; NVIDIA
-  570 (Maxwell) solo soporta hasta la línea 6.18. No mover kernel y driver por
-  separado; validar con `nvidia-smi` en desktop.
+- **Kernel fijado por rev:** `inputs.kernel` está en 6.18.13 con `?rev=` exacta
+  (D8); NVIDIA 570 (Maxwell) solo soporta hasta la línea 6.18. No mover kernel
+  y driver por separado; validar con `nvidia-smi` en desktop.
 - **Nunca `nix flake update`:** los inputs se gestionan con tack. `flake.lock`
   queda vacío porque tack inyecta los pins en evaluación.
 - **Staging:** `git add -A` antes de cualquier `nix build`/`eval` (los flakes
@@ -111,9 +113,13 @@ la ruta explícita:
 - `settings.toml` de Noctalia puede conservar claves/plantillas viejas y ganar
   sobre la config curada; `noctalia-capture` las muestra. Limpiarlas tras el
   primer switch (T5.3).
-- `tack update` sobre pins con `?rev=` exacta reporta `unchanged`; mover revs
-  exige cambiar la URL a canal/rama (D7) o editar el pin.
-- `tack freeze` escribe `frozen = "<rev>"`; el repo usa `frozen = true`.
+- Los 7 pins de `system` y `kernel` usan `?rev=` exacta: `tack update` sobre
+  ellos reporta `unchanged`; mover revs exige editar el pin (D7). Los 4 de
+  `apps` y los 10 de `skills` usan URL de rama sin freeze: `tack update apps`
+  / `tack update skills` (o `<pin>` nombrado) los mueven a la última rev de su
+  repo (D15). `unstable`, `opencode` y `dsh` apuntan los tres a
+  `github:NixOS/nixpkgs`, así que siguen master y resuelven a la misma rev.
+- `tack freeze` escribe `frozen = "<rev>"`; el repo no usa `frozen = true`.
 - Los user templates de Noctalia no expanden `$XDG_CONFIG_HOME`: el output de
   nvim usa path absoluto `/home/necro/...` (igual en ambos hosts).
 - Las apps lanzadas desde Noctalia viven en su cgroup; el módulo fija

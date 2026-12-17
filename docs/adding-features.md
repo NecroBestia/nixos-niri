@@ -33,13 +33,16 @@ group = "apps"
 
 - `rev` exacta = reproducible. `tack update miApp` sobre `?rev=` reporta
   `unchanged`: para moverlo hay que cambiar la URL a un canal/rama o editar la
-  rev.
+  rev. En este repo la usan `system` y `kernel` (7 pins).
 - `group` permite `tack update apps` (grupos del repo: `system`, `apps`,
   `hardware`, `skills`).
 - `follows = { nixpkgs = "nixpkgs"; }` evita duplicar nixpkgs.
 - `[all_follow]` aplica a todos los pins con ese nombre de input.
-- `frozen = true` (kernel, unstable, opencode, dsh) impide que un
-  `tack update` masivo lo mueva; `tack update <pin>` nombrado sí puede moverlo.
+- Sin `?rev=` el pin sigue la rama por defecto de su URL; `tack update <pin>` o
+  `tack update <grupo>` resuelve la última rev y la escribe en el lock. Los 4
+  pins de `apps` y los 10 de `skills` funcionan así, sin `frozen`.
+- `frozen = true` impediría que un `tack update` masivo mueva el pin; este repo
+  no congela ninguno (`frozen = false` explícito o ausente).
 
 ```bash
 tack add miApp github:owner/miApp?rev=<sha>
@@ -48,29 +51,31 @@ tack look -v
 tack tree miApp
 tack undo
 tack dedup
-tack freeze kernel / tack unfreeze kernel
+tack freeze <pin> / tack unfreeze <pin>
 ```
 
 Commitear siempre `pins.toml` + `pins.lock.json` juntos.
 
-### Actualización manual (freeze)
+### Actualización de pins (ramas y revs)
 
-Todos los pins de este repo llevan `?rev=<sha>`: `tack update` sobre ellos
-reporta `unchanged` y **ninguna app cambia de versión** hasta que se edite la
-rev en `.tack/pins.toml`. `frozen = true` es una segunda capa: protege del
-`tack update` masivo si un pin pasa a seguir una rama o canal.
+- **Ramas (apps y skills, 14 pins):** la URL no lleva `?rev=`
+  (`github:owner/repo`). `tack update apps`, `tack update skills` o
+  `tack update <pin>` consultan la rama, resuelven la última rev y la escriben
+  en `pins.lock.json` junto con `narHash`/`lastModified`. `tack look -v` muestra
+  el drift sin escribir. No hay freeze: los pins no están congelados.
+- **Rev exacta (system y kernel, 7 pins):** `tack update` reporta `unchanged`.
+  Para moverlos se edita la rev en `.tack/pins.toml` y se corre
+  `tack update <pin>`.
 
-Flujo para actualizar a mano:
+El lock siempre guarda la rev exacta + `narHash`: Nix construye reproducible
+aunque la URL apunte a una rama. Commit de `pins.toml` + `pins.lock.json` con
+cada cambio.
 
-1. Elegir la rev nueva (commit de nixpkgs o del flake).
-2. Editar `url` en `.tack/pins.toml`.
-3. `tack update <pin>` (nombrarlo funciona incluso con freeze).
-4. `git add -A`, build y tests; commit de `pins.toml` + `pins.lock.json`.
-
-`unstable` es un único snapshot compartido por ~20 apps (firefox, obsidian,
-vscodium, kdenlive, nvim…). Congelarlo mantiene todas en la misma foto; para
-mover una sola app hay que crear un pin propio (como `opencode` y `dsh`), a
-costo de otra copia de nixpkgs en el store y más evaluación.
+`unstable`, `opencode` y `dsh` apuntan los tres a `github:NixOS/nixpkgs`: al
+seguir la rama, resuelven a la misma rev master y se mueven juntos con
+`tack update apps`. `opencode`/`dsh` no son repos propios, son snapshots de
+nixpkgs para tener versiones más nuevas de esos paquetes; las ~20 apps de
+`unstable` comparten ese snapshot. `tack` sigue `github:manic-systems/tack`.
 
 ## Patrón dendrítico
 
