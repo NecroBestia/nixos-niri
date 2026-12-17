@@ -71,6 +71,11 @@ El lock siempre guarda la rev exacta + `narHash`: Nix construye reproducible
 aunque la URL apunte a una rama. Commit de `pins.toml` + `pins.lock.json` con
 cada cambio.
 
+`tack update` sobre pins en rama consulta la API de GitHub (`commits/HEAD`); el
+límite anónimo es 60/h y al agotarse devuelve `auth: ...`. El alias `tack` del
+shell inyecta `GH_TOKEN=$(gh auth token)`; fuera del shell usar
+`GH_TOKEN=$(gh auth token) tack update` (o exportar `GH_TOKEN`/`GITHUB_TOKEN`).
+
 `unstable`, `opencode` y `dsh` apuntan los tres a `github:NixOS/nixpkgs`: al
 seguir la rama, resuelven a la misma rev master y se mueven juntos con
 `tack update apps`. `opencode`/`dsh` no son repos propios, son snapshots de

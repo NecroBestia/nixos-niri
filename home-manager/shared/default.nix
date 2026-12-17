@@ -36,6 +36,9 @@ in {
       hm-switch = "home-manager switch --flake ~/nixFlake-tack#\"necro@$HOSTNAME\"";
       sys-switch = "sudo nixos-rebuild switch --flake ~/nixFlake-tack#$HOSTNAME";
       nvidia-settings = "nvidia-settings --config='${config.xdg.configHome}/nvidia/settings'";
+      # tack resuelve el HEAD de las ramas vía API de GitHub; sin token, el
+      # límite anónimo (60/h) devuelve 403. gh ya está autenticado en la keyring.
+      tack = ''GH_TOKEN=$(gh auth token 2>/dev/null || true) tack'';
     };
 
     #-----------------------------------------------------------------

@@ -120,6 +120,10 @@ la ruta explícita:
   repo (D15). `unstable`, `opencode` y `dsh` apuntan los tres a
   `github:NixOS/nixpkgs`, así que siguen master y resuelven a la misma rev.
 - `tack freeze` escribe `frozen = "<rev>"`; el repo no usa `frozen = true`.
+- `tack update` de pins en rama consulta la API de GitHub; sin token el límite
+  anónimo (60/h) devuelve 403. El alias `tack` del shell inyecta
+  `GH_TOKEN=$(gh auth token)`; fuera del shell:
+  `GH_TOKEN=$(gh auth token) tack update`.
 - Los user templates de Noctalia no expanden `$XDG_CONFIG_HOME`: el output de
   nvim usa path absoluto `/home/necro/...` (igual en ambos hosts).
 - Las apps lanzadas desde Noctalia viven en su cgroup; el módulo fija
