@@ -16,7 +16,7 @@ nixFlake-tack/
 ├── flake.nix                  # wiring: tack + flake-parts + import-tree
 ├── flake.lock                 # vacío a propósito: los inputs viven en .tack/
 ├── .tack/
-│   ├── pins.toml              # 21 pins: system/hardware con rev exacta; apps/skills en rama
+│   ├── pins.toml              # 21 pins: 6 con rev exacta (5 system+kernel); 15 en rama (noctalia/apps/skills)
 │   ├── pins.lock.json         # narHash resueltos
 │   └── default.nix            # (import ./.tack) { } → inputs
 ├── modules/
@@ -49,7 +49,8 @@ sys-switch    # sudo nixos-rebuild switch --flake ~/nixFlake-tack#$HOSTNAME
 
 # Pins (tack 2.0, instalado por la feature tack)
 tack look                  # estado de los 21 pins
-tack update system         # mueve el grupo system (rev exacta: normalmente unchanged)
+tack update system         # mueve system (noctalia en rama; el resto rev exacta: unchanged)
+tack update noctalia       # mueve solo Noctalia a la última main
 tack update apps           # mueve apps (rama) a la última rev de su repo
 tack update skills         # mueve skills (rama) a la última rev de su repo
 tack update nixos-skill    # mueve un pin individual
@@ -113,13 +114,16 @@ la ruta explícita:
 - `settings.toml` de Noctalia puede conservar claves/plantillas viejas y ganar
   sobre la config curada; `noctalia-capture` las muestra. Limpiarlas tras el
   primer switch (T5.3).
-- Los 7 pins de `system` y `kernel` usan `?rev=` exacta: `tack update` sobre
-  ellos reporta `unchanged`; mover revs exige editar el pin (D7). Los 4 de
-  `apps` y los 10 de `skills` usan URL de rama sin freeze: `tack update apps`
-  / `tack update skills` (o `<pin>` nombrado) los mueven a la última rev de su
-  repo (D15). `unstable`, `opencode` y `dsh` apuntan los tres a
+- Los 6 pins con `?rev=` exacta (`nixpkgs`, `nixpkgs-noctalia`, `home-manager`,
+  `flake-parts`, `import-tree` y `kernel`) reportan `unchanged`; mover revs
+  exige editar el pin (D7). Los 15 en rama (`noctalia`, los 4 de `apps` y los
+  10 de `skills`) siguen la rama por defecto de su repo sin freeze: `tack
+  update system|apps|skills` (o `<pin>` nombrado) los mueven a la última rev
+  (D15, D17). `unstable`, `opencode` y `dsh` apuntan los tres a
   `github:NixOS/nixpkgs/nixpkgs-unstable` (rama de canal construida por Hydra,
-  cacheada) y resuelven a la misma rev (D16).
+  cacheada) y resuelven a la misma rev (D16). `noctalia` sigue
+  `github:noctalia-dev/noctalia` y su `nixpkgs` sigue `nixpkgs-noctalia` (rev
+  exacta).
 - `tack freeze` escribe `frozen = "<rev>"`; el repo no usa `frozen = true`.
 - `tack update` de pins en rama consulta la API de GitHub; sin token el límite
   anónimo (60/h) devuelve 403. El alias `tack` del shell inyecta

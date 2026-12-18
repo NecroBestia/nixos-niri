@@ -349,7 +349,9 @@ task_T1_3() {
   assert_grep "rev nixpkgs" '08d3a97586f6b6343b3b5e799980773629432610' .tack/pins.toml
   assert_grep "rev nixpkgs-noctalia" '3ec636362e1816bc2f0888fa0fa2c69f1bc9e504' .tack/pins.toml
   assert_grep "rev kernel" 'd756e131ad4cc63b6e0dde373fbae0ce4ce9d683' .tack/pins.toml
-  assert_grep "rev noctalia" '8682987d4727463429625073a62c0e96ad10b61e' .tack/pins.toml
+  assert_not_grep "noctalia sin rev fija" '8682987d4727463429625073a62c0e96ad10b61e' .tack/pins.toml
+  assert_grep "noctalia sigue repo" '^url = "github:noctalia-dev/noctalia"$' .tack/pins.toml
+  assert_grep "noctalia en lock" '"noctalia": \{' .tack/pins.lock.json
   assert_grep "all_follow" 'nixpkgs *= *\[ *"nixpkgs", *"nixpkgs-stable", *"nixpkgs-unstable" *\]' .tack/pins.toml
   assert_not_grep "sin pins congelados" 'frozen = true' .tack/pins.toml
   assert_not_grep "dsh sin rev fija" '2786a2a72088ecf32aea5b3ec52099e6a7cff78f' .tack/pins.toml

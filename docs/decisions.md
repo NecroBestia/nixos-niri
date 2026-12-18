@@ -197,3 +197,17 @@ paths desde caché (542.9 MiB); notebook 11 derivaciones. En el
 unidades de sistema; niri y opensnitch sí salen de caché. Si se quiere evitar
 también ese build de tack en `sys-switch`, fijar `tack` a una rev ya construida
 (`?rev=9402a3b...`).
+
+## D17 — Noctalia sigue `main` (2026-12-17)
+
+A pedido del usuario, el pin `noctalia` deja de estar fijado a `?rev=` y usa
+`github:noctalia-dev/noctalia` (rama main). `tack update noctalia` lo movió de
+`8682987` (v5.4.0) a `0018fbb` (v5.8.0); el lock resolvió rev/narHash nuevos y
+conserva `follows = { nixpkgs = "nixpkgs-noctalia"; }` (ese pin sigue con
+`?rev=` exacta). Evaluación HM desktop/notebook OK, `noctalia config validate`
+con v5.8.0 da "Config is valid", y el dry-run de HM desktop quiere construir
+`noctalia-5.8.0` (el flake externo no está en cache.nixos.org: cada rev nueva
+se compila localmente; el build de la generación HM fue OK). Quedan 6 pins
+con `?rev=`
+exacta: `nixpkgs`, `nixpkgs-noctalia`, `home-manager`, `flake-parts`,
+`import-tree` y `kernel`; 15 en rama (`noctalia`, `apps` y `skills`).

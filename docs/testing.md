@@ -83,7 +83,7 @@ En un clon desechable para no mover los pins del repo:
 
 ```bash
 git clone ~/nixFlake-tack /tmp/tack-drill && cd /tmp/tack-drill
-tack look                      # 21 pins: 7 con rev (system+kernel), 14 en rama (apps+skills)
+tack look                      # 21 pins: 6 con rev (system+kernel), 15 en rama (noctalia+apps+skills)
 tack update apps               # mueve el grupo apps a la última rev de su rama
 tack undo                      # revierte al estado anterior
 tack freeze <pin>              # opcional: congela un pin (escribe frozen="<rev>")

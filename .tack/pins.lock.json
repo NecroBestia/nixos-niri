@@ -10,7 +10,7 @@
     "nixos-skill": "github:marceloeatworld/nixos-ai-skill",
     "nixpkgs": "github:NixOS/nixpkgs?rev=08d3a97586f6b6343b3b5e799980773629432610",
     "nixpkgs-noctalia": "github:NixOS/nixpkgs?rev=3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
-    "noctalia": "github:noctalia-dev/noctalia?rev=8682987d4727463429625073a62c0e96ad10b61e",
+    "noctalia": "github:noctalia-dev/noctalia",
     "oh-my-opencode": "github:code-yeongyu/oh-my-opencode",
     "opencode": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "opencode-6-2026": "github:mohamednaeem92-max/OPENCODE-6-2026",
@@ -128,9 +128,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "8682987d4727463429625073a62c0e96ad10b61e",
-    "narHash": "sha256-lR18Sz3A5GAdtrOTkHaWUJFno4pLwRm3fV1n6vrXVcs=",
-    "lastModified": 1793220946,
+    "rev": "0018fbb1cc287f9d1a96d5e678b6e97db536d99b",
+    "narHash": "sha256-fZ+PYHkKYtkPn10XNxlVYh6Zdl2kbsWQeccfJKEp4Ns=",
+    "lastModified": 1797547048,
     "public": true
   },
   "oh-my-opencode": {

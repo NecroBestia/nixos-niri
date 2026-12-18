@@ -20,7 +20,7 @@ follows = { nixpkgs = "nixpkgs" }
 group = "system"
 
 [inputs.noctalia]
-url = "github:noctalia-dev/noctalia?rev=8682987d4727463429625073a62c0e96ad10b61e"
+url = "github:noctalia-dev/noctalia"
 follows = { nixpkgs = "nixpkgs-noctalia" }
 group = "system"
 
