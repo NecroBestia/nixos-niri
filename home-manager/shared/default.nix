@@ -166,76 +166,9 @@ in {
   };
 
   #-----------------------------------------------------------------
-  # XDG — MIME y Entradas de Escritorio
+  # XDG — Directorios de Usuario
   #-----------------------------------------------------------------
   xdg = {
-    mimeApps = {
-      enable = true;
-      defaultApplications = {
-        # Navegador
-        "x-scheme-handler/http"  = [ "firefox.desktop" ];
-        "x-scheme-handler/https" = [ "firefox.desktop" ];
-        "text/html"              = [ "firefox.desktop" ];
-
-        # Archivos
-        "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
-
-        # Texto y código
-        "text/plain"            = [ "nvim.desktop" ];
-        "text/markdown"         = [ "nvim.desktop" ];
-        "application/json"      = [ "nvim.desktop" ];
-        "application/xml"       = [ "nvim.desktop" ];
-        "application/x-yaml"    = [ "nvim.desktop" ];
-        "text/x-nix"            = [ "nvim.desktop" ];
-        "text/x-python"         = [ "nvim.desktop" ];
-        "text/x-shellscript"    = [ "nvim.desktop" ];
-
-        # PDF
-        "application/pdf" = [ "org.pwmt.zathura.desktop" "firefox.desktop" ];
-
-        # Imágenes
-        "image/png"    = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/jpeg"   = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/webp"   = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/gif"    = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/svg+xml"= [ "org.nomacs.ImageLounge.desktop" ];
-        "image/bmp"    = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/tiff"   = [ "org.nomacs.ImageLounge.desktop" ];
-
-        # Audio
-        "audio/mpeg"      = [ "vlc.desktop" ];
-        "audio/ogg"       = [ "vlc.desktop" ];
-        "audio/flac"      = [ "vlc.desktop" ];
-        "audio/wav"       = [ "vlc.desktop" ];
-        "audio/x-m4a"     = [ "vlc.desktop" ];
-        "audio/x-matroska"= [ "vlc.desktop" ];
-
-        # Video
-        "video/mp4"       = [ "vlc.desktop" ];
-        "video/mpeg"      = [ "vlc.desktop" ];
-        "video/x-matroska"= [ "vlc.desktop" ];
-        "video/webm"      = [ "vlc.desktop" ];
-        "video/avi"       = [ "vlc.desktop" ];
-        "video/x-msvideo" = [ "vlc.desktop" ];
-        "video/quicktime" = [ "vlc.desktop" ];
-      };
-    };
-
-    desktopEntries = {
-      xterm = { name = "XTerm"; exec = "xterm"; noDisplay = true; };
-      nvim = {
-        name = "Neovim";
-        icon = "nvim";
-        genericName = "Text Editor";
-        exec = "${MyTerminal} -e nvim %F";
-        terminal = false;
-        categories = [ "Utility" "TextEditor" ];
-        mimeType = [ "text/plain" "text/markdown" ];
-      };
-      vim  = { name = "Vim";  exec = "vim";  noDisplay = true; };
-      gvim = { name = "GVim"; exec = "gvim"; noDisplay = true; };
-    };
-
     # xdg-user-dirs: nombres de carpetas en inglés (Downloads, Documents, etc.)
     userDirs = {
       enable = true;

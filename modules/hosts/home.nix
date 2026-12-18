@@ -15,6 +15,7 @@ let
     };
     modules = [
       self.homeManagerModules.base-home
+      self.homeManagerModules.mimeapps
       self.homeManagerModules.niri
       self.homeManagerModules.noctalia
       self.homeManagerModules.kitty
