@@ -6,7 +6,7 @@ set pages-per-row 1
 set scroll-page-aware true
 
 # ── UI ───────────────────────────────────────────
-set guioptions sb
+set guioptions s
 set window-title-home-tilde true
 set window-title-page true
 set statusbar-h-padding 8
@@ -29,7 +29,7 @@ set zoom-step 5
 
 # ── Navegación ───────────────────────────────────
 set scroll-step 25
-set scroll-hstep 25 
+set scroll-hstep 25
 map h scroll left
 map l scroll right
 map J navigate next
@@ -42,6 +42,9 @@ map [fullscreen] F toggle_fullscreen
 map = zoom in
 map - zoom out
 map 0 zoom default
+map [fullscreen] i recolor
+map [fullscreen] = zoom in
+map [fullscreen] 0 zoom default
 
 # ── Índice/TOC (muy útil en libros técnicos) ──────
 map <Tab> toggle_index

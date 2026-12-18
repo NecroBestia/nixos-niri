@@ -8,7 +8,7 @@
 #   inputs        → Skills descargadas (definidas en flake.nix)
 #   inputs        → opencode desde el pin opencode (2.4.1)
 #===================================================================
-{ pkgs-unstable, inputs, pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 let
   # Atajo para builtins.path (reduce ruido visual).
@@ -41,7 +41,7 @@ in
         "*"
         "-opencode.notifications"
         # Plugins TUI (sidebar). Se cargan en la TUI, no en el servidor.
-        "oc-session-control@0.6.0"
+        "oc-session-control@0.9.1"
         "opencode-sidebar-cache@0.1.0"
         "opencode-skills-dock@0.1.3"
         # El plugin de cache reemplaza el panel de contexto nativo.
@@ -114,7 +114,7 @@ in
     # Pin dedicado: nixpkgs-unstable aún trae 2.1.4; este input trae 2.4.1.
     package = inputs.opencode.legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode;
     extraPackages = with pkgs; [
-      pkgs.uv                   # Solo en PATH de opencode (para graphify CLI)
+      pkgs.uv # Solo en PATH de opencode (para graphify CLI)
     ];
 
     #-----------------------------------------------------------------
@@ -180,25 +180,33 @@ in
         # Antigravity desactivado 03-dic-2026: cuenta Google suspendida por TOS.
         # Reactivar solo si la apelación prospera.
         # "opencode-antigravity-auth@2.1.2"
-        (toString (builtins.path {
-          path = ../plugins/command-inject-v2;
-          name = "necro-command-inject-v2";
-        }))
-        (toString (builtins.path {
-          path = ../plugins/tokenscope-v2;
-          name = "necro-tokenscope-v2";
-        }))
-        (toString (builtins.path {
-          path = ../plugins/deepseek-cache-v2;
-          name = "necro-deepseek-cache-v2";
-        }))
+        (toString (
+          builtins.path {
+            path = ../plugins/command-inject-v2;
+            name = "necro-command-inject-v2";
+          }
+        ))
+        (toString (
+          builtins.path {
+            path = ../plugins/tokenscope-v2;
+            name = "necro-tokenscope-v2";
+          }
+        ))
+        (toString (
+          builtins.path {
+            path = ../plugins/deepseek-cache-v2;
+            name = "necro-deepseek-cache-v2";
+          }
+        ))
         # Restaura el costo visible en OpenCode Go: el gateway reporta
         # usage.cost=0 y el precio real en usage.opencode.list_cost, que
         # OpenCode no lee (desde 2.2.0 el 0 del proveedor es autoritativo).
-        (toString (builtins.path {
-          path = ../plugins/go-cost-v2;
-          name = "necro-go-cost-v2";
-        }))
+        (toString (
+          builtins.path {
+            path = ../plugins/go-cost-v2;
+            name = "necro-go-cost-v2";
+          }
+        ))
       ];
 
       # El transporte WebSocket de los modelos Go no pasa por el hook
@@ -314,6 +322,10 @@ in
             oauth = false;
             protocol = "legacy";
             disabled = false;
+          };
+          canva = {
+            type = "remote";
+            url = "https://mcp.canva.com/mcp";
           };
         };
       };

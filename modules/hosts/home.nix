@@ -40,6 +40,7 @@ let
       self.homeManagerModules.osu-lazer
       self.homeManagerModules.librewolf
       self.homeManagerModules.wolfram
+      self.homeManagerModules.antigravity
       ../../home-manager/hosts/${hostname}/default.nix
     ];
   };

@@ -72,7 +72,11 @@ if ok_tabline then tabline.setup({ show_icons = true }) end
 -- ---------------------------------------------------------
 local ok_notify, notify = pcall(require, "mini.notify")
 if ok_notify then
-  notify.setup({ content = { format = function(notif) return notif.msg end } })
+  notify.setup({
+    content = { format = function(notif) return notif.msg end },
+    -- Desactivado: pyright/ruff emiten $/progress en cada tecla y llenan la UI.
+    lsp_progress = { enable = false },
+  })
 end
 local ok_cmdline, cmdline = pcall(require, "mini.cmdline")
 if ok_cmdline then cmdline.setup({ autocorrect = { enable = false } }) end
