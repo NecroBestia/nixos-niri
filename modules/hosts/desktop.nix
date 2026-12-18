@@ -28,6 +28,7 @@ in
       self.nixosModules.bootloader
       self.nixosModules.displayManager
       self.nixosModules.fileManager
+      self.nixosModules.mimeapps
       self.nixosModules.nvidia
       self.nixosModules.steam
       self.nixosModules.zoom
