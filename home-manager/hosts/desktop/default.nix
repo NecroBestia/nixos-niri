@@ -2,14 +2,12 @@
 # HOME MANAGER — Desktop
 #===================================================================
 # Configuración específica del usuario para la PC de sobremesa.
-# Hereda toda la configuración compartida de ../shared/default.nix.
 #
 # Waybar no se usa (Noctalia v5 reemplaza la barra).
 # Los estilos waybar/style.css quedan como referencia.
 #===================================================================
-{ pkgs, pkgs-unstable, ... }: {
+{ pkgs, ... }: {
   imports = [
-    ../../shared/default.nix
   ];
 
   home = {
@@ -35,11 +33,18 @@
       xdg-utils
       coreutils
     ];
+    # niri lo provee el sistema, no el wrapper de Noctalia.
+    ignoredDependencies = [ "niri" ];
     pins = {
       "nightwatch75/file-search" = {
         url = "https://github.com/noctalia-dev/community-plugins";
         rev = "a4645e83b0340fa9d259729231c94702272e4978";
         hash = "sha256-XPvrTzGeH/kBt4TLYWjVeD6czbya+WX9ZDTE4Lvru18=";
+      };
+      "raycursive/niri-displays" = {
+        url = "https://github.com/noctalia-dev/community-plugins";
+        rev = "a4645e83b0340fa9d259729231c94702272e4978";
+        hash = "sha256-85KU+FPWx3aEGFWRLy0GG59Aq5lj7itSngbi2BDoZsM=";
       };
     };
   };

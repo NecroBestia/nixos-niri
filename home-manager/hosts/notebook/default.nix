@@ -2,11 +2,9 @@
 # HOME MANAGER — Notebook
 #===================================================================
 # Configuración específica del usuario para el ThinkPad.
-# Hereda toda la configuración compartida de ../shared/default.nix.
 #===================================================================
 { pkgs, ... }: {
   imports = [
-    ../../shared/default.nix
   ];
 
   home = {
@@ -17,5 +15,21 @@
 
   home.packages = [ ];  # with pkgs; removido: innecesario en lista vacía y generaba advertencia.
 
-  programs.noctalia.settings = ../../config/noctalia/configNotebook.toml;
+  # Plugins de Noctalia fijados por Nix (misma fuente que desktop).
+  noctaliaPlugins = {
+    enable = true;
+    ignoredDependencies = [ "niri" "nvim" ];
+    pins = {
+      "raycursive/niri-displays" = {
+        url = "https://github.com/noctalia-dev/community-plugins";
+        rev = "a4645e83b0340fa9d259729231c94702272e4978";
+        hash = "sha256-85KU+FPWx3aEGFWRLy0GG59Aq5lj7itSngbi2BDoZsM=";
+      };
+      "ashur-d/nvim-projects" = {
+        url = "https://github.com/noctalia-dev/community-plugins";
+        rev = "a4645e83b0340fa9d259729231c94702272e4978";
+        hash = "sha256-sybzPzrL1TjVnYzg0VZo8qNV67wEtaIE9QuQH6ZKLIs=";
+      };
+    };
+  };
 }

@@ -16,21 +16,7 @@ let
   MyTerminal = "kitty";
 
   # Scripts personalizados (spotify, symlinks).
-  myScripts = import ../modules/scripts.nix { inherit pkgs; };
-
-  # opensnitch-ui 1.8.0: move_popup() asume que QScreen.virtualSiblingAt()
-  # siempre devuelve una pantalla. En Wayland QCursor.pos() no existe (Qt
-  # devuelve (0,0)) y si ninguna salida cubre ese punto, virtualSiblingAt()
-  # devuelve None -> AttributeError en showEvent -> la GUI aborta al primer
-  # popup. Fix tomado de upstream (commit 662a8e0f, "fix(ui): null-check
-  # screen in PromptDialog"), que aún no está en ninguna release.
-  opensnitch-ui = pkgs-unstable.opensnitch-ui.overrideAttrs (old: {
-    postPatch = (old.postPatch or "") + ''
-      substituteInPlace opensnitch/dialogs/prompt/__init__.py --replace-fail \
-        'point = self.screen().virtualSiblingAt(QtGui.QCursor.pos()).availableGeometry()' \
-        'point = (self.screen().virtualSiblingAt(QtGui.QCursor.pos()) or self.screen()).availableGeometry()'
-    '';
-  });
+  myScripts = import ../../modules/features/scripts/_impl/scripts.nix { inherit pkgs; };
 in {
   nixpkgs.config.allowUnfree = true;
 
@@ -42,14 +28,17 @@ in {
     #-----------------------------------------------------------------
     # hm-switch: Reconstruye Home Manager para el host actual.
     #   $HOSTNAME se expande en el shell (desktop/notebook).
-    #   Ejemplo: home-manager switch --flake ~/nixFlake#"necro@desktop"
+    #   Ejemplo: home-manager switch --flake ~/nixFlake-tack#"necro@desktop"
     #
     # sys-switch: Reconstruye NixOS para el host actual.
     #-----------------------------------------------------------------
     shellAliases = {
-      hm-switch = "home-manager switch --flake ~/nixFlake#\"necro@$HOSTNAME\"";
-      sys-switch = "sudo nixos-rebuild switch --flake ~/nixFlake#$HOSTNAME";
+      hm-switch = "home-manager switch --flake ~/nixFlake-tack#\"necro@$HOSTNAME\"";
+      sys-switch = "sudo nixos-rebuild switch --flake ~/nixFlake-tack#$HOSTNAME";
       nvidia-settings = "nvidia-settings --config='${config.xdg.configHome}/nvidia/settings'";
+      # tack resuelve el HEAD de las ramas vía API de GitHub; sin token, el
+      # límite anónimo (60/h) devuelve 403. gh ya está autenticado en la keyring.
+      tack = ''GH_TOKEN=$(gh auth token 2>/dev/null || true) tack'';
     };
 
     #-----------------------------------------------------------------
@@ -87,39 +76,6 @@ in {
       PYTHON_HISTORY = "$XDG_STATE_HOME/python_history";
     };
 
-    #-----------------------------------------------------------------
-    # PAQUETES DE USUARIO
-    #-----------------------------------------------------------------
-    # Divididos por categoría para facilitar el mantenimiento.
-    # Los paquetes "unstable" son la excepción (necesitan versión
-    # reciente). El resto usa nixpkgs estable.
-    packages = with pkgs; [
-      # Sistema y Terminal
-      kitty starship fastfetch tree curl nil        # direnv removido: ya configurado via programs.direnv.
-      libreoffice gh libnotify btop                   # nix-direnv removido: idem.
-
-      # Entorno Gráfico Wayland
-      playerctl wl-clipboard                            # swayidle removido: redundante.
-
-      # Multimedia y Edición
-      pavucontrol nomacs vlc zathura mupdf qalculate-qt
-      pkgs.devenv            # Entornos dev declarativos con servicios
-
-      # Inestables (Última versión desde nixpkgs-unstable)
-      pkgs-unstable.krita      # Ilustración digital.
-      pkgs-unstable.obsidian   # Notas Markdown con graph view.
-      pkgs-unstable.vscodium   # VS Code sin telemetría.
-      pkgs-unstable.xournalpp  # Anotaciones en PDF.
-      opensnitch-ui # Firewall interactivo (GUI, parcheado: ver let)
-      pkgs-unstable.osu-lazer  # osu lazer para nixos
-      pkgs-unstable.librewolf   # fork de firefox 
-      #pkgs-unstable.spotify
-      pkgs-unstable.spotatui
-      pkgs-unstable.codex
-      # Scripts locales
-      myScripts.spotify-startup # Lanzador condicional (Flatpak/nativo).
-      myScripts.niri-symlinks   # Creador de enlaces simbólicos.
-    ];
   };
 
   #-----------------------------------------------------------------
@@ -185,6 +141,11 @@ in {
     colorScheme = "dark";
     iconTheme = { name = "Colloid"; package = pkgs.colloid-icon-theme; };
   };
+
+  # Modelo B (T3.5): gtk.css es de HM y solo importa el artefacto generado
+  # por Noctalia (noctalia.css); el hook de la plantilla ya no lo toca.
+  home.file.".config/gtk-3.0/gtk.css".text = "@import url(\"noctalia.css\");";
+  home.file.".config/gtk-4.0/gtk.css".text = "@import url(\"noctalia.css\");";
 
   qt = {
     enable = true;
@@ -303,10 +264,6 @@ in {
   # asignación. Al deshabilitar la plantilla, quitar esa línea a mano.
   #-----------------------------------------------------------------
   home.file = {
-    ".config/kitty/kitty.conf".source   = ../config/kitty/kitty.conf;
-    ".config/zathura/zathurarc".source  = ../config/zathura/zathurarc;
-    ".config/sioyek/keys_user.config".source  = ../config/sioyek/keys_user.config;
-    ".config/sioyek/prefs_user.config".source = ../config/sioyek/prefs_user.config;
 
     # Thumbnailer para PDF (pdftoppm viene con poppler-utils)
     # Flags clave:
@@ -320,13 +277,6 @@ in {
       MimeType=application/pdf;
     '';
 
-    # TUI plugins para OpenCode (sidebars de monitoreo)
-    ".config/opencode/tui.jsonc".text = builtins.toJSON {
-      plugin = [
-        "opencode-visual-cache@1.2.16"
-        "opencode-subagent-statusline@1.2.0"
-      ];
-    };
   };
 
   #-----------------------------------------------------------------
@@ -347,21 +297,11 @@ in {
   # apply.sh toma SIEMPRE la rama fallback que funciona. NO reemplazamos
   # el symlink con un archivo escribible — eso rompería la recarga.
   #
-  # El wallpaper_changed hook en config.toml también envía SIGUSR1 (~2s
+  # El wallpaper_changed hook en common.toml también envía SIGUSR1 (~2s
   # después del cambio) como respaldo adicional.
   #-----------------------------------------------------------------
   imports = [
-    ../modules/niri.nix      # Niri + polkit + keyring.
-    ../modules/firefox.nix   # Firefox desde unstable.
-    ../modules/nvim.nix      # Neovim aislado con LSPs.
-    ../modules/opencode.nix  # opencode (skills, plugins, MCPs).
-    ../modules/noctalia.nix  # Noctalia: recortes, wallpaper y helpers.
-    ../modules/noctalia-plugins.nix  # Plugins de Noctalia fijados por Nix (declarativo).
-    ../modules/sioyek.nix    # Sioyek: PDF reader con Qt/XCB (fix NVIDIA Wayland).
-    ../modules/kdenlive.nix  # kdenlive: GSettings schemas para GLib.
-    ../modules/zoom.nix      # Zoom: screen share nativo Wayland (portal GNOME).
-    ../modules/dsh.nix       # dsh (DeepSeek Harness): wrapper sin node global.
-    ../modules/spotifyd.nix
+    # Neovim movido a modules/features/nvim.
 
   ];
 }

@@ -1,0 +1,254 @@
+# Host notebook. Incluye el común y desactiva el autoload de otros root *.toml.
+[include]
+autoload = false
+files = [ "config.toml" ]
+
+# Generado por T3.6: fragmento notebook del split common+host.
+# El orden/estructura se validó comparando el efectivo contra el TOML original.
+[theme]
+wallpaper_scheme = "m3-content"
+builtin = "Kanagawa"
+
+[theme.templates]
+community_ids = [
+    "vscode",
+    "zathura",
+]
+
+[audio]
+enable_overdrive = false
+
+[lockscreen_widgets]
+widget_order = [
+    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-login-box@eDP-1",
+]
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+placement_height = 768.0
+output = "HDMI-A-2"
+type = "login_box"
+rotation = 0.0
+cx = 960.0
+cy = 768.0
+box_height = 196.0
+box_width = 720.0
+placement_width = 1360.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+background_color = "surface_container"
+background_radius = 12.0
+show_session_buttons = true
+input_opacity = 1.0
+show_media = true
+show_unlock_hint = true
+show_password_reveal = true
+layout = "regular"
+input_radius = 6.0
+show_weather = true
+show_keyboard_layout = true
+show_login_button = true
+center_password_text = false
+show_caps_lock = true
+background_opacity = 0.88
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+rotation = 0.0
+box_width = 720.0
+placement_width = 1366.0
+placement_height = 768.0
+output = "eDP-1"
+type = "login_box"
+cx = 683.0
+cy = 384.0
+box_height = 196.0
+
+[lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+show_unlock_hint = true
+layout = "regular"
+input_radius = 6.0
+center_password_text = false
+show_keyboard_layout = true
+show_session_buttons = true
+show_login_button = true
+input_opacity = 1.0
+show_caps_lock = true
+background_opacity = 0.88
+background_color = "surface_container"
+show_password_reveal = true
+background_radius = 12.0
+show_weather = true
+show_media = true
+
+[hooks]
+session_unlocked = "noctalia msg bluetooth-disable"
+started = "noctalia msg bluetooth-disable"
+
+[plugin_settings."raycursive/niri-displays"]
+scale_presets = [
+    "DP-3",
+]
+
+[wallpaper]
+transition = [
+    "fade",
+]
+
+[wallpaper.automation]
+interval_seconds = 1800
+
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/necro/Pictures/Wallpapers/wallpaper.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "m3-content"
+
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/necro/Pictures/Wallpapers/wallpaper12.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "m3-content"
+
+[[wallpaper.favorite]]
+palette_source = "wallpaper"
+path = "/home/necro/Pictures/Wallpapers/wallpaper14.jpg"
+theme_mode = "dark"
+wallpaper_scheme = "vibrant"
+
+[[wallpaper.favorite]]
+path = "/home/necro/Pictures/Wallpapers/wallpaper16.jpg"
+
+[bar.main]
+margin_opposite_edge = 6
+thickness = 28
+smart_auto_hide = false
+panel_overlap = 2
+start = [
+    "launcher",
+    "spacer_2",
+    "workspaces",
+    "spacer_2",
+    "tray",
+]
+margin_edge = 2
+margin_ends = 25
+end = [
+    "bar",
+    "battery",
+    "volume",
+    "group:g1",
+    "control-center",
+    "session",
+]
+center = [
+    "clock",
+]
+
+[[bar.main.capsule_group]]
+enabled = true
+fill = "surface_container"
+id = "g1"
+members = [
+    "notifications",
+    "wallpaper",
+]
+opacity = 1.0
+padding = 6.0
+
+[brightness]
+enable_ddcutil = false
+
+[shell]
+time_format = "{:%H:%M}"
+
+[shell.animation]
+speed = 1.0
+
+[[shell.session.actions]]
+action = "lock"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "command"
+command = "noctalia msg session lock && sleep 1 && systemctl hibernate"
+countdown_seconds = 0.0
+enabled = true
+glyph = "hibernate"
+label = "hibernate"
+shortcut = "6"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "5"
+variant = "destructive"
+
+[shell.launcher]
+app_grid = false
+
+[dock]
+icon_size = 20
+
+[idle]
+behavior_order = [
+    "lock",
+    "screen-off",
+    "lock-and-suspend",
+]
+
+[idle.behavior.screen-off]
+enabled = false
+action = "screen_off"
+timeout = 660.0
+
+[idle.behavior.lock-and-suspend]
+timeout = 900.0
+enabled = true
+action = "lock_and_suspend"
+
+[idle.behavior.lock]
+timeout = 600.0
+enabled = false
+action = "lock"
+
+[calendar.account.personal_google]
+color = "primary"
+name = "Calendario"
+
+[plugins]
+enabled = [
+    "ashur-d/nvim-projects",
+    "raycursive/niri-displays",
+]
+
+[backdrop]
+tint_intensity = 0.2
+
+[battery]
+warning_threshold = 10

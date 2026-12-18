@@ -1,0 +1,168 @@
+# Generado por T3.6: fragmento común del split common+host.
+# El orden/estructura se validó comparando el efectivo contra el TOML original.
+[osd]
+orientation = "horizontal"
+scale = 1.0
+offset_y = 8
+position = "top_right"
+offset_x = 20
+background_opacity = 0.7
+
+[osd.kinds]
+brightness = true
+lock_keys = true
+volume = true
+dnd = true
+
+[nightlight]
+enabled = true
+temperature_night = 3500
+temperature_day = 6500
+
+[theme]
+source = "wallpaper"
+mode = "dark"
+pure_black_dark = true
+
+[theme.templates]
+enable_community_templates = true
+enable_builtin_templates = true
+builtin_ids = [
+    "gtk3",
+    "gtk4",
+    "niri",
+    "kitty",
+    "qt",
+]
+
+[theme.templates.user.nvim-base16]
+output_path = "/home/necro/.config/nvim/lua/noctalia.lua"
+input_path = "templates/nvim-base16.lua"
+post_hook = "pkill -SIGUSR1 nvim"
+
+[shell]
+corner_radius_scale = 0
+screen_time_enabled = true
+avatar_path = "/home/necro/Pictures/Wallpapers/wallpaper13.jpg"
+niri_overview_type_to_launch_enabled = true
+polkit_agent = true
+date_format = "%A, %x"
+clipboard_history_max_entries = 100
+clipboard_enabled = true
+font_family = "JetBrainsMono Nerd Font"
+shared_gl_context = true
+
+[shell.panel]
+shadow = true
+borders = true
+transparency_mode = "glass"
+control_center_placement = "attached"
+
+[shell.shadow]
+alpha = 0.55
+direction = "down"
+
+[shell.launcher]
+layout = "simple"
+compact = true
+categories = false
+
+[shell.animation]
+enabled = true
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+directory = "~/Pictures/Wallpapers"
+edge_smoothness = 0.3
+transition_on_startup = false
+transition_duration = 1500
+
+[wallpaper.automation]
+recursive = true
+order = "random"
+enabled = true
+
+[bar.main]
+background_opacity = 0.6
+auto_hide = false
+capsule = false
+position = "top"
+scale = 1.0
+widget_spacing = 6
+padding = 14
+radius = 0
+reserve_space = true
+shadow = true
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+
+[lockscreen_widgets.grid]
+visible = true
+cell_size = 16
+major_interval = 4
+
+[accessibility]
+ui_scale = 1.0
+high_contrast = false
+
+[notification]
+show_actions = true
+offset_x = 20
+background_opacity = 0.7
+enable_daemon = true
+scale = 1.0
+layer = "top"
+offset_y = 8
+show_app_name = true
+
+[lockscreen]
+enabled = true
+blur_intensity = 0.5
+blurred_desktop = true
+tint_intensity = 0.3
+
+[backdrop]
+blur_intensity = 0.4
+enabled = true
+
+[location]
+auto_locate = true
+custom_schedule = true
+sunrise = "07:00"
+sunset = "22:00"
+
+[system.monitor]
+memory_poll_seconds = 2.0
+network_poll_seconds = 3.0
+enabled = true
+gpu_poll_seconds = 5.0
+cpu_poll_seconds = 2.0
+
+[weather]
+enabled = true
+
+[hooks]
+wallpaper_changed = "noctalia msg templates-apply; sleep 2; kill -SIGUSR1 $(pidof kitty 2>/dev/null); pkill -SIGUSR1 nvim; niri msg action load-config-file"
+
+[widget.bar]
+type = "raycursive/niri-displays:bar"
+enable_scroll = false
+show_resolution = false
+
+[widget.spacer_2]
+type = "spacer"
+
+[calendar]
+enabled = true
+
+[calendar.account.personal_google]
+type = "google"
+
+[control_center.calendar]
+show_events_card = true
+
+[audio]
+enable_sounds = false
