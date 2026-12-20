@@ -216,3 +216,18 @@ Elegido por el usuario: **B + E′**. Cambios aplicados:
   `toggleterm` flotante centrado al 82%×76%, borde redondeado del tema,
   winbar y `<leader>th`; `render-markdown` con headings full-width, viñetas
   finas, tablas redondeadas y citas/separadores explícitos.
+
+### Firefox / Pywalfox (2026-12-20)
+
+- Template community `pywalfox` habilitado en `hosts/desktop.toml` y
+  `hosts/notebook.toml`: escribe `~/.cache/wal/colors.json` con tokens de la
+  paleta del wallpaper y dispara el `post_action = "firefox-theme"` de
+  Noctalia (host nativo; no requiere `python-pywalfox`).
+- Requiere la extensión **Pywalfox** en Firefox (`pywalfox@frewacom.org`,
+  https://addons.mozilla.org/firefox/addon/pywalfox/). En el primer apply
+  Noctalia instala `~/.mozilla/native-messaging-hosts/pywalfox.json`; reiniciar
+  Firefox una vez después de instalar la extensión. Luego
+  `noctalia firefox-theme update` empuja los colores a los perfiles abiertos.
+- El perfil activo es `4xm81sjl.default`; el hardening de `firefox.nix` no se
+  toca. Los sitios web siguen con Dark Reader; Pywalfox tiñe chrome, pestañas,
+  menús, nueva pestaña y PDF viewer.
