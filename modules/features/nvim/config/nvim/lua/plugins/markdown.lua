@@ -13,8 +13,27 @@ if ok then
     heading = {
       sign = false,
       icons = { "󰎤 ", "󰎧 ", "󰎪 ", "󰎭 ", "󰎱 ", "󰎳 " },
-      width = "block",
+      width = "full",
       min_width = 30,
+    },
+    -- Listas: viñetas finas; tablas con bordes redondeados; citas y
+    -- separadores usan los colores RenderMarkdown* del tema base16.
+    bullet = {
+      icons = { "▸", "▹", "•", "◦" },
+      left_pad = 0,
+      right_pad = 1,
+    },
+    quote = {
+      icon = "▋",
+      repeat_linebreak = false,
+    },
+    dash = {
+      icon = "─",
+      width = "full",
+    },
+    pipe_table = {
+      preset = "round",
+      cell = "padded",
     },
     code = {
       enabled = true,

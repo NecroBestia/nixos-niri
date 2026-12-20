@@ -131,15 +131,31 @@ in {
   };
 
   #-----------------------------------------------------------------
+  # FUENTES — Inter para UI, JetBrainsMono NF para terminal/código
+  #-----------------------------------------------------------------
+  # HM (standalone) escribe ~/.config/fontconfig/fonts.conf y el perfil
+  # aporta share/fonts; el sistema ya provee Noto/CJK/emoji y JetBrainsMono.
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      sansSerif = [ "Inter" "Noto Sans" "Noto Sans CJK SC" "Noto Color Emoji" ];
+      serif = [ "Noto Serif" "Noto Serif CJK SC" "Noto Color Emoji" ];
+      monospace = [ "JetBrainsMono Nerd Font Mono" "JetBrainsMono Nerd Font" "Noto Sans Mono" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
+  };
+
+  #-----------------------------------------------------------------
   # APARIENCIA (GTK + Qt + DConf)
   #-----------------------------------------------------------------
-  # Noctalia maneja colores GTK vía templates built-in (gtk.css).
-  # Home-manager agrega gtk-application-prefer-dark-theme=1 en
-  # settings.ini que Noctalia no toca, más dconf color-scheme.
+  # Noctalia maneja colores GTK vía template builtin (noctalia.css). HM
+  # despliega gtk.css read-only que solo importa el artefacto, más la fuente
+  # y el tema de iconos. Papirus-Dark se usa en GTK y Qt (qtctSettings).
   gtk = {
     enable = true;
     colorScheme = "dark";
-    iconTheme = { name = "Colloid"; package = pkgs.colloid-icon-theme; };
+    font = { name = "Inter"; size = 11; };
+    iconTheme = { name = "Papirus-Dark"; package = pkgs.papirus-icon-theme; };
   };
 
   # Modelo B (T3.5): gtk.css es de HM y solo importa el artefacto generado
@@ -147,12 +163,38 @@ in {
   home.file.".config/gtk-3.0/gtk.css".text = "@import url(\"noctalia.css\");";
   home.file.".config/gtk-4.0/gtk.css".text = "@import url(\"noctalia.css\");";
 
+  # Qt dinámico vía qt5ct/qt6ct: el template builtin `qt` de Noctalia genera
+  # colors/noctalia.conf para ambos; qtct lo carga con custom_palette=true.
+  # Fusion + la paleta de qtct evita depender de adwaita-qt. QT_QPA_PLATFORMTHEME
+  # queda en qt5ct; el plugin de qt6ct registra las claves ["qt6ct","qt5ct"].
   qt = {
     enable = true;
-    platformTheme.name = "gtk3";
-    style = {
-      name = "adwaita-dark";
-      package = pkgs.adwaita-qt6;
+    platformTheme.name = "qtct";
+    qt5ctSettings = {
+      Appearance = {
+        style = "Fusion";
+        custom_palette = true;
+        color_scheme_path = "${config.xdg.configHome}/qt5ct/colors/noctalia.conf";
+        standard_dialogs = "xdgdesktopportal";
+        icon_theme = "Papirus-Dark";
+      };
+      Fonts = {
+        general = ''"Inter,11"'';
+        fixed = ''"JetBrainsMono Nerd Font Mono,11"'';
+      };
+    };
+    qt6ctSettings = {
+      Appearance = {
+        style = "Fusion";
+        custom_palette = true;
+        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/noctalia.conf";
+        standard_dialogs = "xdgdesktopportal";
+        icon_theme = "Papirus-Dark";
+      };
+      Fonts = {
+        general = ''"Inter,11"'';
+        fixed = ''"JetBrainsMono Nerd Font Mono,11"'';
+      };
     };
   };
 

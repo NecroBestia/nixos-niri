@@ -190,3 +190,27 @@ Elegido por el usuario: **B + E′**. Cambios aplicados:
 
 `noctalia config validate` da "Config is valid" para ambas composiciones
 (common+desktop y common+notebook).
+
+## 8. Ricing (2026-12-20)
+
+- **Starship:** user template `starship` (`config/templates/starship.toml`) →
+  `/home/necro/.config/starship.toml`; reemplaza la paleta vieja que había
+  quedado congelada. Sin hook: Starship relee el archivo en cada prompt.
+- **btop:** feature `modules/features/btop` con `btop.conf` read-only y
+  `color_theme = "noctalia"`; user template `btop` →
+  `~/.config/btop/themes/noctalia.theme` + `SIGUSR2` si está abierto.
+- **kitty:** pasa de builtin a user template (`templates/kitty.conf`) porque el
+  builtin 5.8.0 hace `touch` sobre `kitty.conf` read-only y falla. Se limpió
+  `applied_builtin_ids` en `state.toml` para no repetir el undo hook fallido.
+- **Qt:** `qt.platformTheme.name = "qtct"`; `qt5ct.conf`/`qt6ct.conf` (HM)
+  usan `Fusion`, `custom_palette = true`, `color_scheme_path` a los
+  `colors/noctalia.conf` que genera el builtin `qt`, e iconos `Papirus-Dark`.
+  El plugin de qt6ct registra las claves `["qt6ct","qt5ct"]`, por lo que
+  `QT_QPA_PLATFORMTHEME=qt5ct` aplica a Qt5 y Qt6. Requiere re-login para que
+  la sesión de niri herede la variable nueva.
+- **Fuente/iconos:** `Inter` para UI (fontconfig HM + GTK + Qt + Noctalia),
+  `JetBrainsMono Nerd Font Mono` para monoespaciado, `Papirus-Dark` en GTK/Qt.
+- **Neovim:** `mini.statusline` con layout compacto y acento de modo;
+  `toggleterm` flotante centrado al 82%×76%, borde redondeado del tema,
+  winbar y `<leader>th`; `render-markdown` con headings full-width, viñetas
+  finas, tablas redondeadas y citas/separadores explícitos.

@@ -26,6 +26,7 @@ let
       self.homeManagerModules.dsh
       self.homeManagerModules.firefox
       self.homeManagerModules.scripts
+      self.homeManagerModules.btop
       self.homeManagerModules.spotifyd
       self.homeManagerModules.zoom
       self.homeManagerModules.vlc

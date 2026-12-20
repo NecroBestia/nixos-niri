@@ -39,6 +39,7 @@
   # Incluye Nerd Fonts para la terminal y Waybar, y Noto CJK para
   # caracteres chinos, japoneses y coreanos en documentos/PDF.
   fonts.packages = with pkgs; [
+    inter
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
     noto-fonts
