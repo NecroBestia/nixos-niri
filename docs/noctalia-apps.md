@@ -194,8 +194,10 @@ Elegido por el usuario: **B + E′**. Cambios aplicados:
 ## 8. Ricing (2026-12-20)
 
 - **Starship:** user template `starship` (`config/templates/starship.toml`) →
-  `/home/necro/.config/starship.toml`; reemplaza la paleta vieja que había
-  quedado congelada. Sin hook: Starship relee el archivo en cada prompt.
+  `/home/necro/.config/starship.toml`; genera el preset `bracketed-segments`
+  completo (`format = "$all"`) con los colores ANSI del preset mapeados a
+  `[palettes.noctalia]` (tokens Material del wallpaper). Sin hook: Starship
+  relee el archivo en cada prompt.
 - **btop:** feature `modules/features/btop` con `btop.conf` read-only y
   `color_theme = "noctalia"`; user template `btop` →
   `~/.config/btop/themes/noctalia.theme` + `SIGUSR2` si está abierto.
