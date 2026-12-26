@@ -3,23 +3,9 @@
 #===================================================================
 # GPU dedicada NVIDIA (serie 570).
 # Discos NTFS para datos compartidos con Windows.
-# Kernel pinneado para compatibilidad con driver NVIDIA antiguo.
+# Kernel LTS 6.18 de nixpkgs 26.11 (compatible con NVIDIA 570).
 #===================================================================
-{ pkgs, inputs, ... }:
-
-let
-  #-----------------------------------------------------------------
-  # Kernel pinneado (input kernel)
-  #-----------------------------------------------------------------
-  # MOTIVO: La GPU NVIDIA serie 570 requiere el kernel 6.18.13 para
-  # que el driver propietario compilar correctamente. Usar un kernel
-  # más nuevo rompe la compatibilidad.
-  # Se importa de un nixpkgs específico (rev d756e13).
-  pkgs-kernel = import inputs.kernel {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    config.allowUnfree = true;
-  };
-in
+{ pkgs, ... }:
 {
   #-----------------------------------------------------------------
   # IMPORTS
@@ -161,9 +147,9 @@ in
   #-----------------------------------------------------------------
   # KERNEL
   #-----------------------------------------------------------------
-  # Usamos el kernel pinneado de nixpkgs-kernel con linuxPackagesFor
-  # para mantener compatibilidad con el driver NVIDIA 570.
-  boot.kernelPackages = pkgs.linuxPackagesFor pkgs-kernel.linuxPackages_zen.kernel;
+  # Kernel LTS 6.18 de nixpkgs 26.11 (6.18.70), misma línea que el 6.18.13
+  # zen anterior; NVIDIA 570 (Maxwell) solo soporta hasta 6.18 (D8).
+  boot.kernelPackages = pkgs.linuxPackages_6_18;
 
   #-----------------------------------------------------------------
   # STATE VERSION (NO CAMBIAR)

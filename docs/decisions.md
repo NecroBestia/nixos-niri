@@ -211,3 +211,47 @@ se compila localmente; el build de la generación HM fue OK). Quedan 6 pins
 con `?rev=`
 exacta: `nixpkgs`, `nixpkgs-noctalia`, `home-manager`, `flake-parts`,
 `import-tree` y `kernel`; 15 en rama (`noctalia`, `apps` y `skills`).
+
+## D18 — Papirus Icons re-habilitado y Obsidian con gnome-libsecret (2026-12-24)
+
+- **Carpetas de Nautilus:** `papirus-icons` quedó fuera de `community_ids` en
+  T3.6; los symlinks locales de `~/.local/share/icons` conservaban el último
+  color aplicado (13-dic, `black`) y no seguían la paleta. Se re-habilita en
+  `hosts/desktop.toml` y `hosts/notebook.toml`. `apply.sh` fija `icon-theme`
+  por gsettings (Papirus-Dark/Light según el surface) y `papirus-folders`
+  recolorea los tamaños 22–64; se acepta el override de runtime sobre el
+  `iconTheme` de HM. Validado tras `hm-switch` desktop: `colors-final`
+  (24-dic, `#917257` → `brown`) y `folder.svg -> folder-brown.svg`.
+- **Obsidian / keyring:** con `XDG_CURRENT_DESKTOP=niri`, Electron elige
+  `--password-store=basic` (`safeStorage.isEncryptionAvailable() == false`) y
+  Obsidian muestra "Encryption not available". `gnome-keyring` sí está activo
+  y `org.freedesktop.secrets` responde. Se envuelve Obsidian con
+  `override { commandLineArgs = "--password-store=gnome-libsecret"; }`
+  (módulo obsidian), lo que da backend `gnome_libsecret` y
+  `isEncryptionAvailable() == true` con el mismo Electron. Requiere
+  reiniciar Obsidian para que el proceso tome el flag.
+
+## D19 — tack desde nixpkgs-unstable y nixpkgs del sistema a 26.11 (2026-12-26)
+
+- **tack sin pin propio:** la feature `tack` usa
+  `inputs.unstable.legacyPackages.${system}.tack` en lugar de un input `tack`
+  dedicado. El pin `github:manic-systems/tack` seguía master y su derivación
+  no estaba en caché (compilaba Rust/crates en cada update); el de
+  `nixpkgs-unstable` es `tack-2.0.0` cacheado (`xq9jq4…`, descarga de 2.6 MiB).
+  Se elimina `[inputs.tack]`; quedan 18 pins (el worktree ya había quitado
+  `tutiendaweb-public`).
+- **nixpkgs 26.11:** `nixpkgs` pasa a `github:NixOS/nixpkgs/nixos-26.11`
+  (`a70507a`, versión 26.11.20261223) y `home-manager` a
+  `github:nix-community/home-manager/release-26.11` (`9119e11`) para
+  acompañarlo. `nixpkgs-noctalia` ya estaba en 26.11.20261023 (`3ec6363`) y no
+  se toca; `stateVersion` no cambia.
+- **Kernel 6.18.70 en vez del pin 6.18.13:** conservar `inputs.kernel`
+  (6.18.13 de 26.05) con NixOS 26.11 falló primero por atributos que el nuevo
+  módulo espera (`buildDTBs`/`target`) y luego al construir
+  `linux-zen-6.18.13-modules` (`cp: cannot stat modules.cer`). Se elimina el
+  pin `[inputs.kernel]` y ambos hosts usan `boot.kernelPackages =
+  pkgs.linuxPackages_6_18` (6.18.70, LTS de 26.11), misma línea 6.18 que
+  soporta NVIDIA 570 (D8).
+- **initrd:** NixOS 26.11 eliminó el initrd scripted y la opción
+  `boot.initrd.systemd.enable` ya no tiene efecto; se quita de
+  `modules/features/bootloader/_impl/system.nix` (systemd es el único initrd).

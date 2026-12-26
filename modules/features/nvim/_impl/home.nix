@@ -19,6 +19,8 @@
 #     shfmt, gofmt (pkg go), google-java-format, taplo, prettier,
 #     racket (raco fmt) y wrappers propios de pkgs: cl-indentify
 #     (Common Lisp) y prolog-formatter (Prolog stdout, definidos abajo).
+#   - Markdown: latex2text (pyLaTeXenc) para las fórmulas LaTeX de
+#     render-markdown.nvim.
 #   - Utilidades: ripgrep, fd (búsqueda), curl, git
 #   - Portapapeles: wl-clipboard, xclip
 #
@@ -148,6 +150,7 @@ let
     google-java-format                   # Java
     taplo                                # TOML
     prettier                             # Markdown/JS/TS/JSON/YAML/CSS/HTML
+    python3Packages.pylatexenc           # Markdown: latex2text para fórmulas (render-markdown)
     racket                               # Racket (raco fmt; requiere `raco pkg install fmt`)
     cl-indentify                         # Common Lisp (definido arriba, ver clSourceRegistry)
     prolog-formatter                     # Prolog stdout (definido arriba, requiere lsp-server-src)

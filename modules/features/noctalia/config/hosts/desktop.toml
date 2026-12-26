@@ -19,6 +19,7 @@ community_ids = [
     "vscode",
     "sioyek",
     "zathura",
+    "papirus-icons",
 ]
 
 [widget.clock]

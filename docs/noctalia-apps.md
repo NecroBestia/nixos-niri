@@ -231,3 +231,20 @@ Elegido por el usuario: **B + E′**. Cambios aplicados:
 - El perfil activo es `4xm81sjl.default`; el hardening de `firefox.nix` no se
   toca. Los sitios web siguen con Dark Reader; Pywalfox tiñe chrome, pestañas,
   menús, nueva pestaña y PDF viewer.
+
+### Papirus Icons (2026-12-24)
+
+- Re-habilita el template community `papirus-icons` en `hosts/desktop.toml` y
+  `hosts/notebook.toml` (T3.6 lo había quitado por el choque con el icon theme
+  de HM; ver D18). El template aplica la paleta a los iconos de carpeta de
+  `~/.local/share/icons/Papirus{,-Dark,-Light}` y fija por gsettings el
+  `icon-theme` (`Papirus-Dark` o `Papirus-Light` según la luminancia del
+  surface).
+- Causa de "las carpetas no cambian": el template estaba deshabilitado y los
+  symlinks de `folder.svg` quedaron congelados en el último color aplicado
+  (`black`, 13-dic). Tras re-habilitarlo y hacer `hm-switch`, la paleta actual
+  (`source_color #917257`) mapea a `brown` y los symlinks `22/24/32/48/64`
+  apuntan a `folder-brown.svg`; `state.toml` lista `papirus-icons` en
+  `applied_community_ids`. La caché `icon-theme.cache` no se regenera porque
+  `gtk-update-icon-cache` no está en el PATH de Noctalia (no afecta el mapeo
+  nombre→archivo).

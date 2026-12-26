@@ -6,8 +6,8 @@ flake-parts e import-tree; cada capacidad vive en una **feature** auto-importada
 
 | Host | Descripción |
 |---|---|
-| **desktop** | PC sobremesa, NVIDIA 570 (GTX 970), dual-boot, kernel 6.18.13 pineado |
-| **notebook** | ThinkPad, batería/thermal, USB fix del kernel pineado |
+| **desktop** | PC sobremesa, NVIDIA 570 (GTX 970), dual-boot, kernel LTS 6.18 (6.18.70, nixpkgs 26.11) |
+| **notebook** | ThinkPad, batería/thermal, kernel LTS 6.18 (misma línea que el fix USB) |
 
 ## Estructura
 
@@ -16,7 +16,7 @@ nixFlake-tack/
 ├── flake.nix                  # wiring: tack + flake-parts + import-tree
 ├── flake.lock                 # vacío a propósito: los inputs viven en .tack/
 ├── .tack/
-│   ├── pins.toml              # 21 pins: 6 con rev exacta (5 system+kernel); 15 en rama (noctalia/apps/skills)
+│   ├── pins.toml              # 18 pins: nixpkgs 26.11, HM release-26.11, apps/skills/Noctalia
 │   ├── pins.lock.json         # narHash resueltos
 │   └── default.nix            # (import ./.tack) { } → inputs
 ├── modules/
@@ -48,8 +48,8 @@ hm-switch     # home-manager switch --flake ~/nixFlake-tack#"necro@$HOSTNAME"
 sys-switch    # sudo nixos-rebuild switch --flake ~/nixFlake-tack#$HOSTNAME
 
 # Pins (tack 2.0, instalado por la feature tack)
-tack look                  # estado de los 21 pins
-tack update system         # mueve system (noctalia en rama; el resto rev exacta: unchanged)
+tack look                  # estado de los 18 pins
+tack update system         # mueve nixpkgs (nixos-26.11), home-manager (release-26.11) y el resto del grupo
 tack update noctalia       # mueve solo Noctalia a la última main
 tack update apps           # mueve apps (rama) a la última rev de su repo
 tack update skills         # mueve skills (rama) a la última rev de su repo
@@ -65,9 +65,14 @@ nix flake check
 ./tests/plan-check.sh                 # suite completa (builds + paridad)
 ```
 
-- **Kernel fijado por rev:** `inputs.kernel` está en 6.18.13 con `?rev=` exacta
-  (D8); NVIDIA 570 (Maxwell) solo soporta hasta la línea 6.18. No mover kernel
-  y driver por separado; validar con `nvidia-smi` en desktop.
+- **Kernel LTS 6.18 de nixpkgs 26.11:** ambos hosts usan
+  `pkgs.linuxPackages_6_18` (6.18.70); el pin `inputs.kernel` 6.18.13 se quitó
+  porque NixOS 26.11 rompe al mezclarlo (D19). NVIDIA 570 (Maxwell) solo
+  soporta hasta la línea 6.18 (D8); no mover a 6.19+ sin actualizar driver y
+  validar con `nvidia-smi` en desktop.
+- **tack sin pin propio:** la feature usa
+  `inputs.unstable.legacyPackages.<sys>.tack` (nixpkgs-unstable, cacheado) en
+  vez de un input `tack` dedicado (D19).
 - **Nunca `nix flake update`:** los inputs se gestionan con tack. `flake.lock`
   queda vacío porque tack inyecta los pins en evaluación.
 - **Staging:** `git add -A` antes de cualquier `nix build`/`eval` (los flakes
@@ -114,16 +119,16 @@ la ruta explícita:
 - `settings.toml` de Noctalia puede conservar claves/plantillas viejas y ganar
   sobre la config curada; `noctalia-capture` las muestra. Limpiarlas tras el
   primer switch (T5.3).
-- Los 6 pins con `?rev=` exacta (`nixpkgs`, `nixpkgs-noctalia`, `home-manager`,
-  `flake-parts`, `import-tree` y `kernel`) reportan `unchanged`; mover revs
-  exige editar el pin (D7). Los 15 en rama (`noctalia`, los 4 de `apps` y los
-  10 de `skills`) siguen la rama por defecto de su repo sin freeze: `tack
-  update system|apps|skills` (o `<pin>` nombrado) los mueven a la última rev
-  (D15, D17). `unstable`, `opencode` y `dsh` apuntan los tres a
+- 18 pins: `nixpkgs` sigue `nixos-26.11` y `home-manager` sigue
+  `release-26.11` (D19); el kernel ya no es pin: se usa `linuxPackages_6_18`
+  (6.18.70) de nixpkgs 26.11. `nixpkgs-noctalia`, `flake-parts` e `import-tree`
+  usan URL `?...` con rev en lock; `noctalia`, `unstable`, `opencode`, `dsh` y
+  los 9 `skills` siguen su rama sin freeze: `tack update system|apps|skills`
+  (o `<pin>` nombrado) los mueven a la última rev (D15, D17, D19). `unstable`,
+  `opencode` y `dsh` apuntan los tres a
   `github:NixOS/nixpkgs/nixpkgs-unstable` (rama de canal construida por Hydra,
   cacheada) y resuelven a la misma rev (D16). `noctalia` sigue
-  `github:noctalia-dev/noctalia` y su `nixpkgs` sigue `nixpkgs-noctalia` (rev
-  exacta).
+  `github:noctalia-dev/noctalia` y su `nixpkgs` sigue `nixpkgs-noctalia`.
 - `tack freeze` escribe `frozen = "<rev>"`; el repo no usa `frozen = true`.
 - `tack update` de pins en rama consulta la API de GitHub; sin token el límite
   anónimo (60/h) devuelve 403. El alias `tack` del shell inyecta

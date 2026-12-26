@@ -345,10 +345,14 @@ task_T1_3() {
   if ! have .tack/pins.toml; then return; fi
   local n
   n="$(grep -cE '^\[inputs\.' .tack/pins.toml)"
-  assert_eq "21 pins" "$n" "21"
-  assert_grep "rev nixpkgs" '08d3a97586f6b6343b3b5e799980773629432610' .tack/pins.toml
-  assert_grep "rev nixpkgs-noctalia" '3ec636362e1816bc2f0888fa0fa2c69f1bc9e504' .tack/pins.toml
-  assert_grep "rev kernel" 'd756e131ad4cc63b6e0dde373fbae0ce4ce9d683' .tack/pins.toml
+  assert_eq "18 pins" "$n" "18"
+  assert_grep "nixpkgs sigue nixos-26.11" '^url = "github:NixOS/nixpkgs/nixos-26.11"$' .tack/pins.toml
+  assert_grep "nixpkgs 26.11 en lock" '"rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d"' .tack/pins.lock.json
+  assert_grep "home-manager sigue release-26.11" '^url = "github:nix-community/home-manager/release-26.11"$' .tack/pins.toml
+  assert_grep "home-manager release en lock" '"rev": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1"' .tack/pins.lock.json
+  assert_grep "nixpkgs-noctalia en lock" '"rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504"' .tack/pins.lock.json
+  assert_not_grep "kernel sin pin" '^\[inputs\.kernel\]' .tack/pins.toml
+  assert_not_grep "kernel fuera del lock" '"kernel": \{' .tack/pins.lock.json
   assert_not_grep "noctalia sin rev fija" '8682987d4727463429625073a62c0e96ad10b61e' .tack/pins.toml
   assert_grep "noctalia sigue repo" '^url = "github:noctalia-dev/noctalia"$' .tack/pins.toml
   assert_grep "noctalia en lock" '"noctalia": \{' .tack/pins.lock.json
@@ -358,17 +362,17 @@ task_T1_3() {
   assert_not_grep "opencode sin rev fija" 'a0afafe4d69778808bdfa2164fb44fe1e5f0e84e' .tack/pins.toml
   assert_not_grep "tack sin rev fija" '9402a3b42d9638ab71c08a074e4755730ecb7a61' .tack/pins.toml
   assert_grep "apps siguen nixpkgs-unstable" '^url = "github:NixOS/nixpkgs/nixpkgs-unstable"$' .tack/pins.toml
-  assert_grep "tack sigue repo" '^url = "github:manic-systems/tack"$' .tack/pins.toml
+  assert_not_grep "tack sin pin dedicado" '^\[inputs\.tack\]' .tack/pins.toml
   assert_grep "dsh en lock" '"dsh": \{' .tack/pins.lock.json
   assert_grep "opencode en lock" '"opencode": \{' .tack/pins.lock.json
-  assert_grep "tack en lock" '"tack": \{' .tack/pins.lock.json
+  assert_not_grep "tack fuera del lock" '"tack": \{' .tack/pins.lock.json
   local fetch nar
   fetch="$(grep -cE '^type = "fetch"' .tack/pins.toml)"
-  assert_eq "10 skills fetch" "$fetch" "10"
+  assert_eq "9 skills fetch" "$fetch" "9"
   nar="$(grep -c 'narHash' .tack/pins.lock.json)"
-  if [ "$nar" -ge 21 ]; then pass "lock con narHash ($nar)"; else fail "lock sin narHash suficientes ($nar)"; fi
+  if [ "$nar" -ge 18 ]; then pass "lock con narHash ($nar)"; else fail "lock sin narHash suficientes ($nar)"; fi
   assert_grep "grupo apps" 'group = "apps"' .tack/pins.toml
-  assert_grep "grupo hardware" 'group = "hardware"' .tack/pins.toml
+  assert_not_grep "sin pin en grupo hardware" 'group = "hardware"' .tack/pins.toml
   assert_grep "grupo skills" 'group = "skills"' .tack/pins.toml
 }
 
@@ -395,7 +399,7 @@ task_T1_4() {
   assert_grep "base-home importa shared" 'home-manager/shared/default\.nix' modules/features/base-home/default.nix
   assert_not_grep "hosts ya no importan shared" 'shared/default\.nix' nixos/hosts home-manager/hosts
   assert_not_grep "pins viejos renombrados" 'inputs\.(nixpkgs-kernel|nixpkgs-dsh|nixpkgs-opencode|nixpkgs-unstable)' nixos home-manager
-  assert_grep "usa inputs.kernel" 'inputs\.kernel' nixos/hosts
+  assert_grep "kernel LTS 6.18 de 26.11" 'linuxPackages_6_18' nixos/hosts
   assert_grep "usa inputs.dsh" 'inputs\.dsh' modules/features/dsh/_impl/home.nix
   assert_grep "usa inputs.opencode" 'inputs\.opencode' modules/features/opencode/_impl/home.nix
   local hits bad
@@ -423,7 +427,8 @@ task_T1_5() {
   assert_grep "clave manic" 'cache\.manic\.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=' modules/features/tack/default.nix
   assert_grep "extra-substituters" 'extra-substituters' modules/features/tack/default.nix
   assert_grep "tack enable" 'programs\.tack\.enable = true' modules/features/tack/default.nix
-  assert_grep "tack 2.0 pin dedicado" 'inputs\.tack\.packages' modules/features/tack/default.nix
+  assert_grep "tack 2.0 de nixpkgs-unstable" 'inputs\.unstable\.legacyPackages.*\.tack' modules/features/tack/default.nix
+  assert_not_grep "sin pin tact dedicado" 'inputs\.tack\.packages' modules/features/tack/default.nix
   assert_grep "desktop incluye tack" 'self\.nixosModules\.tack' modules/hosts/desktop.nix
   assert_grep "notebook incluye tack" 'self\.nixosModules\.tack' modules/hosts/notebook.nix
   if [ "$FAIL" -eq "$start" ] && heavy "T1.5 eval/build"; then
@@ -813,7 +818,7 @@ task_T5_3() {
   local sys; sys="$(readlink /run/current-system 2>/dev/null)"
   case "$sys" in *nixos-system*) pass "sistema actual NixOS" ;; *) fail "sin sistema actual" ;; esac
   local k; k="$(uname -r)"
-  case "$k" in *6.18.13*) pass "kernel 6.18.13 ($k)" ;; *) fail "kernel inesperado: $k" ;; esac
+  case "$k" in *6.18.*) pass "kernel 6.18 ($k)" ;; *) fail "kernel inesperado: $k" ;; esac
   if command -v nvidia-smi >/dev/null && nvidia-smi >/dev/null 2>&1; then pass "nvidia-smi"; else fail "nvidia-smi"; fi
   if audio_ok; then pass "audio (pactl/wpctl/pw-cli)"; else fail "audio (pactl/wpctl/pw-cli)"; fi
   if [ -z "$(git status --porcelain)" ]; then pass "repo limpio tras uso"; else fail "repo sucio tras uso"; fi
@@ -828,7 +833,7 @@ task_T5_4() {
   runtime_mode "T5.4 smoke notebook" || return
   if [ "$(hostname)" != "notebook" ]; then skip "no estamos en notebook"; return; fi
   local k; k="$(uname -r)"
-  case "$k" in *6.18.13*) pass "kernel 6.18.13 ($k)" ;; *) fail "kernel inesperado: $k" ;; esac
+  case "$k" in *6.18.*) pass "kernel 6.18 ($k)" ;; *) fail "kernel inesperado: $k" ;; esac
   if audio_ok; then pass "audio"; else fail "audio"; fi
   if [ -z "$(git -C "$ROOT" status --porcelain)" ]; then pass "repo limpio"; else fail "repo sucio"; fi
   if noctalia config validate >/dev/null 2>&1; then pass "noctalia config validate"; else fail "noctalia config validate"; fi

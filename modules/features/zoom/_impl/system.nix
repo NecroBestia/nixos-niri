@@ -33,7 +33,7 @@ in {
   config = lib.mkIf cfg.enable {
     boot = {
       kernelModules = [ "v4l2loopback" ];
-      # Compilado contra el kernel pinneado del equipo (desktop: zen).
+      # Compilado contra el kernel del equipo (linuxPackages_6_18, D19).
       extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
       # video_nr=10: /dev/video10 (no choca con cámaras reales).
       # exclusive_caps=1: requerido por la Virtual Camera de OBS.

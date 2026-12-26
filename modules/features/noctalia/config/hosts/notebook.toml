@@ -14,6 +14,7 @@ community_ids = [
     "pywalfox",
     "vscode",
     "zathura",
+    "papirus-icons",
 ]
 
 [audio]
