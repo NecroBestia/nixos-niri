@@ -31,14 +31,33 @@ builtin_ids = [
     "gtk3",
     "gtk4",
     "niri",
-    "kitty",
     "qt",
 ]
 
 [theme.templates.user.nvim-base16]
 output_path = "/home/necro/.config/nvim/lua/noctalia.lua"
 input_path = "templates/nvim-base16.lua"
-post_hook = "pkill -SIGUSR1 nvim"
+post_hook = "pkill -SIGUSR1 nvim 2>/dev/null || true"
+
+# kitty: reemplaza el builtin (cuyo apply.sh hace touch sobre kitty.conf, que
+# es read-only de HM, y falla). Solo genera el artefacto y recarga kitty.
+[theme.templates.user.kitty]
+output_path = "/home/necro/.config/kitty/themes/noctalia.conf"
+input_path = "templates/kitty.conf"
+post_hook = "pkill -USR1 kitty 2>/dev/null || true"
+
+# Starship: config completa + paleta en un solo archivo generado (Starship no
+# tiene include). Reescribe ~/.config/starship.toml en cada cambio de paleta.
+[theme.templates.user.starship]
+output_path = "/home/necro/.config/starship.toml"
+input_path = "templates/starship.toml"
+
+# btop: artefacto de tema dedicado; btop.conf es de HM y apunta a "noctalia".
+# El wildcard en pkill evita fallar si btop no está corriendo.
+[theme.templates.user.btop]
+output_path = "/home/necro/.config/btop/themes/noctalia.theme"
+input_path = "templates/btop.theme"
+post_hook = "pkill -SIGUSR2 -x btop 2>/dev/null || true"
 
 [shell]
 corner_radius_scale = 0
@@ -49,7 +68,7 @@ polkit_agent = true
 date_format = "%A, %x"
 clipboard_history_max_entries = 100
 clipboard_enabled = true
-font_family = "JetBrainsMono Nerd Font"
+font_family = "Inter"
 shared_gl_context = true
 
 [shell.panel]
@@ -145,7 +164,7 @@ cpu_poll_seconds = 2.0
 enabled = true
 
 [hooks]
-wallpaper_changed = "noctalia msg templates-apply; sleep 2; kill -SIGUSR1 $(pidof kitty 2>/dev/null); pkill -SIGUSR1 nvim; niri msg action load-config-file"
+wallpaper_changed = "noctalia msg templates-apply; sleep 2; pkill -USR1 kitty 2>/dev/null || true; pkill -SIGUSR1 nvim 2>/dev/null || true; niri msg action load-config-file"
 
 [widget.bar]
 type = "raycursive/niri-displays:bar"

@@ -14,10 +14,12 @@ builtin = "Ayu"
 
 [theme.templates]
 community_ids = [
+    "pywalfox",
     "discord",
     "vscode",
     "sioyek",
     "zathura",
+    "papirus-icons",
 ]
 
 [widget.clock]

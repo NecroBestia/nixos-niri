@@ -5,7 +5,7 @@
 > el historial de fixes aplicados a este host.
 >
 > Host: `desktop` · GPU: GeForce GTX 970 (GM204, Maxwell) · Driver: 570.195.03
-> Kernel: linuxPackages_zen 6.18.13 (pinneado vía `nixpkgs-kernel`).
+> Kernel: linuxPackages_6_18 6.18.70 (nixpkgs 26.11, D19).
 > Última actualización: 2026-08-24.
 
 ---

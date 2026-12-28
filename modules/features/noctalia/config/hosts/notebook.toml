@@ -11,8 +11,10 @@ builtin = "Kanagawa"
 
 [theme.templates]
 community_ids = [
+    "pywalfox",
     "vscode",
     "zathura",
+    "papirus-icons",
 ]
 
 [audio]

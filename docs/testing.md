@@ -47,7 +47,7 @@ Requiere aplicar la generación real; no lo corre la suite sin `--runtime`.
    - niri arranca; `~/.config/niri/noctalia.kdl` existe (lo genera Noctalia).
    - barra/launcher/ajustes de Noctalia; `noctalia config validate`.
    - audio (`wpctl status`; `pactl` si existe), bluetooth, red, montajes.
-   - `nvidia-smi` (desktop) y `uname -r` = 6.18.13.
+   - `nvidia-smi` (desktop) y `uname -r` = 6.18.x (6.18.70, `linuxPackages_6_18`).
    - steam, kitty, nvim, firefox, zathura/sioyek (tema cargado).
    - `opencode` TUI: 14 skills y 10 plugins; `dsh` arranca.
    - Cambiar wallpaper desde Noctalia y comprobar:
@@ -83,7 +83,7 @@ En un clon desechable para no mover los pins del repo:
 
 ```bash
 git clone ~/nixFlake-tack /tmp/tack-drill && cd /tmp/tack-drill
-tack look                      # 21 pins: 6 con rev (system+kernel), 15 en rama (noctalia+apps+skills)
+tack look                      # 18 pins: nixpkgs 26.11, HM release-26.11; resto en rama/lock
 tack update apps               # mueve el grupo apps a la última rev de su rama
 tack undo                      # revierte al estado anterior
 tack freeze <pin>              # opcional: congela un pin (escribe frozen="<rev>")
@@ -100,5 +100,5 @@ Notas medidas en el drill (2026-12-12):
   mover revs requiere cambiar la URL a un canal/rama (decisión D7) o editar el
   pin; no hay deriva automática. Los grupos `apps` y `skills` (rama, sin freeze,
   D15) se mueven con `tack update apps`/`tack update skills` o nombrando el pin.
-- `tack freeze kernel` reescribe el pin como `frozen = "<rev>"` (no `true`).
+- `tack freeze <pin>` reescribe el pin como `frozen = "<rev>"` (no `true`).
   El repo no usa `frozen = true`; no ejecutar `tack freeze` sobre el repo.

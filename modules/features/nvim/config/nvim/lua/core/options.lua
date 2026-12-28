@@ -45,7 +45,7 @@ opt.undodir = vim.fn.stdpath("data") .. "/undodir"
 -- Portapapeles e interfaz
 opt.clipboard = "unnamedplus"
 opt.isfname:append("@-@")
-opt.guicursor = "" -- mantiene el cursor del terminal sin estilos por modo
+opt.guicursor = "n-v-c:block-Cursor" -- mantiene el cursor del terminal sin estilos por modo
 opt.scrolloff = 8 -- margen de 8 líneas arriba/abajo del cursor
 
 opt.colorcolumn = "0"

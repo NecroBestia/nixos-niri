@@ -190,3 +190,61 @@ Elegido por el usuario: **B + E′**. Cambios aplicados:
 
 `noctalia config validate` da "Config is valid" para ambas composiciones
 (common+desktop y common+notebook).
+
+## 8. Ricing (2026-12-20)
+
+- **Starship:** user template `starship` (`config/templates/starship.toml`) →
+  `/home/necro/.config/starship.toml`; genera el preset `bracketed-segments`
+  completo (`format = "$all"`) con los colores ANSI del preset mapeados a
+  `[palettes.noctalia]` (tokens Material del wallpaper). Sin hook: Starship
+  relee el archivo en cada prompt.
+- **btop:** feature `modules/features/btop` con `btop.conf` read-only y
+  `color_theme = "noctalia"`; user template `btop` →
+  `~/.config/btop/themes/noctalia.theme` + `SIGUSR2` si está abierto.
+- **kitty:** pasa de builtin a user template (`templates/kitty.conf`) porque el
+  builtin 5.8.0 hace `touch` sobre `kitty.conf` read-only y falla. Se limpió
+  `applied_builtin_ids` en `state.toml` para no repetir el undo hook fallido.
+- **Qt:** `qt.platformTheme.name = "qtct"`; `qt5ct.conf`/`qt6ct.conf` (HM)
+  usan `Fusion`, `custom_palette = true`, `color_scheme_path` a los
+  `colors/noctalia.conf` que genera el builtin `qt`, e iconos `Papirus-Dark`.
+  El plugin de qt6ct registra las claves `["qt6ct","qt5ct"]`, por lo que
+  `QT_QPA_PLATFORMTHEME=qt5ct` aplica a Qt5 y Qt6. Requiere re-login para que
+  la sesión de niri herede la variable nueva.
+- **Fuente/iconos:** `Inter` para UI (fontconfig HM + GTK + Qt + Noctalia),
+  `JetBrainsMono Nerd Font Mono` para monoespaciado, `Papirus-Dark` en GTK/Qt.
+- **Neovim:** `mini.statusline` con layout compacto y acento de modo;
+  `toggleterm` flotante centrado al 82%×76%, borde redondeado del tema,
+  winbar y `<leader>th`; `render-markdown` con headings full-width, viñetas
+  finas, tablas redondeadas y citas/separadores explícitos.
+
+### Firefox / Pywalfox (2026-12-20)
+
+- Template community `pywalfox` habilitado en `hosts/desktop.toml` y
+  `hosts/notebook.toml`: escribe `~/.cache/wal/colors.json` con tokens de la
+  paleta del wallpaper y dispara el `post_action = "firefox-theme"` de
+  Noctalia (host nativo; no requiere `python-pywalfox`).
+- Requiere la extensión **Pywalfox** en Firefox (`pywalfox@frewacom.org`,
+  https://addons.mozilla.org/firefox/addon/pywalfox/). En el primer apply
+  Noctalia instala `~/.mozilla/native-messaging-hosts/pywalfox.json`; reiniciar
+  Firefox una vez después de instalar la extensión. Luego
+  `noctalia firefox-theme update` empuja los colores a los perfiles abiertos.
+- El perfil activo es `4xm81sjl.default`; el hardening de `firefox.nix` no se
+  toca. Los sitios web siguen con Dark Reader; Pywalfox tiñe chrome, pestañas,
+  menús, nueva pestaña y PDF viewer.
+
+### Papirus Icons (2026-12-24)
+
+- Re-habilita el template community `papirus-icons` en `hosts/desktop.toml` y
+  `hosts/notebook.toml` (T3.6 lo había quitado por el choque con el icon theme
+  de HM; ver D18). El template aplica la paleta a los iconos de carpeta de
+  `~/.local/share/icons/Papirus{,-Dark,-Light}` y fija por gsettings el
+  `icon-theme` (`Papirus-Dark` o `Papirus-Light` según la luminancia del
+  surface).
+- Causa de "las carpetas no cambian": el template estaba deshabilitado y los
+  symlinks de `folder.svg` quedaron congelados en el último color aplicado
+  (`black`, 13-dic). Tras re-habilitarlo y hacer `hm-switch`, la paleta actual
+  (`source_color #917257`) mapea a `brown` y los symlinks `22/24/32/48/64`
+  apuntan a `folder-brown.svg`; `state.toml` lista `papirus-icons` en
+  `applied_community_ids`. La caché `icon-theme.cache` no se regenera porque
+  `gtk-update-icon-cache` no está en el PATH de Noctalia (no afecta el mapeo
+  nombre→archivo).

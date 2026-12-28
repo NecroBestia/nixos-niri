@@ -7,21 +7,7 @@
 #   - Sin virtualización (vm.libvirtd = false).
 #   - Sin opensnitch (services.opensnitch.enable = false).
 #===================================================================
-{ config, pkgs, lib, inputs, ... }:
-
-let
-  #-----------------------------------------------------------------
-  # Kernel pinneado (input kernel)
-  #-----------------------------------------------------------------
-  # MOTIVO: el kernel zen 7.1.2 de nixpkgs 26.05 provocaba un oops del
-  # kernel (execmem_free/load_module) en el primer hotplug USB, dejando
-  # al GameSir-K1 sin permisos en /dev/input. Se usa el mismo kernel
-  # pinneado (6.18.13 zen, rev d756e13) que el desktop.
-  pkgs-kernel = import inputs.kernel {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    config.allowUnfree = true;
-  };
-in
+{ config, pkgs, lib, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -95,8 +81,10 @@ in
   #-----------------------------------------------------------------
   # KERNEL
   #-----------------------------------------------------------------
-  # Kernel pinneado de nixpkgs-kernel (6.18.13 zen), igual que el desktop.
-  boot.kernelPackages = pkgs.linuxPackagesFor pkgs-kernel.linuxPackages_zen.kernel;
+  # Kernel LTS 6.18 de nixpkgs 26.11 (6.18.70), misma línea 6.18 que el
+  # kernel zen 6.18.13 que evitaba el oops del hotplug USB (documentado
+  # en el historial; el zen 7.1.x de 26.05 sí lo provocaba).
+  boot.kernelPackages = pkgs.linuxPackages_6_18;
 
   # Fallback: si un worker de udev vuelve a morir procesando el GameSir,
   # esta regla asegura dueño/grupo/permisos correctos en sus nodos input.

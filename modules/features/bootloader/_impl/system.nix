@@ -11,8 +11,8 @@
 # plymouth.enable = false: Desactiva la pantalla de carga animada
 # (evita parpadeos con NVIDIA + initrd systemd).
 #
-# initrd.systemd.enable = true: Usa systemd en el initrd
-# (mejor manejo de montajes y dependencias en arranque temprano).
+# initrd systemd: desde NixOS 26.11 es el único initrd disponible
+# (el initrd scripted fue eliminado); no hace falta opción explícita.
 #===================================================================
 { ... }: {
   boot.loader = {
@@ -27,6 +27,4 @@
 
   boot.supportedFilesystems = [ "ntfs3" ];
   boot.plymouth.enable = false;
-
-  boot.initrd.systemd.enable = true;
 }

@@ -131,15 +131,31 @@ in {
   };
 
   #-----------------------------------------------------------------
+  # FUENTES — Inter para UI, JetBrainsMono NF para terminal/código
+  #-----------------------------------------------------------------
+  # HM (standalone) escribe ~/.config/fontconfig/fonts.conf y el perfil
+  # aporta share/fonts; el sistema ya provee Noto/CJK/emoji y JetBrainsMono.
+  fonts.fontconfig = {
+    enable = true;
+    defaultFonts = {
+      sansSerif = [ "Inter" "Noto Sans" "Noto Sans CJK SC" "Noto Color Emoji" ];
+      serif = [ "Noto Serif" "Noto Serif CJK SC" "Noto Color Emoji" ];
+      monospace = [ "JetBrainsMono Nerd Font Mono" "JetBrainsMono Nerd Font" "Noto Sans Mono" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
+  };
+
+  #-----------------------------------------------------------------
   # APARIENCIA (GTK + Qt + DConf)
   #-----------------------------------------------------------------
-  # Noctalia maneja colores GTK vía templates built-in (gtk.css).
-  # Home-manager agrega gtk-application-prefer-dark-theme=1 en
-  # settings.ini que Noctalia no toca, más dconf color-scheme.
+  # Noctalia maneja colores GTK vía template builtin (noctalia.css). HM
+  # despliega gtk.css read-only que solo importa el artefacto, más la fuente
+  # y el tema de iconos. Papirus-Dark se usa en GTK y Qt (qtctSettings).
   gtk = {
     enable = true;
     colorScheme = "dark";
-    iconTheme = { name = "Colloid"; package = pkgs.colloid-icon-theme; };
+    font = { name = "Inter"; size = 11; };
+    iconTheme = { name = "Papirus-Dark"; package = pkgs.papirus-icon-theme; };
   };
 
   # Modelo B (T3.5): gtk.css es de HM y solo importa el artefacto generado
@@ -147,12 +163,38 @@ in {
   home.file.".config/gtk-3.0/gtk.css".text = "@import url(\"noctalia.css\");";
   home.file.".config/gtk-4.0/gtk.css".text = "@import url(\"noctalia.css\");";
 
+  # Qt dinámico vía qt5ct/qt6ct: el template builtin `qt` de Noctalia genera
+  # colors/noctalia.conf para ambos; qtct lo carga con custom_palette=true.
+  # Fusion + la paleta de qtct evita depender de adwaita-qt. QT_QPA_PLATFORMTHEME
+  # queda en qt5ct; el plugin de qt6ct registra las claves ["qt6ct","qt5ct"].
   qt = {
     enable = true;
-    platformTheme.name = "gtk3";
-    style = {
-      name = "adwaita-dark";
-      package = pkgs.adwaita-qt6;
+    platformTheme.name = "qtct";
+    qt5ctSettings = {
+      Appearance = {
+        style = "Fusion";
+        custom_palette = true;
+        color_scheme_path = "${config.xdg.configHome}/qt5ct/colors/noctalia.conf";
+        standard_dialogs = "xdgdesktopportal";
+        icon_theme = "Papirus-Dark";
+      };
+      Fonts = {
+        general = ''"Inter,11"'';
+        fixed = ''"JetBrainsMono Nerd Font Mono,11"'';
+      };
+    };
+    qt6ctSettings = {
+      Appearance = {
+        style = "Fusion";
+        custom_palette = true;
+        color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/noctalia.conf";
+        standard_dialogs = "xdgdesktopportal";
+        icon_theme = "Papirus-Dark";
+      };
+      Fonts = {
+        general = ''"Inter,11"'';
+        fixed = ''"JetBrainsMono Nerd Font Mono,11"'';
+      };
     };
   };
 
@@ -166,76 +208,9 @@ in {
   };
 
   #-----------------------------------------------------------------
-  # XDG — MIME y Entradas de Escritorio
+  # XDG — Directorios de Usuario
   #-----------------------------------------------------------------
   xdg = {
-    mimeApps = {
-      enable = true;
-      defaultApplications = {
-        # Navegador
-        "x-scheme-handler/http"  = [ "firefox.desktop" ];
-        "x-scheme-handler/https" = [ "firefox.desktop" ];
-        "text/html"              = [ "firefox.desktop" ];
-
-        # Archivos
-        "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
-
-        # Texto y código
-        "text/plain"            = [ "nvim.desktop" ];
-        "text/markdown"         = [ "nvim.desktop" ];
-        "application/json"      = [ "nvim.desktop" ];
-        "application/xml"       = [ "nvim.desktop" ];
-        "application/x-yaml"    = [ "nvim.desktop" ];
-        "text/x-nix"            = [ "nvim.desktop" ];
-        "text/x-python"         = [ "nvim.desktop" ];
-        "text/x-shellscript"    = [ "nvim.desktop" ];
-
-        # PDF
-        "application/pdf" = [ "org.pwmt.zathura.desktop" "firefox.desktop" ];
-
-        # Imágenes
-        "image/png"    = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/jpeg"   = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/webp"   = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/gif"    = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/svg+xml"= [ "org.nomacs.ImageLounge.desktop" ];
-        "image/bmp"    = [ "org.nomacs.ImageLounge.desktop" ];
-        "image/tiff"   = [ "org.nomacs.ImageLounge.desktop" ];
-
-        # Audio
-        "audio/mpeg"      = [ "vlc.desktop" ];
-        "audio/ogg"       = [ "vlc.desktop" ];
-        "audio/flac"      = [ "vlc.desktop" ];
-        "audio/wav"       = [ "vlc.desktop" ];
-        "audio/x-m4a"     = [ "vlc.desktop" ];
-        "audio/x-matroska"= [ "vlc.desktop" ];
-
-        # Video
-        "video/mp4"       = [ "vlc.desktop" ];
-        "video/mpeg"      = [ "vlc.desktop" ];
-        "video/x-matroska"= [ "vlc.desktop" ];
-        "video/webm"      = [ "vlc.desktop" ];
-        "video/avi"       = [ "vlc.desktop" ];
-        "video/x-msvideo" = [ "vlc.desktop" ];
-        "video/quicktime" = [ "vlc.desktop" ];
-      };
-    };
-
-    desktopEntries = {
-      xterm = { name = "XTerm"; exec = "xterm"; noDisplay = true; };
-      nvim = {
-        name = "Neovim";
-        icon = "nvim";
-        genericName = "Text Editor";
-        exec = "${MyTerminal} -e nvim %F";
-        terminal = false;
-        categories = [ "Utility" "TextEditor" ];
-        mimeType = [ "text/plain" "text/markdown" ];
-      };
-      vim  = { name = "Vim";  exec = "vim";  noDisplay = true; };
-      gvim = { name = "GVim"; exec = "gvim"; noDisplay = true; };
-    };
-
     # xdg-user-dirs: nombres de carpetas en inglés (Downloads, Documents, etc.)
     userDirs = {
       enable = true;

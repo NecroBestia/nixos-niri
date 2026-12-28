@@ -7,15 +7,15 @@
 nixpkgs = ["nixpkgs", "nixpkgs-stable", "nixpkgs-unstable"]
 
 [inputs.nixpkgs]
-url = "github:NixOS/nixpkgs?rev=08d3a97586f6b6343b3b5e799980773629432610"
+url = "github:NixOS/nixpkgs/nixos-26.11"
 group = "system"
 
 [inputs.nixpkgs-noctalia]
-url = "github:NixOS/nixpkgs?rev=3ec636362e1816bc2f0888fa0fa2c69f1bc9e504"
+url = "github:NixOS/nixpkgs?"
 group = "system"
 
 [inputs.home-manager]
-url = "github:nix-community/home-manager?rev=24f2190587513b9c2f73db112a17844ae912d965"
+url = "github:nix-community/home-manager/release-26.11"
 follows = { nixpkgs = "nixpkgs" }
 group = "system"
 
@@ -25,11 +25,11 @@ follows = { nixpkgs = "nixpkgs-noctalia" }
 group = "system"
 
 [inputs.flake-parts]
-url = "github:hercules-ci/flake-parts?rev=63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc"
+url = "github:hercules-ci/flake-parts?"
 group = "system"
 
 [inputs.import-tree]
-url = "github:denful/import-tree?rev=eb1b52eaecc57f7c136d07ae8a93e724dfecac46"
+url = "github:denful/import-tree?"
 group = "system"
 
 [inputs.unstable]
@@ -45,15 +45,6 @@ frozen = false
 [inputs.dsh]
 url = "github:NixOS/nixpkgs/nixpkgs-unstable"
 group = "apps"
-frozen = false
-
-[inputs.tack]
-url = "github:manic-systems/tack"
-group = "apps"
-
-[inputs.kernel]
-url = "github:NixOS/nixpkgs?rev=d756e131ad4cc63b6e0dde373fbae0ce4ce9d683"
-group = "hardware"
 frozen = false
 
 [inputs.nixos-skill]
@@ -86,11 +77,6 @@ type = "fetch"
 group = "skills"
 frozen = false
 
-[inputs.tutiendaweb-public]
-url = "github:MaxiAramayo/TuTiendaWeb-public"
-type = "fetch"
-group = "skills"
-frozen = false
 
 [inputs.oh-my-opencode]
 url = "github:code-yeongyu/oh-my-opencode"

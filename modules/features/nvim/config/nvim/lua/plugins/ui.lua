@@ -106,13 +106,47 @@ if ok_pick then
 end
 
 -- ---------------------------------------------------------
--- Barra de estado
+-- Barra de estado (estilo compacto con acento de modo)
 -- ---------------------------------------------------------
+-- Layout: [▌modo] [git/diff/diagnóstico/lsp] [archivo] ... [tipo] [posición]
+-- Los highlights son los de mini.statusline (siguen el colorscheme base16
+-- que regenera Noctalia en caliente); no se crean grupos propios para que
+-- el cambio de paleta por SIGUSR1 no deje colores viejos.
+local function statusline_active()
+  local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+  local git = MiniStatusline.section_git({ trunc_width = 40 })
+  local diff = MiniStatusline.section_diff({ trunc_width = 75 })
+  local diagnostics = MiniStatusline.section_diagnostics({ trunc_width = 75 })
+  local lsp = MiniStatusline.section_lsp({ trunc_width = 75 })
+  local filename = MiniStatusline.section_filename({ trunc_width = 140 })
+  local fileinfo = MiniStatusline.section_fileinfo({ trunc_width = 120 })
+  local location = MiniStatusline.section_location({ trunc_width = 75 })
+  local search = MiniStatusline.section_searchcount({ trunc_width = 75 })
+
+  return MiniStatusline.combine_groups({
+    { hl = mode_hl, strings = { "▌ " .. mode } },
+    { hl = "MiniStatuslineDevinfo", strings = { git, diff, diagnostics, lsp } },
+    "%<",
+    { hl = "MiniStatuslineFilename", strings = { filename } },
+    "%=",
+    { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+    { hl = mode_hl, strings = { search, location } },
+  })
+end
+
+local function statusline_inactive()
+  return "%#MiniStatuslineInactive# %f %=%l:%c "
+end
+
 local ok_statusline, statusline = pcall(require, "mini.statusline")
 if ok_statusline then
   statusline.setup({
     use_icons = true, -- iconos de lenguaje
-    set_vim_settings = false, -- sin tocar opciones globales
+    set_vim_settings = false, -- sin tocar opciones globales (laststatus lo fija core/options.lua)
+    content = {
+      active = statusline_active,
+      inactive = statusline_inactive,
+    },
   })
 end
 

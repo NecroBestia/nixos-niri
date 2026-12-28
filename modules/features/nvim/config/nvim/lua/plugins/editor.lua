@@ -2,7 +2,8 @@
 -- Edición: terminal flotante, múltiples cursores y mini.surround
 -- =========================================================
 
--- Terminal flotante (toggleterm)
+-- Terminal flotante (toggleterm) — centrado, 82% x 76%, borde redondeado
+-- del tema, winbar con nombre y fondo ligeramente translúcido.
 local term_ok, toggleterm = pcall(require, "toggleterm")
 if term_ok then
   toggleterm.setup({
@@ -10,10 +11,10 @@ if term_ok then
     open_mapping = [[<c-\>]], -- atajo global por si acaso
     hide_numbers = true,
     shade_filetypes = {},
-    shade_terminals = true,
-    shading_factor = 2,
+    shade_terminals = false, -- usa NormalFloat/Normal del tema sin oscurecer
     start_in_insert = true,
     insert_mappings = true,
+    terminal_mappings = true,
     direction = "float", -- estética flotante
     -- Abre (o mueve) la terminal al directorio del archivo desde el
     -- que se invoca. on_open corre con la terminal ya enfocada, así
@@ -34,24 +35,36 @@ if term_ok then
       end
     end,
     float_opts = {
-      border = "curved",
-      winblend = 3,
+      border = "rounded",
+      title_pos = "left",
+      winblend = 8,
+      width = function(_term) return math.max(60, math.floor(vim.o.columns * 0.82)) end,
+      height = function(_term) return math.max(15, math.floor(vim.o.lines * 0.76)) end,
+    },
+    highlights = {
+      NormalFloat = { link = "NormalFloat" },
+      FloatBorder = { link = "FloatBorder" },
+    },
+    winbar = {
+      enabled = true,
+      name_formatter = function(term) return ("  %s  "):format(term:_display_name()) end,
     },
   })
-  -- En la terminal: <leader>tt sale de insertar y queda en modo normal.
-  vim.keymap.set("t", "<leader>tt", "<C-\\><C-n>", { desc = "Terminal: salir de insertar" })
   -- En un archivo normal: <leader>tt abre la terminal flotante.
   vim.keymap.set("n", "<leader>tt", function()
     if vim.bo.buftype ~= "terminal" then
       vim.cmd("ToggleTerm")
     end
   end, { desc = "Abrir Terminal Flotante" })
-  -- <leader> + Esc oculta la terminal flotante (insertar o normal).
+  -- En la terminal (insertar o normal): <leader>tt sale modo terminal
+  vim.keymap.set("t", "<leader>tt", "<C-\\><C-n>", { desc = "Terminal: salir de insertar" })
+  -- <leader> + Esc oculta la terminal flotante (insertar o normal)
   vim.keymap.set({ "n", "t" }, "<leader><Esc>", function()
     if vim.bo.buftype == "terminal" then
       vim.cmd("ToggleTerm")
     end
   end, { desc = "Ocultar Terminal Flotante" })
+  vim.keymap.set("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal size=14<CR>", { desc = "Terminal horizontal" })
 end
 
 -- Múltiples cursores (multicursor.nvim)

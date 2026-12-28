@@ -33,15 +33,17 @@ group = "apps"
 
 - `rev` exacta = reproducible. `tack update miApp` sobre `?rev=` reporta
   `unchanged`: para moverlo hay que cambiar la URL a un canal/rama o editar la
-  rev. En este repo la usan 5 pins de `system` y `kernel` (6 pins).
+  rev. En este repo ningún pin usa `?rev=` exacta; `nixpkgs`,
+  `home-manager` y `noctalia` siguen ramas y el resto resuelve en el lock
+  (D19).
 - `group` permite `tack update apps` (grupos del repo: `system`, `apps`,
   `hardware`, `skills`).
 - `follows = { nixpkgs = "nixpkgs"; }` evita duplicar nixpkgs.
 - `[all_follow]` aplica a todos los pins con ese nombre de input.
 - Sin `?rev=` el pin sigue la rama por defecto de su URL; `tack update <pin>` o
   `tack update <grupo>` resuelve la última rev y la escribe en el lock. El pin
-  `noctalia` de `system`, los 4 de `apps` y los 10 de `skills` funcionan así,
-  sin `frozen`.
+  `noctalia`, los 3 de `apps`, `nixpkgs`, `home-manager` y los 9 de `skills`
+  funcionan así, sin `frozen`.
 - `frozen = true` impediría que un `tack update` masivo mueva el pin; este repo
   no congela ninguno (`frozen = false` explícito o ausente).
 
@@ -59,14 +61,15 @@ Commitear siempre `pins.toml` + `pins.lock.json` juntos.
 
 ### Actualización de pins (ramas y revs)
 
-- **Ramas (noctalia, apps y skills, 15 pins):** la URL no lleva `?rev=`
+- **Ramas (noctalia, apps y skills, 13 pins):** la URL no lleva `?rev=`
   (`github:owner/repo`). `tack update noctalia|apps|skills` o
   `tack update <pin>` consultan la rama, resuelven la última rev y la escriben
   en `pins.lock.json` junto con `narHash`/`lastModified`. `tack look -v` muestra
   el drift sin escribir. No hay freeze: los pins no están congelados.
-- **Rev exacta (5 pins de system y kernel, 6 pins):** `tack update` reporta
-  `unchanged`. Para moverlos se edita la rev en `.tack/pins.toml` y se corre
-  `tack update <pin>`.
+- **Ramas de canal (`nixpkgs` → `nixos-26.11`, `home-manager` →
+  `release-26.11`):** se mueven igual con `tack update nixpkgs home-manager`
+  (D19). `nixpkgs-noctalia`, `flake-parts` e `import-tree` usan URL `?...` con
+  la rev fijada en el lock.
 
 El lock siempre guarda la rev exacta + `narHash`: Nix construye reproducible
 aunque la URL apunte a una rama. Commit de `pins.toml` + `pins.lock.json` con
@@ -84,10 +87,11 @@ con `tack update apps`. No usar `github:NixOS/nixpkgs` a secas (master): sus
 commits no tienen caché binaria garantizada y `hm-switch` compila desde fuente
 (dotnet/ASP.NET, llama-cpp, firefox, onnxruntime…). `opencode`/`dsh` no son
 repos propios, son snapshots de nixpkgs para tener versiones más nuevas de esos
-paquetes; las ~20 apps de `unstable` comparten ese snapshot. `tack` sigue
-`github:manic-systems/tack`. `noctalia` sigue
+paquetes; las ~20 apps de `unstable` comparten ese snapshot. `tack` no tiene
+pin propio: la feature usa `inputs.unstable.legacyPackages.<sys>.tack`
+(cacheado, D19). `noctalia` sigue
 `github:noctalia-dev/noctalia` (main) con su input `nixpkgs` siguiendo al pin
-`nixpkgs-noctalia` (rev exacta); cada rev nueva del flake de Noctalia se
+`nixpkgs-noctalia`; cada rev nueva del flake de Noctalia se
 construye localmente (no está en cache.nixos.org).
 
 ## Patrón dendrítico

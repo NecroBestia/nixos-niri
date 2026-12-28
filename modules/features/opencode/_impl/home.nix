@@ -84,11 +84,11 @@ in
           };
           explorer = {
             model = "opencode-go/hy4-flash";
-            variant = "default";
+            variant = "none";
           };
           fixer = {
             model = "opencode-go/hy4-flash";
-            variant = "default";
+            variant = "none";
           };
         };
       };
@@ -143,7 +143,6 @@ in
       frontend-design = skill "${inputs.anthropic-skills}/skills/frontend-design";
       ui-ux-pro-max = skill "${inputs.opencode-kit}/.opencode/skills/ui-ux-pro-max";
       ui-ux-designer = skill "${inputs.opencode-6-2026}/opencode-config/skill-libraries/web-development/ui-ux-designer";
-      ui-ux-design-review = skill "${inputs.tutiendaweb-public}/.opencode/skills/ui-ux-design-review";
       frontend-ui-ux = skill "${inputs.oh-my-opencode}/packages/shared-skills/skills/frontend";
       typeui = skill "${inputs.typeui}/plugins/openclaw/typeui/skills/typeui";
 

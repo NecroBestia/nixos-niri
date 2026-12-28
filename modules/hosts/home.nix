@@ -15,6 +15,7 @@ let
     };
     modules = [
       self.homeManagerModules.base-home
+      self.homeManagerModules.mimeapps
       self.homeManagerModules.niri
       self.homeManagerModules.noctalia
       self.homeManagerModules.kitty
@@ -25,6 +26,7 @@ let
       self.homeManagerModules.dsh
       self.homeManagerModules.firefox
       self.homeManagerModules.scripts
+      self.homeManagerModules.btop
       self.homeManagerModules.spotifyd
       self.homeManagerModules.zoom
       self.homeManagerModules.vlc

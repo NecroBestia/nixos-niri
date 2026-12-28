@@ -11,6 +11,6 @@
       };
       programs.tack.enable = true;
       programs.tack.package =
-        inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.tack;
+        inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tack;
     };
 }

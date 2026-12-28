@@ -68,8 +68,9 @@ puede escribir. Reglas:
 
 ### NVIDIA
 
-- `nvidia-smi` falla o pantalla negra: verificar `uname -r` (debe ser 6.18.13)
-  y que el driver 570.195.03 sea el del pin; kernel y driver se mueven juntos.
+- `nvidia-smi` falla o pantalla negra: verificar `uname -r` (debe ser
+  6.18.x; hoy 6.18.70 de `linuxPackages_6_18` en nixpkgs 26.11, D19) y que el
+  driver 570.195.03 sea el del pin; kernel y driver se mueven juntos.
 - Wayland: `nvidia_drm.modeset=1` y `fbdev=1` están en el módulo nvidia;
   no cargar módulos nvidia en initrd (documentado en el módulo).
 - Greeter negro: SDDM usa `QT_QUICK_BACKEND=software`; si persiste, probar

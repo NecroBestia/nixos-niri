@@ -23,9 +23,9 @@
       # Herramientas de shell esenciales (clasificación del inventario).
       home.packages = with pkgs; [
         starship fastfetch tree curl nil
-        btop gh libnotify libreoffice
+        gh libnotify libreoffice
         playerctl wl-clipboard pavucontrol qalculate-qt
-        devenv
+        devenv inter
       ] ++ [ opensnitch-ui ];
     };
 }

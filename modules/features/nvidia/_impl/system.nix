@@ -12,8 +12,8 @@
 #
 # DRIVER PINNEADO: 570.195.03
 # MOTIVO: La GPU requiere una versión específica del driver. Algunos
-# kernels modernos rompen la compatibilidad, por eso el kernel está
-# pinneado a 6.18.13 vía nixpkgs-kernel (ver flake.nix).
+# kernels modernos rompen la compatibilidad, por eso ambos hosts usan la
+# línea LTS 6.18 (`linuxPackages_6_18`, hoy 6.18.70; D19).
 #
 # CONFIGURACIÓN CLAVE:
 #   - modesetting.enable = true: Habilita KMS (Kernel Mode Setting)
