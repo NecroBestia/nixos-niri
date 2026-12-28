@@ -32,7 +32,19 @@ if term_ok then
       name_formatter = function(term) return ("  %s  "):format(term:_display_name()) end,
     },
   })
-  vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<CR>", { desc = "Abrir Terminal Flotante" })
+  vim.keymap.set("n", "<leader>tt", function()
+    if vim.bo.buftype ~= "terminal" then
+      vim.cmd("ToggleTerm")
+    end
+  end, { desc = "Abrir Terminal Flotante" })
+  -- En la terminal (insertar o normal): <leader>tt sale modo terminal
+  vim.keymap.set("t", "<leader>tt", "<C-\\><C-n>", { desc = "Terminal: salir de insertar" })
+  -- <leader> + Esc oculta la terminal flotante (insertar o normal)
+  vim.keymap.set({ "n", "t" }, "<leader><Esc>", function()
+    if vim.bo.buftype == "terminal" then
+      vim.cmd("ToggleTerm")
+    end
+  end, { desc = "Ocultar Terminal Flotante" })
   vim.keymap.set("n", "<leader>th", "<cmd>ToggleTerm direction=horizontal size=14<CR>", { desc = "Terminal horizontal" })
 end
 
