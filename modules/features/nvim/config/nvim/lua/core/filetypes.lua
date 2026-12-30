@@ -155,4 +155,117 @@ vim.api.nvim_create_autocmd("BufWritePost", {
   end,
 })
 
+-- =========================================================
+-- Override manual del lenguaje del buffer.
+--
+-- :SetLang [ft]  sin argumento abre un selector; con argumento
+-- aplica el filetype indicado. El cambio es solo para el buffer
+-- actual y desactiva el re-detectado automático de .pl, para que
+-- guardar no revierta una elección manual (por ejemplo, decir que
+-- un .pl es Perl aunque el detector por contenido prefiera Prolog).
+-- =========================================================
+local function notify(msg, level)
+  vim.notify(msg, level or vim.log.levels.INFO)
+end
+
+local function parser_for(ft)
+  local lang = vim.treesitter.language.get_lang(ft)
+  if not lang then
+    return nil
+  end
+  local ok = pcall(vim.treesitter.language.add, lang)
+  return ok and lang or nil
+end
+
+local function list_filetypes()
+  local seen, items = {}, {}
+  for _, ft in ipairs(vim.fn.getcompletion("", "filetype")) do
+    if ft ~= "" and not seen[ft] then
+      seen[ft] = true
+      items[#items + 1] = ft
+    end
+  end
+  table.sort(items)
+  return items
+end
+
+function M.set_language(ft, bufnr)
+  bufnr = bufnr or vim.api.nvim_get_current_buf()
+  if not vim.api.nvim_buf_is_valid(bufnr) then
+    return
+  end
+  ft = (ft or ""):match("^%s*(.-)%s*$")
+  if ft == "" then
+    return
+  end
+  if not ft:match("^[%w_.+-]+$") then
+    notify(("Filetype inválido: %s"):format(ft), vim.log.levels.ERROR)
+    return
+  end
+
+  -- El detector de .pl no debe pisar la elección manual al guardar.
+  vim.b[bufnr].prolog_detect_off = true
+
+  if vim.bo[bufnr].filetype == ft then
+    notify(("El buffer ya es %s"):format(ft))
+    return
+  end
+
+  -- Los clientes LSP del lenguaje anterior no se desenganchan solos.
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
+    client:stop()
+  end
+
+  -- El highlighter de treesitter tampoco se reemplaza solo.
+  pcall(vim.treesitter.stop, bufnr)
+
+  -- El evento FileType arranca el parser y los LSP del nuevo lenguaje
+  -- (core/treesitter.lua y core/lsp.lua).
+  vim.bo[bufnr].filetype = ft
+
+  local lang = parser_for(ft)
+  if lang then
+    notify(("Lenguaje: %s (parser %s)"):format(ft, lang))
+  else
+    notify(("Lenguaje: %s (sin parser treesitter instalado)"):format(ft), vim.log.levels.WARN)
+  end
+end
+
+local function pick_language()
+  local items = list_filetypes()
+  local ok_pick, MiniPick = pcall(require, "mini.pick")
+  if ok_pick then
+    MiniPick.start({
+      source = {
+        name = "Lenguajes",
+        items = items,
+        choose = function(item)
+          M.set_language(item)
+        end,
+      },
+    })
+  else
+    vim.ui.select(items, { prompt = "Lenguaje (filetype):" }, function(item)
+      if item then
+        M.set_language(item)
+      end
+    end)
+  end
+end
+
+vim.api.nvim_create_user_command("SetLang", function(opts)
+  local ft = opts.args:match("^%s*(.-)%s*$")
+  if ft == "" then
+    pick_language()
+  else
+    M.set_language(ft)
+  end
+end, {
+  nargs = "?",
+  complete = "filetype",
+  desc = "Cambiar el lenguaje (filetype y parser) del buffer actual",
+})
+
+vim.keymap.set("n", "<leader>L", "<cmd>SetLang<CR>", { desc = "Cambiar lenguaje del buffer" })
+
 return M

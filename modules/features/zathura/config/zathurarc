@@ -16,7 +16,10 @@ set statusbar-v-padding 4
 set selection-clipboard clipboard
 
 # ── Recolor (colores desde Noctalia) ────────────────────────
-set recolor true
+# Sin `set recolor` a propósito: Noctalia recarga el tema por D-Bus en cada
+# cambio de wallpaper (~30 min) y un `set recolor` acá se reaplicaría, forzando
+# el modo oscuro en medio de la lectura. Sin la línea queda el default (false)
+# y el toggle `i` sobrevive a las recargas (ver también los map de Vista).
 set recolor-keephue true
 # Los colores los define el tema de Noctalia (include al final del archivo).
 # Valores previos de gruvbox por si se quiere volver atrás:
@@ -28,26 +31,34 @@ set zoom-min 10
 set zoom-step 5
 
 # ── Navegación ───────────────────────────────────
+# `map` sin corchetes solo registra en modo normal; los atajos del usuario no
+# se heredan a fullscreen, por eso cada uno va duplicado con [fullscreen].
 set scroll-step 25
 set scroll-hstep 25
 map h scroll left
+map [fullscreen] h scroll left
 map l scroll right
+map [fullscreen] l scroll right
 map J navigate next
+map [fullscreen] J navigate next
 map K navigate previous
+map [fullscreen] K navigate previous
 
 # ── Vista ────────────────────────────────────────
 map i recolor
+map [fullscreen] i recolor
 map F toggle_fullscreen
 map [fullscreen] F toggle_fullscreen
 map = zoom in
-map - zoom out
-map 0 zoom default
-map [fullscreen] i recolor
 map [fullscreen] = zoom in
+map - zoom out
+map [fullscreen] - zoom out
+map 0 zoom default
 map [fullscreen] 0 zoom default
 
 # ── Índice/TOC (muy útil en libros técnicos) ──────
 map <Tab> toggle_index
+map [fullscreen] <Tab> toggle_index
 
 # ── Tema Noctalia (community template zathura) ────────────────────
 # Noctalia regenera ~/.config/zathura/noctaliarc en cada cambio de paleta y su

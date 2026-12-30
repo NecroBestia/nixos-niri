@@ -15,7 +15,25 @@ if term_ok then
     start_in_insert = true,
     insert_mappings = true,
     terminal_mappings = true,
-    direction = "float",
+    direction = "float", -- estética flotante
+    -- Abre (o mueve) la terminal al directorio del archivo desde el
+    -- que se invoca. on_open corre con la terminal ya enfocada, así
+    -- que el archivo se busca en la ventana de origen, no en "%".
+    on_open = function(term)
+      local ui = require("toggleterm.ui")
+      local origin = ui.get_origin_window()
+      local dir = vim.fn.getcwd()
+      if origin and vim.api.nvim_win_is_valid(origin) then
+        local buf = vim.api.nvim_win_get_buf(origin)
+        local name = vim.api.nvim_buf_get_name(buf)
+        if name ~= "" and not name:match("^term://") then
+          dir = vim.fn.fnamemodify(name, ":p:h")
+        end
+      end
+      if vim.fn.isdirectory(dir) == 1 then
+        term:change_dir(dir)
+      end
+    end,
     float_opts = {
       border = "rounded",
       title_pos = "left",
@@ -32,6 +50,7 @@ if term_ok then
       name_formatter = function(term) return ("  %s  "):format(term:_display_name()) end,
     },
   })
+  -- En un archivo normal: <leader>tt abre la terminal flotante.
   vim.keymap.set("n", "<leader>tt", function()
     if vim.bo.buftype ~= "terminal" then
       vim.cmd("ToggleTerm")

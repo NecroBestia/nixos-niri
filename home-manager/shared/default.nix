@@ -47,6 +47,7 @@ in {
     # Bibata-Modern-Ice: Tema de cursor moderno (blanco/hielo).
     # Habilitado tanto para GTK como X11 para consistencia.
     pointerCursor = {
+      enable = true; 
       name = cursorName;
       package = pkgs.bibata-cursors;
       size = cursorSize;
