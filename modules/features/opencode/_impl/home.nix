@@ -41,7 +41,7 @@ in
         "*"
         "-opencode.notifications"
         # Plugins TUI (sidebar). Se cargan en la TUI, no en el servidor.
-        "oc-session-control@0.9.1"
+        "oc-session-control@0.9.2"
         "opencode-sidebar-cache@0.1.0"
         "opencode-skills-dock@0.1.3"
         # El plugin de cache reemplaza el panel de contexto nativo.
@@ -66,7 +66,7 @@ in
   home.file.".config/opencode/oh-my-opencode-slim.jsonc" = {
     force = true;
     text = builtins.toJSON {
-      "$schema" = "https://unpkg.com/oh-my-opencode-slim@3.0.9/oh-my-opencode-slim.schema.json";
+      "$schema" = "https://unpkg.com/oh-my-opencode-slim@3.0.11/oh-my-opencode-slim.schema.json";
       preset = "default";
       presets.default = {
         agents = {
@@ -175,7 +175,7 @@ in
         "@tarquinen/opencode-dcp@3.2.2"
         "@mohak34/opencode-notifier@1.3.1"
         # 3.0.9 exige OpenCode >= 2.4.3; 2.4.1 instalado, 3.0.8 es la máxima compatible.
-        "oh-my-opencode-slim@3.0.9"
+        "oh-my-opencode-slim@3.0.11"
         # Antigravity desactivado 03-dic-2026: cuenta Google suspendida por TOS.
         # Reactivar solo si la apelación prospera.
         # "opencode-antigravity-auth@2.1.2"
