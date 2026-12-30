@@ -10,6 +10,7 @@
     "nixpkgs": "github:NixOS/nixpkgs/nixos-26.11",
     "nixpkgs-noctalia": "github:NixOS/nixpkgs?rev=3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
     "noctalia": "github:noctalia-dev/noctalia",
+    "noctalia-plugins": "github:noctalia-dev/community-plugins?rev=a4645e83b0340fa9d259729231c94702272e4978",
     "oh-my-opencode": "github:code-yeongyu/oh-my-opencode",
     "opencode": "github:NixOS/nixpkgs/nixpkgs-unstable",
     "opencode-6-2026": "github:mohamednaeem92-max/OPENCODE-6-2026",
@@ -119,6 +120,19 @@
     "rev": "75567806512148785942533c525e9a6f11d6ee3b",
     "narHash": "sha256-IZGtjjYusNZOTJduSlwYMMcNYdF+Z9QtldmZjiyylVE=",
     "lastModified": 1798276497,
+    "public": true
+  },
+  "noctalia-plugins": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "community-plugins",
+    "rev": "a4645e83b0340fa9d259729231c94702272e4978",
+    "narHash": "sha256-JuPm+mQmjLRm+kV6BuPWfRTjLs4WaSFiUaBr1BPggIU=",
+    "lastModified": 1790644201,
+    "archive": {
+      "hash": "sha256-iDxaTnIxGjTQ5tlRwlwsitESXGRIoiEMLibKZdynUGE=",
+      "outHash": "sha256-qGHqMHJ8xre7lwGvZ7O/pajR7LvGXmuvIZfp1DGn1gw="
+    },
     "public": true
   },
   "oh-my-opencode": {

@@ -11,7 +11,7 @@ binds {
     XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
     XF86AudioMute        { spawn-sh "noctalia msg volume-mute"; }
-    XF86AudioMicMute     { spawn-sh "noctalia msg volume-mic-mute"; }
+    XF86AudioMicMute     { spawn-sh "noctalia msg mic-mute"; }
     
     // -- Configuraciones de audio (playerctl)
     XF86AudioPlay { spawn-sh "playerctl --player=spotify,%any play-pause"; }
@@ -113,8 +113,9 @@ binds {
     Mod+Ctrl+8 { move-column-to-workspace 8; }
     Mod+Ctrl+9 { move-column-to-workspace 9; }
 
-    Mod+BracketLeft  { consume-or-expel-window-left; }
-    Mod+BracketRight { consume-or-expel-window-right; }
+    // latam: [ y ] requieren AltGr; las teclas físicas emiten { y } sin modificar.
+    Mod+BraceLeft  { consume-or-expel-window-left; }
+    Mod+BraceRight { consume-or-expel-window-right; }
 
     Mod+Comma  { consume-window-into-column; }
     Mod+Period { expel-window-from-column; }
@@ -128,10 +129,11 @@ binds {
     Mod+C { center-column; }
     Mod+Ctrl+C { center-visible-columns; }
 
+    // latam: "=" es Shift+0; la tecla + (junto a Backspace) sirve sin Shift.
     Mod+Minus { set-column-width "-10%"; }
-    Mod+Equal { set-column-width "+10%"; }
+    Mod+Plus { set-column-width "+10%"; }
     Mod+Shift+Minus { set-window-height "-10%"; }
-    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+Shift+Plus { set-window-height "+10%"; }
 
     Mod+V { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }

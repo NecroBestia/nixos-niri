@@ -26,36 +26,10 @@
 let
   cfg = config.programs.noctalia;
 
-  # ── Wrapper de dependencias de plugins ───────────────────────────────
-  # Un plugin no es un ejecutable que se pueda envolver: corre dentro de
-  # Noctalia (Luau) e invoca comandos externos que heredan el PATH del proceso
-  # `noctalia`. modules/noctalia-plugins.nix resuelve esos paquetes desde el
-  # `dependencies` de cada manifiesto; acá se anteponen al PATH del binario, así
-  # los ven el servicio systemd y las instancias lanzadas a mano, sin tocar el
-  # PATH global. Con la lista vacía se usa el paquete base sin envolver.
-  noctaliaBase = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  noctaliaWrapperArgs = lib.optionals config.noctaliaPlugins.enable (
-    lib.optionals (config.noctaliaPlugins.packages != [ ]) [
-      "--prefix"
-      "PATH"
-      ":"
-      (lib.makeBinPath config.noctaliaPlugins.packages)
-    ]
-    ++ config.noctaliaPlugins.extraWrapperArgs
-  );
-  noctaliaPackage =
-    if noctaliaWrapperArgs == [ ] then
-      noctaliaBase
-    else
-      pkgs.symlinkJoin {
-        name = "${lib.getName noctaliaBase}-plugins";
-        paths = [ noctaliaBase ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          wrapProgram $out/bin/noctalia ${lib.escapeShellArgs noctaliaWrapperArgs}
-        '';
-        meta.mainProgram = "noctalia";
-      };
+  # Paquete de Noctalia desde el input del flake (no nixpkgs). El wrapper de
+  # PATH para las dependencias de plugins lo hace el módulo upstream con
+  # programs.noctalia.extraPackages (ver _impl/plugins.nix).
+  noctaliaPackage = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   # Captura manual (B): comando de solo lectura.
   noctaliaCapture = pkgs.writeShellApplication {
