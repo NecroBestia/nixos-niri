@@ -24,6 +24,14 @@ url = "github:noctalia-dev/noctalia"
 follows = { nixpkgs = "nixpkgs-noctalia" }
 group = "system"
 
+# Repositorio de plugins de Noctalia (Nix-managed plugins). type = "fetch"
+# equivale a flake = false: se usa como fuente path de solo lectura.
+[inputs.noctalia-plugins]
+url = "github:noctalia-dev/community-plugins?rev=a4645e83b0340fa9d259729231c94702272e4978"
+type = "fetch"
+group = "system"
+frozen = false
+
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts?"
 group = "system"

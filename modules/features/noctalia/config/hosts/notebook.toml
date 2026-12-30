@@ -1,7 +1,7 @@
 # Host notebook. Incluye el común y desactiva el autoload de otros root *.toml.
 [include]
 autoload = false
-files = [ "config.toml" ]
+files = [ "config.toml", "plugins.toml" ]
 
 # Generado por T3.6: fragmento notebook del split common+host.
 # El orden/estructura se validó comparando el efectivo contra el TOML original.
